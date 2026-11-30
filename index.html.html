@@ -3,2317 +3,1514 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ครูอังกฤษอนุบาล – ป.6</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Noto Sans Thai"', 'Inter', 'sans-serif'],
-            display: ['Inter', '"Noto Sans Thai"', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
+  <title>Kru-English | ห้องเรียนภาษาอังกฤษ อ.1 - ป.6</title>
+  <meta name="theme-color" content="#2563eb" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <style>
-    .btn-classroom {
-      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+    :root {
+      --bg: #f3f7ff;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #dbeafe;
+      --shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
+      --radius: 18px;
     }
-    .btn-classroom:active:not(:disabled) {
-      transform: translateY(2px);
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Thai", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
     }
-    @keyframes popIn {
-      0% { opacity: 0; transform: scale(0.97); }
-      100% { opacity: 1; transform: scale(1); }
+    button, input, select {
+      font-family: inherit;
     }
-    .animate-pop {
-      animation: popIn 0.2s ease-out forwards;
+    .app-shell {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px;
     }
-    .visual-stage {
-      background: radial-gradient(circle at top right, #ffffff, #f0f9ff);
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #0ea5e9 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.18);
+      border: 2px solid rgba(255,255,255,0.45);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+    .top-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .pill-group {
+      display: inline-flex;
+      background: rgba(15, 23, 42, 0.25);
+      padding: 4px;
+      border-radius: 14px;
+      gap: 4px;
+    }
+    .pill-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      padding: 7px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.15s ease;
+    }
+    .pill-btn.active {
+      background: #ffffff;
+      color: #1e3a8a;
+    }
+    .stat-badge {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-amber { background: var(--accent); color: #1e293b; }
+    .btn-soft { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid #cbd5e1; }
+    .btn-sm { padding: 7px 12px; font-size: 0.86rem; border-radius: 10px; }
+
+    .grade-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .grade-section-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grade-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .grade-btn {
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .grade-btn:hover { border-color: #93c5fd; background: #eff6ff; }
+    .grade-btn.active {
+      background: #1d4ed8;
+      color: #fff;
+      border-color: #1d4ed8;
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .main-grid { grid-template-columns: 1fr; }
+    }
+
+    .sidebar-card, .room-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+    .guide-box {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 13px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+    .guide-box h4 {
+      margin: 0 0 6px;
+      color: #92400e;
+      font-size: 0.98rem;
+    }
+    .guide-en {
+      margin-top: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed #f59e0b;
+      color: #78350f;
+      font-size: 0.85rem;
+      font-style: italic;
+    }
+    .lesson-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .lesson-item {
+      text-align: left;
+      width: 100%;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 13px;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .lesson-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .lesson-item.active {
+      border-color: var(--primary);
+      background: #eff6ff;
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .lesson-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .lesson-item-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .mode-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+    .mode-tab {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .mode-tab.active {
+      background: #0f172a;
+      color: #fff;
+      border-color: #0f172a;
+    }
+
+    .lesson-hero {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 16px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    @media (max-width: 600px) {
+      .lesson-hero { grid-template-columns: 1fr; text-align: center; }
+    }
+    .art-frame {
+      width: 100%;
+      min-height: 112px;
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      display: grid;
+      place-items: center;
+      padding: 8px;
+    }
+    .bilingual-box {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 760px) {
+      .bilingual-box { grid-template-columns: 1fr; }
+    }
+    .lang-card {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid #dbeafe;
+      background: #f8fbff;
+    }
+    .lang-card.en-card {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+      margin-bottom: 6px;
+    }
+    .en-card .lang-tag {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .vocab-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .vocab-word {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #1e3a8a;
+      margin: 4px 0 0;
+    }
+    .vocab-phonetic {
+      font-size: 0.9rem;
+      color: #0284c7;
+      font-weight: 700;
+    }
+    .vocab-th {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .vocab-note {
+      font-size: 0.83rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 10px;
+    }
+
+    /* Bottom classroom action area: Ask Teacher left, Next button right */
+    .classroom-bottom-bar {
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 2px dashed #cbd5e1;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) {
+      .classroom-bottom-bar { grid-template-columns: 1fr; }
+    }
+    .ask-teacher-panel {
+      background: #f0f9ff;
+      border: 2px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 15px;
+    }
+    .ask-teacher-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ask-teacher-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0369a1;
+    }
+    .ask-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .ask-input {
+      flex: 1 1 220px;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .quick-q-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .quick-q-chip {
+      border: 1px solid #bae6fd;
+      background: #ffffff;
+      color: #0c4a6e;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .quick-q-chip:hover { background: #e0f2fe; }
+    .teacher-answer-box {
+      background: #ffffff;
+      border: 1px solid #bae6fd;
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .next-action-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 2px solid #93c5fd;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quiz-option {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 8px;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: #f8fafc; }
+    .quiz-option.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
+    .quiz-option.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
+
+    .feedback-banner {
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+      font-weight: 700;
+    }
+    .feedback-banner.ok { background: #dcfce7; border: 1px solid #86efac; color: #14532d; }
+    .feedback-banner.no { background: #fef3c7; border: 1px solid #fde047; color: #78350f; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 520px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+    .tts-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
   </style>
 </head>
-<body class="min-h-screen bg-gradient-to-br from-sky-50 via-amber-50/50 to-emerald-50 text-slate-800 antialiased">
-  <!-- Main App Container -->
-  <div id="appRoot" class="max-w-6xl mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
-    <!-- Top Header -->
-    <header class="bg-white/95 backdrop-blur border border-sky-100 rounded-3xl shadow-sm p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
-      <button
-        id="homeLogoBtn"
-        type="button"
-        class="btn-classroom flex items-center gap-3 text-left focus:outline-none"
-      >
-        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 text-white flex items-center justify-center text-2xl shadow-sm shrink-0">
-          👩‍🏫
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar">
+      <div class="brand-box">
+        <div class="brand-logo" aria-hidden="true">
+          <img src="icon-192.png" alt="Kru-English" onerror="this.style.display='none'; this.parentNode.textContent='👩‍🏫';" />
         </div>
         <div>
-          <h1 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
-            ครูอังกฤษอนุบาล – ป.6
-          </h1>
-          <p class="text-xs sm:text-sm text-slate-500">
-            ห้องเรียนเสมือนจริง 6 โซนการเรียน • ภาพประกอบ คำอ่าน คำแปลครบทุกบท
-          </p>
+          <h1 class="brand-title">Kru-English</h1>
+          <p class="brand-sub">ห้องเรียนภาษาอังกฤษ อ.1 – ป.6 | Thai + English Bilingual Classroom</p>
         </div>
-      </button>
+      </div>
 
-      <!-- Teacher Voice & Stats Controls -->
-      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
-        <!-- Particle Toggle: ครับ / ค่ะ -->
-        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-1 flex items-center gap-1" role="group" aria-label="เลือกเสียงลงท้ายคุณครู">
-          <span class="text-xs font-bold text-indigo-800 px-2 hidden sm:inline">เสียงคุณครู:</span>
-          <button
-            id="particleKrabBtn"
-            type="button"
-            class="btn-classroom px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors"
-          >
-            ครูผู้ชาย (ครับ)
-          </button>
-          <button
-            id="particleKhaBtn"
-            type="button"
-            class="btn-classroom px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition-colors"
-          >
-            ครูผู้หญิง (ค่ะ)
-          </button>
+      <div class="top-controls">
+        <div class="pill-group" role="group" aria-label="เสียงลงท้ายคุณครู">
+          <button id="particleKrub" class="pill-btn active" onclick="setParticle('ครับ')">คุณครู "ครับ"</button>
+          <button id="particleKha" class="pill-btn" onclick="setParticle('ค่ะ')">คุณครู "ค่ะ"</button>
         </div>
 
-        <div class="bg-amber-50 border border-amber-200 text-amber-900 px-3 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
-          <span>⭐</span>
-          <span id="starsCounter">0 / 36</span>
-        </div>
+        <div class="stat-badge" id="starCounter">⭐ 0 ดาว</div>
 
-        <button
-          id="parentSettingsBtn"
-          type="button"
-          class="btn-classroom px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200"
-        >
-          🛡️ ผู้ปกครอง
-        </button>
+        <button class="btn btn-soft btn-sm" onclick="openSettingsModal()">⚙️ ตั้งค่า API / รีเซ็ต</button>
       </div>
     </header>
 
-    <!-- TTS Status & Auto-Read Banner -->
-    <div id="ttsBanner" class="bg-sky-50 border border-sky-200 text-sky-900 rounded-2xl px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <span id="ttsIcon" class="text-base">🔊</span>
-        <span id="ttsStatusMsg">พร้อมสอนและอ่านออกเสียง • แสดงคำอ่านภาษาไทยและคำแปลบนจอครบทุกบท แม้เครื่องไม่มีเสียง TTS</span>
+    <section class="grade-bar" aria-label="เลือกห้องเรียนตามชั้นปี">
+      <div class="grade-section-label">
+        <span>เลือกห้องเรียนตามชั้นปี (แยกหลักสูตรชัดเจน ไม่รวมกัน)</span>
+        <span id="currentGradeBadge" style="color:#1d4ed8;">กำลังเรียน: อ.1</span>
       </div>
-      <label class="inline-flex items-center gap-2 bg-white px-3 py-1 rounded-xl border border-sky-200 cursor-pointer select-none font-semibold text-xs">
-        <input id="autoSpeakCheck" type="checkbox" class="rounded text-sky-600" checked />
-        <span>อ่านออกเสียงอัตโนมัติ</span>
-      </label>
-    </div>
-
-    <!-- Error Fallback Container (Hidden unless runtime error occurs) -->
-    <div id="fatalErrorBox" class="hidden bg-rose-50 border-2 border-rose-300 text-rose-950 rounded-3xl p-6 space-y-3">
-      <div class="text-lg font-bold flex items-center gap-2">
-        <span>⚠️</span>
-        <span>พบข้อผิดพลาดในการแสดงผลหน้าเว็บ</span>
-      </div>
-      <p id="fatalErrorText" class="text-sm leading-relaxed"></p>
-      <button
-        id="recoverAppBtn"
-        type="button"
-        class="btn-classroom px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-bold"
-      >
-        รีเซ็ตและโหลดหน้าเรียนใหม่
-      </button>
-    </div>
-
-    <!-- VIEW 1: CLASSROOM DIRECTORY (GRADE + 6 ZONES) -->
-    <section id="directoryView" class="space-y-5 animate-pop">
-      <!-- Grade Filter Bar -->
-      <div class="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200/90 shadow-sm space-y-3">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs sm:text-sm font-extrabold text-slate-700">🎓 เลือกระดับชั้นเรียน (อนุบาล 1–3 ถึง ป.1–ป.6):</span>
-          <span id="lessonCountBadge" class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-lg border border-sky-200">
-            ทั้งหมด 12 บทเรียนหลัก
-          </span>
-        </div>
-        <div id="gradeFilterBar" class="flex flex-wrap items-center gap-2"></div>
-      </div>
-
-      <!-- 6 Zones Filter Bar -->
-      <div class="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200/90 shadow-sm space-y-3">
-        <span class="block text-xs sm:text-sm font-extrabold text-slate-700">🧭 เลือกโซนการเรียนรู้ทั้ง 6 โซน:</span>
-        <div id="zoneFilterBar" class="flex flex-wrap items-center gap-2"></div>
-      </div>
-
-      <!-- Lessons Grid -->
-      <div id="lessonsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+      <div class="grade-buttons" id="gradeButtons"></div>
     </section>
 
-    <!-- VIEW 2: ACTIVE CLASSROOM LESSON (3 PHASES) -->
-    <section id="classroomView" class="hidden space-y-5 animate-pop">
-      <!-- Lesson Top Navigation -->
-      <div class="bg-white rounded-3xl p-4 border border-slate-200/90 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <button
-          id="backToDirectoryBtn"
-          type="button"
-          class="btn-classroom px-4 py-2 rounded-2xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700"
-        >
-          ← กลับหน้าห้องเรียน
-        </button>
+    <div class="main-grid">
+      <aside class="sidebar-card">
+        <div id="gradeGuideBox" class="guide-box"></div>
+        <h3 style="margin: 0 0 10px; font-size: 1rem;">📚 บทเรียนในชั้นนี้</h3>
+        <div id="lessonList" class="lesson-list"></div>
+      </aside>
 
-        <div class="text-center flex-1 min-w-[200px]">
-          <div id="activeLessonMeta" class="text-xs font-bold text-sky-700">
-            อนุบาล 1–3 • โซนที่ 1
-          </div>
-          <h2 id="activeLessonTitle" class="text-lg sm:text-xl font-extrabold text-slate-900">
-            ชื่อบทเรียน
-          </h2>
-        </div>
+      <main class="room-card" id="classroomMain"></main>
+    </div>
+  </div>
 
-        <!-- 3 Phase Stepper Tabs -->
-        <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl">
-          <button
-            id="tabPhase1Btn"
-            type="button"
-            class="btn-classroom px-3 py-1.5 rounded-xl text-xs font-bold"
-          >
-            1. คุณครูอธิบาย
-          </button>
-          <button
-            id="tabPhase2Btn"
-            type="button"
-            class="btn-classroom px-3 py-1.5 rounded-xl text-xs font-bold"
-          >
-            2. ฝึกทำตามครู
-          </button>
-          <button
-            id="tabPhase3Btn"
-            type="button"
-            class="btn-classroom px-3 py-1.5 rounded-xl text-xs font-bold"
-          >
-            3. แบบทดสอบ
-          </button>
-        </div>
-      </div>
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this) closeSettingsModal()">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">⚙️ ตั้งค่าห้องเรียน Kru-English</h3>
+      <p style="font-size:0.9rem; color:var(--muted);">
+        ใส่ Gemini API Key เพื่อให้ช่อง "ถามคุณครู" ตอบคำถามอิสระได้สดๆ (หากไม่ใส่ แอปจะใช้คลังตอบคำถามในตัวอัตโนมัติ)
+      </p>
+      <label style="display:block; font-weight:700; margin-bottom:6px;">Gemini API Key (เก็บในเครื่อง localStorage เท่านั้น)</label>
+      <input id="apiKeyInput" type="password" class="ask-input" style="width:100%; margin-bottom:12px;" placeholder="AIza..." />
 
-      <!-- PHASE 1: TEACHER EXPLANATION + SVG ILLUSTRATION + EXAMPLES -->
-      <div id="phase1Panel" class="space-y-5">
-        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900">
-              ขั้นตอนที่ 1 • คุณครูสอนอธิบายทีละขั้น
-            </span>
-            <span id="p1AudioNote" class="text-xs text-slate-400"></span>
-          </div>
-
-          <!-- Teacher Speech Bubble + Illustration Stage -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center bg-gradient-to-r from-sky-50 via-white to-emerald-50 border border-sky-200 rounded-3xl p-4 sm:p-6">
-            <div class="lg:col-span-4 visual-stage border border-sky-200/80 rounded-2xl p-4 flex flex-col items-center justify-center">
-              <div id="p1MainIllustration" class="w-full flex items-center justify-center"></div>
-              <span class="text-xs font-bold text-sky-800 mt-2">ภาพประกอบประจำบทเรียน</span>
-            </div>
-
-            <div class="lg:col-span-8 space-y-3">
-              <div class="inline-flex items-center gap-2 bg-white border border-sky-200 px-3 py-1 rounded-full text-xs font-bold text-sky-800">
-                <span>👩‍🏫</span>
-                <span id="p1TeacherGreeting">สวัสดีครับนักเรียน!</span>
-              </div>
-
-              <h3 id="p1Headline" class="text-xl sm:text-2xl font-extrabold text-slate-900"></h3>
-              <p id="p1DetailedExplain" class="text-sm sm:text-base text-slate-700 leading-relaxed"></p>
-
-              <!-- Core Target Phrase Box -->
-              <div class="bg-white border-2 border-sky-200 rounded-2xl p-4 space-y-1.5">
-                <div class="text-xs font-bold text-slate-400">คำ/ประโยคหลักประจำบท</div>
-                <div id="p1TargetEn" class="text-2xl sm:text-3xl font-extrabold text-slate-900 font-display"></div>
-                <div class="flex flex-wrap items-center gap-2 pt-1">
-                  <span id="p1TargetPhonetic" class="text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-xl"></span>
-                  <span id="p1TargetTh" class="text-sm sm:text-base font-bold text-emerald-800"></span>
-                </div>
-                <div class="flex flex-wrap items-center gap-2 pt-2">
-                  <button
-                    id="p1ListenEnBtn"
-                    type="button"
-                    class="btn-classroom px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 hover:bg-sky-700 text-white"
-                  >
-                    🔈 ฟังเสียงอังกฤษ
-                  </button>
-                  <button
-                    id="p1ListenThBtn"
-                    type="button"
-                    class="btn-classroom px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200"
-                  >
-                    🇹🇭 ฟังคำอธิบายไทย
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Step-by-Step Teacher Rules -->
-          <div class="space-y-2.5">
-            <h4 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-              <span>📝</span>
-              <span>หลักจำง่ายๆ ที่คุณครูสรุปให้</span>
-            </h4>
-            <ul id="p1RulesList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></ul>
-          </div>
-
-          <!-- Multiple Illustrated Examples -->
-          <div class="space-y-3 pt-2">
-            <div class="flex items-center justify-between">
-              <h4 class="text-sm sm:text-base font-extrabold text-slate-900 flex items-center gap-2">
-                <span>🎨</span>
-                <span>ตัวอย่างประกอบภาพและเสียง (กดฟังได้ทุกข้อ)</span>
-              </h4>
-            </div>
-            <div id="p1ExamplesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-          </div>
-
-          <div class="pt-3 border-t border-slate-100 flex justify-end">
-            <button
-              id="goToPhase2Btn"
-              type="button"
-              class="btn-classroom px-6 py-3 rounded-2xl text-sm sm:text-base font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
-            >
-              เข้าใจแล้ว! ไปฝึกทำตามคุณครู →
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- PHASE 2: GUIDED PRACTICE WITH TEACHER FEELING FEEDBACK -->
-      <div id="phase2Panel" class="hidden space-y-5">
-        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-100 text-sky-900">
-              ขั้นตอนที่ 2 • ฝึกทำตามคุณครู (มีคำใบ้และกำลังใจ)
-            </span>
-            <span id="p2CounterBadge" class="text-xs sm:text-sm font-extrabold text-sky-800 bg-sky-50 px-3 py-1 rounded-xl">
-              ข้อ 1 / 3
-            </span>
-          </div>
-
-          <!-- Prompt Card with SVG Illustration -->
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-gradient-to-r from-sky-50 via-white to-amber-50/70 border border-sky-200 rounded-2xl p-4 sm:p-5">
-            <div class="sm:col-span-4 visual-stage border border-sky-200/70 rounded-2xl p-3 flex items-center justify-center">
-              <div id="p2Illustration" class="w-full flex items-center justify-center"></div>
-            </div>
-            <div class="sm:col-span-8 space-y-2">
-              <p id="p2PromptInstruction" class="text-sm sm:text-base font-bold text-slate-700"></p>
-              <div id="p2PromptEn" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display"></div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="p2PromptPhonetic" class="text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-lg"></span>
-                <span id="p2PromptTh" class="text-sm font-bold text-emerald-800"></span>
-              </div>
-              <div class="pt-1 flex flex-wrap gap-2">
-                <button
-                  id="p2SpeakEnBtn"
-                  type="button"
-                  class="btn-classroom px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white"
-                >
-                  🔈 ฟังเสียงโจทย์
-                </button>
-                <button
-                  id="p2HintToggleBtn"
-                  type="button"
-                  class="btn-classroom px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900"
-                >
-                  💡 ขอคำใบ้คุณครู
-                </button>
-              </div>
-              <div id="p2HintText" class="hidden text-xs sm:text-sm text-amber-950 bg-amber-50 border border-amber-200 rounded-xl p-3"></div>
-            </div>
-          </div>
-
-          <!-- Interactive Choices / Ordering Area -->
-          <div id="p2AnswerArea"></div>
-
-          <!-- Teacher Feeling Feedback Box -->
-          <div id="p2FeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-1.5" role="status" aria-live="polite"></div>
-
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <button
-              id="p2ResetBtn"
-              type="button"
-              class="btn-classroom px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700"
-            >
-              ↺ ล้างคำตอบ
-            </button>
-            <div class="flex items-center gap-2 ml-auto">
-              <button
-                id="p2CheckBtn"
-                type="button"
-                class="btn-classroom px-5 py-2.5 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white"
-              >
-                ✓ ส่งคำตอบให้คุณครูตรวจ
-              </button>
-              <button
-                id="p2NextBtn"
-                type="button"
-                class="hidden btn-classroom px-5 py-2.5 rounded-xl text-sm font-extrabold bg-sky-600 hover:bg-sky-700 text-white"
-              >
-                ข้อถัดไป →
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- PHASE 3: CLASSROOM QUIZ & STAR REWARD -->
-      <div id="phase3Panel" class="hidden space-y-5">
-        <div id="p3QuizCard" class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-indigo-100 text-indigo-900">
-              ขั้นตอนที่ 3 • แบบทดสอบเก็บดาวประจำบท
-            </span>
-            <span id="p3CounterBadge" class="text-xs sm:text-sm font-extrabold text-indigo-800 bg-indigo-50 px-3 py-1 rounded-xl">
-              ข้อสอบ 1 / 3
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-gradient-to-r from-indigo-50 via-white to-sky-50 border border-indigo-200 rounded-2xl p-4 sm:p-5">
-            <div class="sm:col-span-4 visual-stage border border-indigo-200/70 rounded-2xl p-3 flex items-center justify-center">
-              <div id="p3Illustration" class="w-full flex items-center justify-center"></div>
-            </div>
-            <div class="sm:col-span-8 space-y-2">
-              <p id="p3PromptInstruction" class="text-sm sm:text-base font-bold text-slate-700"></p>
-              <div id="p3PromptEn" class="text-xl sm:text-2xl font-extrabold text-slate-900 font-display"></div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span id="p3PromptPhonetic" class="text-xs sm:text-sm font-bold text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-lg"></span>
-                <span id="p3PromptTh" class="text-sm font-bold text-emerald-800"></span>
-              </div>
-              <div class="pt-1">
-                <button
-                  id="p3SpeakEnBtn"
-                  type="button"
-                  class="btn-classroom px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white"
-                >
-                  🔈 ฟังเสียงโจทย์
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div id="p3AnswerArea"></div>
-
-          <div id="p3FeedbackBox" class="hidden rounded-2xl p-4 sm:p-5 border-2 space-y-1.5" role="status" aria-live="polite"></div>
-
-          <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <button
-              id="p3ResetBtn"
-              type="button"
-              class="btn-classroom px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700"
-            >
-              ↺ ล้างคำตอบ
-            </button>
-            <div class="flex items-center gap-2 ml-auto">
-              <button
-                id="p3CheckBtn"
-                type="button"
-                class="btn-classroom px-5 py-2.5 rounded-xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white"
-              >
-                ✓ ตรวจคำตอบ
-              </button>
-              <button
-                id="p3NextBtn"
-                type="button"
-                class="hidden btn-classroom px-5 py-2.5 rounded-xl text-sm font-extrabold bg-indigo-600 hover:bg-indigo-700 text-white"
-              >
-                ข้อถัดไป →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <!-- Summary Report Card -->
-        <div id="p3SummaryCard" class="hidden bg-white rounded-3xl p-6 sm:p-8 border-2 border-emerald-300 shadow-md text-center space-y-5">
-          <div id="p3StarsBig" class="text-5xl tracking-wider">⭐⭐⭐</div>
-          <div class="space-y-1.5">
-            <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-900">
-              ผลการเรียนประจำบท
-            </span>
-            <h3 id="p3SummaryHeading" class="text-2xl font-extrabold text-slate-900"></h3>
-            <p id="p3SummarySubtext" class="text-sm sm:text-base text-slate-600"></p>
-          </div>
-          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <button
-              id="p3RetryBtn"
-              type="button"
-              class="btn-classroom px-4 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-800"
-            >
-              ↺ ทบทวนบทนี้อีกครั้ง
-            </button>
-            <button
-              id="p3NextLessonBtn"
-              type="button"
-              class="btn-classroom px-5 py-2.5 rounded-2xl text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
-            >
-              เรียนบทถัดไป →
-            </button>
-            <button
-              id="p3BackHomeBtn"
-              type="button"
-              class="btn-classroom px-4 py-2.5 rounded-2xl text-sm font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200"
-            >
-              กลับหน้าห้องเรียนรวม
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Parent / Teacher Control Modal -->
-    <div
-      id="parentModal"
-      class="fixed inset-0 z-50 hidden bg-slate-950/50 backdrop-blur-xs flex items-center justify-center p-4"
-      role="dialog"
-      aria-modal="true"
-    >
-      <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-xl border border-slate-200 space-y-4 animate-pop">
-        <div class="flex items-center justify-between">
-          <h3 class="text-lg font-extrabold text-slate-900">🛡️ ตั้งค่าสำหรับผู้ปกครองและคุณครู</h3>
-          <button
-            id="closeParentModalBtn"
-            type="button"
-            class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold"
-          >
-            ✕
-          </button>
-        </div>
-
-        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-          ค่าเริ่มต้นจะปลดล็อกบทเรียนตามลำดับตั้งแต่ชั้นอนุบาลจนถึง ป.6 หากต้องการให้เด็กเลือกเรียนข้ามบทหรือทบทวนชั้นใดก็ได้ สามารถเปิดปลดล็อกทั้งหมดได้ทันที
-        </p>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-sm font-bold text-slate-900">ปลดล็อกทุกบทเรียน (อนุบาล – ป.6)</div>
-            <div class="text-xs text-slate-500">เข้าเรียนได้ทุกชั้นและทุกโซนทันที</div>
-          </div>
-          <input id="unlockAllCheckbox" type="checkbox" class="w-5 h-5 rounded text-emerald-600" />
-        </div>
-
-        <div id="parentNotice" class="hidden rounded-xl px-3.5 py-2 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200"></div>
-
-        <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
-          <button
-            id="clearAllProgressBtn"
-            type="button"
-            class="btn-classroom px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200"
-          >
-            🗑️ ล้างคะแนนทั้งหมด
-          </button>
-          <button
-            id="saveParentModalBtn"
-            type="button"
-            class="btn-classroom px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-sky-600 hover:bg-sky-700 text-white"
-          >
-            ตกลง
-          </button>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; margin-top:14px;">
+        <button class="btn btn-outline btn-sm" style="color:var(--danger); border-color:#fecaca;" onclick="resetProgress()">🗑️ ล้างดาวและความคืบหน้า</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline btn-sm" onclick="closeSettingsModal()">ปิด</button>
+          <button class="btn btn-primary btn-sm" onclick="saveSettings()">บันทึกการตั้งค่า</button>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    (function () {
-      'use strict';
+    const STORAGE_KEY = "kru_english_v1_state";
 
-      const STORAGE_KEY = 'kru_english_k6_v3_state';
-
-      const GRADES = [
-        { id: 'all', label: 'ทุกชั้นเรียน' },
-        { id: 'k1-3', label: 'อนุบาล 1–3' },
-        { id: 'p1-2', label: 'ป.1 – ป.2' },
-        { id: 'p3-4', label: 'ป.3 – ป.4' },
-        { id: 'p5-6', label: 'ป.5 – ป.6' },
-      ];
-
-      const ZONES = [
-        { id: 0, label: 'ทุกโซน (6 โซน)' },
-        { id: 1, label: 'โซน 1: ตัวอักษรและเสียง' },
-        { id: 2, label: 'โซน 2: คำศัพท์รอบตัว' },
-        { id: 3, label: 'โซน 3: ประโยคพื้นฐาน' },
-        { id: 4, label: 'โซน 4: ไวยากรณ์และกาล' },
-        { id: 5, label: 'โซน 5: บทสนทนาจริง' },
-        { id: 6, label: 'โซน 6: อ่านเขียนและสำนวน' },
-      ];
-
-      // Colorful SVG Illustration Generator
-      const svgArt = {
-        getIllustration(keyword, heightClass) {
-          const k = String(keyword || '').toLowerCase();
-          const h = heightClass || 'h-24';
-
-          if (k.includes('apple') || k.includes('red') || k.includes('แอปเปิล') || k.includes('แดง')) {
-            return this.wrap(h, '#fee2e2', `
-              <circle cx="60" cy="50" r="23" fill="#ef4444" stroke="#991b1b" stroke-width="2.5"/>
-              <path d="M60 27 Q66 15 76 19" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
-              <ellipse cx="52" cy="23" rx="7" ry="3.5" transform="rotate(-20 52 23)" fill="#22c55e"/>
-              <circle cx="52" cy="43" r="4.5" fill="#fca5a5" opacity="0.75"/>
-            `);
-          }
-          if (k.includes('cat') || k.includes('แมว')) {
-            return this.wrap(h, '#ffedd5', `
-              <circle cx="60" cy="50" r="22" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
-              <polygon points="40,34 36,16 52,29" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
-              <polygon points="80,34 84,16 68,29" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
-              <circle cx="52" cy="48" r="3" fill="#1e293b"/><circle cx="68" cy="48" r="3" fill="#1e293b"/>
-              <polygon points="57,54 63,54 60,58" fill="#e11d48"/>
-              <path d="M32 52 L44 54 M32 59 L44 57 M88 52 L76 54 M88 59 L76 57" stroke="#7c2d12" stroke-width="2" stroke-linecap="round"/>
-            `);
-          }
-          if (k.includes('dog') || k.includes('สุนัข') || k.includes('หมา')) {
-            return this.wrap(h, '#fef3c7', `
-              <circle cx="60" cy="50" r="21" fill="#d97706" stroke="#78350f" stroke-width="2.5"/>
-              <ellipse cx="37" cy="48" rx="7" ry="15" transform="rotate(15 37 48)" fill="#92400e"/>
-              <ellipse cx="83" cy="48" rx="7" ry="15" transform="rotate(-15 83 48)" fill="#92400e"/>
-              <circle cx="52" cy="46" r="3" fill="#1e293b"/><circle cx="68" cy="46" r="3" fill="#1e293b"/>
-              <circle cx="60" cy="54" r="4.5" fill="#1e293b"/>
-              <path d="M56 61 Q60 68 64 61" fill="#fb7185" stroke="#be123c" stroke-width="2"/>
-            `);
-          }
-          if (k.includes('sun') || k.includes('yellow') || k.includes('พระอาทิตย์') || k.includes('เหลือง')) {
-            return this.wrap(h, '#fef9c3', `
-              <circle cx="60" cy="48" r="18" fill="#facc15" stroke="#ca8a04" stroke-width="2.5"/>
-              <g stroke="#eab308" stroke-width="3" stroke-linecap="round">
-                <line x1="60" y1="12" x2="60" y2="22"/><line x1="60" y1="74" x2="60" y2="84"/>
-                <line x1="24" y1="48" x2="34" y2="48"/><line x1="86" y1="48" x2="96" y2="48"/>
-                <line x1="34" y1="22" x2="41" y2="29"/><line x1="79" y1="67" x2="86" y2="74"/>
-                <line x1="86" y1="22" x2="79" y2="29"/><line x1="41" y1="67" x2="34" y2="74"/>
-              </g>
-            `);
-          }
-          if (k.includes('blue') || k.includes('rain') || k.includes('water') || k.includes('drink') || k.includes('ฟ้า') || k.includes('ฝน') || k.includes('น้ำ')) {
-            return this.wrap(h, '#e0f2fe', `
-              <path d="M28 52 Q28 26 60 26 Q92 26 92 52 Z" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/>
-              <path d="M60 52 L60 72 Q60 79 52 79" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>
-              <path d="M38 58 L34 68 M60 58 L56 68 M82 58 L78 68" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-            `);
-          }
-          if (k.includes('book') || k.includes('read') || k.includes('story') || k.includes('write') || k.includes('หนังสือ') || k.includes('อ่าน')) {
-            return this.wrap(h, '#eef2ff', `
-              <path d="M24 28 Q42 24 60 32 Q78 24 96 28 L96 74 Q78 70 60 78 Q42 70 24 74 Z" fill="#ffffff" stroke="#4f46e5" stroke-width="2.5"/>
-              <line x1="60" y1="32" x2="60" y2="78" stroke="#4f46e5" stroke-width="2.5"/>
-              <line x1="33" y1="42" x2="51" y2="42" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="33" y1="52" x2="51" y2="52" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="69" y1="42" x2="87" y2="42" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
-            `);
-          }
-          if (k.includes('morning') || k.includes('hello') || k.includes('thank') || k.includes('sorry') || k.includes('ทักทาย') || k.includes('สนทนา')) {
-            return this.wrap(h, '#fdf2f8', `
-              <rect x="22" y="22" width="54" height="36" rx="12" fill="#f43f5e"/>
-              <polygon points="34,58 44,58 34,68" fill="#f43f5e"/>
-              <rect x="46" y="42" width="52" height="32" rx="12" fill="#3b82f6"/>
-              <circle cx="38" cy="40" r="3" fill="#fff"/><circle cx="49" cy="40" r="3" fill="#fff"/><circle cx="60" cy="40" r="3" fill="#fff"/>
-            `);
-          }
-          if (k.includes('bus') || k.includes('zoo') || k.includes('park') || k.includes('go') || k.includes('ไป') || k.includes('เที่ยว')) {
-            return this.wrap(h, '#dcfce7', `
-              <rect x="26" y="24" width="68" height="42" rx="10" fill="#eab308" stroke="#854d0e" stroke-width="2.5"/>
-              <rect x="34" y="31" width="52" height="16" rx="4" fill="#e0f2fe"/>
-              <circle cx="42" cy="68" r="7" fill="#1e293b"/><circle cx="78" cy="68" r="7" fill="#1e293b"/>
-            `);
-          }
-          if (k.includes('cake') || k.includes('eat') || k.includes('food') || k.includes('กิน') || k.includes('อาหาร')) {
-            return this.wrap(h, '#fff7ed', `
-              <ellipse cx="60" cy="64" rx="34" ry="8" fill="#cbd5e1"/>
-              <path d="M34 62 L34 44 Q60 32 86 44 L86 62 Z" fill="#fb923c" stroke="#c2410c" stroke-width="2.5"/>
-              <circle cx="60" cy="33" r="6" fill="#ef4444"/>
-            `);
-          }
-
-          // Default colorful ABC / Classroom Board
-          return this.wrap(h, '#f0f9ff', `
-            <rect x="24" y="20" width="72" height="52" rx="14" fill="#ffffff" stroke="#0284c7" stroke-width="2.5"/>
-            <circle cx="92" cy="22" r="8" fill="#f59e0b"/>
-            <text x="60" y="53" text-anchor="middle" font-size="22" font-weight="800" fill="#0369a1" font-family="Inter, sans-serif">A • B • C</text>
-          `);
-        },
-
-        wrap(heightClass, bgColor, inner) {
-          return `<svg viewBox="0 0 120 92" class="w-full ${heightClass} max-w-[165px] rounded-2xl select-none" role="img" aria-label="ภาพประกอบบทเรียน"><rect x="2" y="2" width="116" height="88" rx="14" fill="${bgColor}"/>${inner}</svg>`;
-        },
-      };
-
-      // Complete 12-Lesson Curriculum spanning K.1-K.3 through P.1-P.6 across all 6 Zones
-      const LESSONS = [
-        {
-          id: 'k1-z1-1',
-          gradeGroup: 'k1-3',
-          gradeLabel: 'อนุบาล 1–3',
-          zoneNumber: 1,
-          zoneName: 'ตัวอักษรและเสียง',
-          emoji: '🔤',
-          title: 'รู้จักตัวอักษร A B C และเสียงเริ่มต้น',
-          summary: 'ปูพื้นฐานการฟังเสียงพยัญชนะและสระเริ่มต้นผ่านภาพสัตว์และผลไม้รอบตัว',
-          miniLesson: {
-            headline: 'มาเริ่มต้นรู้จักเสียงของตัวอักษร A, B และ C กัน{p}',
-            explanation:
-              'ในภาษาอังกฤษ ตัวอักษรแต่ละตัวมีทั้ง "ชื่อเรียก" และ "เสียงอ่าน" เวลานำไปขึ้นต้นคำศัพท์ เช่น ตัว A ออกเสียง /แอ/ เหมือนคำว่า Apple (แอปเปิล), ตัว B ออกเสียง /เบอะ/ เหมือนคำว่า Ball (ลูกบอล) และตัว C ออกเสียง /เคอะ/ เหมือนคำว่า Cat (แมว) ถ้านักเรียนจำเสียงเริ่มต้นได้ จะอ่านคำใหม่ๆ ได้ง่ายขึ้นมากเลย{p}',
-            targetEn: 'A is for Apple, C is for Cat',
-            targetPhonetic: 'อ่านว่า: เอ อิส ฟอร์ แอป-เพิล, ซี อิส ฟอร์ แคท',
-            targetTh: 'ตัว A สำหรับแอปเปิล ตัว C สำหรับแมว',
-            rules: [
-              'ตัว A พิมพ์ใหญ่ และ a พิมพ์เล็ก ออกเสียงสระ /แอ/ ในคำว่า Apple และ Ant',
-              'ตัว B พิมพ์ใหญ่ และ b พิมพ์เล็ก ออกเสียง /บ/ ในคำว่า Ball และ Book',
-              'ตัว C พิมพ์ใหญ่ และ c พิมพ์เล็ก ออกเสียง /ค/ ในคำว่า Cat และ Car',
-              'เวลาฝึกให้ชี้ภาพแล้วออกเสียงเริ่มต้นช้าๆ ชัดๆ 2 รอบก่อนพูดเต็มคำ',
-            ],
-            examples: [
-              {
-                en: 'Apple',
-                phonetic: 'แอพ-เพิล',
-                th: 'แอปเปิล',
-                note: 'ขึ้นต้นด้วย A ออกเสียง /แอ/ สังเกตผลสีแดงมีใบสีเขียว',
-              },
-              {
-                en: 'Cat',
-                phonetic: 'แคท',
-                th: 'แมว',
-                note: 'ขึ้นต้นด้วย C ออกเสียง /ค/ ผสมสระแอะและตัวสะกด ท',
-              },
-              {
-                en: 'Sun',
-                phonetic: 'ซัน',
-                th: 'พระอาทิตย์',
-                note: 'ขึ้นต้นด้วย S ออกเสียง /ซ/ เหมือนเสียงลมเบาๆ',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'ดูภาพแล้วช่วยคุณครูเลือกคำศัพท์ที่ขึ้นต้นด้วยตัว A หน่อย{p}',
-              en: 'A — /æ/ sound',
-              phonetic: 'อ่านว่า: แอพ-เพิล',
-              th: 'แอปเปิล',
-              hint: 'ผลไม้สีแดงลูกกลมที่ขึ้นต้นด้วยตัวอักษร A',
-              options: ['Apple', 'Cat', 'Dog', 'Sun'],
-              answer: 'Apple',
-              explain: 'Apple ขึ้นต้นด้วยตัว A ออกเสียง /แอ/ แปลว่า แอปเปิล{p}',
-            },
-            {
-              type: 'order',
-              instruction: 'ลองเรียงตัวอักษรให้เป็นคำว่า "แมว" (cat) ตามเสียงที่คุณครูสอน{p}',
-              en: 'cat',
-              phonetic: 'อ่านว่า: แคท',
-              th: 'แมว',
-              hint: 'ขึ้นต้นด้วย c ตามด้วย a และลงท้ายด้วย t',
-              tiles: ['t', 'c', 'a'],
-              answer: ['c', 'a', 't'],
-              explain: 'c + a + t รวมกันเป็นคำว่า cat แปลว่า แมว{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'ตัวอักษร C ในคำว่า Cat ออกเสียงเริ่มต้นคล้ายเสียงใดในภาษาไทย?',
-              en: 'Cat',
-              phonetic: 'อ่านว่า: แคท',
-              th: 'แมว',
-              options: ['เสียง ค (k)', 'เสียง ม (m)', 'เสียง ซ (s)', 'เสียง น (n)'],
-              answer: 'เสียง ค (k)',
-              explain: 'ตัว C ในคำว่า Cat ออกเสียง /ค/ (แคท = แมว){p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'คำว่า "Sun" มีความหมายตรงกับภาพใด?',
-              en: 'Sun',
-              phonetic: 'อ่านว่า: ซัน',
-              th: 'พระอาทิตย์',
-              options: ['พระอาทิตย์', 'แมวเหมียว', 'หนังสือ', 'รถบัส'],
-              answer: 'พระอาทิตย์',
-              explain: 'Sun แปลว่า พระอาทิตย์ ขึ้นต้นด้วยตัว S{p}',
-            },
-          ],
-        },
-        {
-          id: 'k1-z2-2',
-          gradeGroup: 'k1-3',
-          gradeLabel: 'อนุบาล 1–3',
-          zoneNumber: 2,
-          zoneName: 'คำศัพท์รอบตัว',
-          emoji: '🎨',
-          title: 'สีสันสดใสและสัตว์น่ารักรอบตัว',
-          summary: 'เรียนรู้คำศัพท์บอกสี Red, Blue, Yellow คู่กับชื่อสัตว์ใกล้ตัว',
-          miniLesson: {
-            headline: 'มาจับคู่สีสันกับสัตว์น่ารักรอบตัวกัน{p}',
-            explanation:
-              'เวลานักเรียนอยากบอกลักษณะสิ่งของในภาษาอังกฤษ เราจะวาง "คำบอกสี" ไว้หน้า "คำนาม" เสมอ เช่น a red apple (แอปเปิลสีแดง) หรือ a yellow sun (พระอาทิตย์สีเหลือง) จำสลับตำแหน่งกับภาษาไทยนิดเดียวก็พูดได้คล่องเลย{p}',
-            targetEn: 'A red apple and a blue sky',
-            targetPhonetic: 'อ่านว่า: อะ เรด แอพ-เพิล แอนด์ อะ บลู สกาย',
-            targetTh: 'แอปเปิลสีแดงและท้องฟ้าสีฟ้า',
-            rules: [
-              'Red (เรด) = สีแดง • Blue (บลู) = สีฟ้า/สีน้ำเงิน • Yellow (เยล-โลว์) = สีเหลือง',
-              'Dog (ด็อก) = สุนัข • Cat (แคท) = แมว • Bird (เบิร์ด) = นก',
-              'วางคำบอกสีไว้หน้าคำนามเสมอ เช่น a yellow bird (นกสีเหลือง)',
-              'ฝึกชี้สิ่งของในบ้านแล้วเรียกชื่อสีเป็นภาษาอังกฤษทุกวัน',
-            ],
-            examples: [
-              {
-                en: 'Red apple',
-                phonetic: 'เรด แอพ-เพิล',
-                th: 'แอปเปิลสีแดง',
-                note: 'วางคำว่า Red (สีแดง) ไว้หน้าคำว่า apple',
-              },
-              {
-                en: 'Yellow sun',
-                phonetic: 'เยล-โลว์ ซัน',
-                th: 'พระอาทิตย์สีเหลือง',
-                note: 'Yellow แปลว่า สีเหลือง สดใสเหมือนแสงแดด',
-              },
-              {
-                en: 'Brown dog',
-                phonetic: 'บราวน์ ด็อก',
-                th: 'สุนัขสีน้ำตาล',
-                note: 'Dog แปลว่า สุนัข ใช้เรียกน้องหมาแสนรู้',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'สีของท้องฟ้าและน้ำฝนในภาพตรงกับคำศัพท์สีใด{p}?',
-              en: 'Blue',
-              phonetic: 'อ่านว่า: บลู',
-              th: 'สีฟ้า / สีน้ำเงิน',
-              hint: 'ขึ้นต้นด้วยตัว B อ่านว่า บลู',
-              options: ['Blue', 'Red', 'Yellow', 'Green'],
-              answer: 'Blue',
-              explain: 'Blue แปลว่า สีฟ้า หรือสีน้ำเงิน{p}',
-            },
-            {
-              type: 'order',
-              instruction: 'เรียงคำให้เป็นวลีแปลว่า "แอปเปิลสีแดงหนึ่งผล" ให้ถูกต้อง{p}',
-              en: 'a red apple',
-              phonetic: 'อ่านว่า: อะ เรด แอพ-เพิล',
-              th: 'แอปเปิลสีแดงหนึ่งผล',
-              hint: 'เริ่มด้วย a ตามด้วยสี red แล้วค่อยคำว่า apple',
-              tiles: ['apple', 'a', 'red'],
-              answer: ['a', 'red', 'apple'],
-              explain: 'a red apple วางสีไว้หน้าคำนามได้ถูกต้องเลย{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'คำว่า "Dog" แปลว่าสัตว์ชนิดใด?',
-              en: 'Dog',
-              phonetic: 'อ่านว่า: ด็อก',
-              th: 'สุนัข',
-              options: ['สุนัข', 'ปลา', 'ช้าง', 'เป็ด'],
-              answer: 'สุนัข',
-              explain: 'Dog แปลว่า สุนัข{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'คำว่า "Yellow" ตรงกับสีใด?',
-              en: 'Yellow',
-              phonetic: 'อ่านว่า: เยล-โลว์',
-              th: 'สีเหลือง',
-              options: ['สีเหลือง', 'สีแดง', 'สีดำ', 'สีขาว'],
-              answer: 'สีเหลือง',
-              explain: 'Yellow แปลว่า สีเหลือง{p}',
-            },
-          ],
-        },
-        {
-          id: 'p1-z2-3',
-          gradeGroup: 'p1-2',
-          gradeLabel: 'ป.1 – ป.2',
-          zoneNumber: 2,
-          zoneName: 'คำศัพท์รอบตัว',
-          emoji: '🍎',
-          title: 'คำกริยาพื้นฐานในชีวิตประจำวัน',
-          summary: 'รู้จักคำบอกการกระทำ Eat, Drink, Read, Go ที่เด็กใช้พูดทุกวัน',
-          miniLesson: {
-            headline: 'มารู้จักคำกริยาบอกการกระทำใกล้ตัวกัน{p}',
-            explanation:
-              'คำกริยา (Verb) คือคำที่บอกว่าเรากำลังทำอะไรอยู่ เช่น กิน ดื่ม อ่าน หรือไปไหน เมื่อเรารู้คำกริยาพื้นฐานเหล่านี้แล้ว เราจะนำไปแต่งประโยคบอกความต้องการของตัวเองได้ทันที เช่น I eat cake. (ฉันกินเค้ก) หรือ I read a book. (ฉันอ่านหนังสือ){p}',
-            targetEn: 'Eat, Drink, Read, Go',
-            targetPhonetic: 'อ่านว่า: อีท, ดริงค์, รีด, โก',
-            targetTh: 'กิน, ดื่ม, อ่าน, ไป',
-            rules: [
-              'Eat (อีท) = กิน / รับประทาน • Drink (ดริงค์) = ดื่มน้ำหรือเครื่องดื่ม',
-              'Read (รีด) = อ่านหนังสือ • Write (ไรท์) = เขียนหนังสือ',
-              'Go (โก) = ไป • Come (คัม) = มา',
-              'เวลาพูดถึงตัวเองให้วางคำว่า I (ฉัน) ไว้หน้าคำกริยาเหล่านี้ได้เลย',
-            ],
-            examples: [
-              {
-                en: 'Eat cake',
-                phonetic: 'อีท เค้ก',
-                th: 'กินเค้ก',
-                note: 'Eat ใช้กับการรับประทานอาหารหรือขนม',
-              },
-              {
-                en: 'Drink water',
-                phonetic: 'ดริงค์ วอ-เตอร์',
-                th: 'ดื่มน้ำ',
-                note: 'Drink ใช้กับของเหลว เช่น น้ำ นม น้ำผลไม้',
-              },
-              {
-                en: 'Read a book',
-                phonetic: 'รีด อะ บุ๊ก',
-                th: 'อ่านหนังสือหนึ่งเล่ม',
-                note: 'Read อ่านว่า รีด แปลว่า อ่าน',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'เมื่อนักเรียนต้องการ "ดื่มน้ำ" ควรใช้คำกริยาคำใด{p}?',
-              en: 'Drink water',
-              phonetic: 'อ่านว่า: ดริงค์ วอ-เตอร์',
-              th: 'ดื่มน้ำ',
-              hint: 'ขึ้นต้นด้วยตัว D อ่านว่า ดริงค์',
-              options: ['Drink', 'Read', 'Sleep', 'Jump'],
-              answer: 'Drink',
-              explain: 'Drink แปลว่า ดื่ม ใช้คู่กับน้ำหรือนม{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'คำว่า "Read" ตรงกับการกระทำในภาพใด?',
-              en: 'Read',
-              phonetic: 'อ่านว่า: รีด',
-              th: 'อ่าน',
-              hint: 'ทำกับหนังสือหรือนิทาน',
-              options: ['อ่านหนังสือ', 'วิ่งแข่ง', 'ว่ายน้ำ', 'ขับรถ'],
-              answer: 'อ่านหนังสือ',
-              explain: 'Read แปลว่า อ่าน{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'คำกริยาใดแปลว่า "กิน / รับประทาน"?',
-              en: 'Eat',
-              phonetic: 'อ่านว่า: อีท',
-              th: 'กิน',
-              options: ['Eat', 'Go', 'Sit', 'Open'],
-              answer: 'Eat',
-              explain: 'Eat แปลว่า กิน หรือรับประทาน{p}',
-            },
-            {
-              type: 'order',
-              instruction: 'เรียงคำให้เป็นวลีแปลว่า "อ่านหนังสือหนึ่งเล่ม"',
-              en: 'read a book',
-              phonetic: 'อ่านว่า: รีด อะ บุ๊ก',
-              th: 'อ่านหนังสือหนึ่งเล่ม',
-              tiles: ['book', 'read', 'a'],
-              answer: ['read', 'a', 'book'],
-              explain: 'read a book แปลว่า อ่านหนังสือหนึ่งเล่ม{p}',
-            },
-          ],
-        },
-        {
-          id: 'p1-z3-4',
-          gradeGroup: 'p1-2',
-          gradeLabel: 'ป.1 – ป.2',
-          zoneNumber: 3,
-          zoneName: 'ประโยคพื้นฐาน',
-          emoji: '🧩',
-          title: 'สร้างประโยคบอกเล่าแรก (I like ... / I am ...)',
-          summary: 'ฝึกเรียงประธาน + กริยา + กรรม เพื่อบอกสิ่งที่ชอบและแนะนำตัวเอง',
-          miniLesson: {
-            headline: 'มาประกอบคำศัพท์เป็นประโยคสมบูรณ์แบบกัน{p}',
-            explanation:
-              'ประโยคภาษาอังกฤษพื้นฐานเรียงลำดับคล้ายภาษาไทยเลยคือ "ประธาน + กริยา + กรรม" เช่น I (ฉัน) + like (ชอบ) + apples (แอปเปิล) และถ้าอยากแนะนำตัวว่าเป็นใคร ให้ใช้ I am ตามด้วยชื่อหรือสถานะ เช่น I am a student. (ฉันเป็นนักเรียน){p}',
-            targetEn: 'I like apples. / I am happy.',
-            targetPhonetic: 'อ่านว่า: ไอ ไลค์ แอพ-เพิลส์ / ไอ แอม แฮป-พี',
-            targetTh: 'ฉันชอบแอปเปิล / ฉันมีความสุข',
-            rules: [
-              'ขึ้นต้นประโยคภาษาอังกฤษด้วยตัวพิมพ์ใหญ่เสมอ (เช่น I, He, She)',
-              'I like + สิ่งที่ชอบ เช่น I like cats. (ฉันชอบแมว)',
-              'I am + ชื่อหรือความรู้สึก เช่น I am happy. (ฉันมีความสุข)',
-              'จบประโยคบอกเล่าทุกครั้งต้องใส่จุด Full stop (.) ท้ายประโยค',
-            ],
-            examples: [
-              {
-                en: 'I like apples.',
-                phonetic: 'ไอ ไลค์ แอพ-เพิลส์',
-                th: 'ฉันชอบแอปเปิล',
-                note: 'บอกความชอบโดยเติม -s ท้าย apples เมื่อชอบโดยทั่วไป',
-              },
-              {
-                en: 'I like dogs.',
-                phonetic: 'ไอ ไลค์ ด็อกส์',
-                th: 'ฉันชอบสุนัข',
-                note: 'โครงสร้างเดิม เปลี่ยนแค่คำนามด้านหลัง',
-              },
-              {
-                en: 'She reads a book.',
-                phonetic: 'ชี รีดส์ อะ บุ๊ก',
-                th: 'เธออ่านหนังสือ',
-                note: 'เมื่อประธานเป็น She คนเดียว กริยา read เติม -s',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'order',
-              instruction: 'ช่วยคุณครูเรียงคำให้เป็นประโยค "ฉันชอบแอปเปิล" หน่อย{p}',
-              en: 'I like apples.',
-              phonetic: 'อ่านว่า: ไอ ไลค์ แอพ-เพิลส์',
-              th: 'ฉันชอบแอปเปิล',
-              hint: 'เริ่มด้วย I ตามด้วยคำกริยา like และจบด้วย apples.',
-              tiles: ['apples.', 'I', 'like'],
-              answer: ['I', 'like', 'apples.'],
-              explain: 'I like apples. เรียงตามลำดับ ประธาน + กริยา + กรรม ได้ถูกต้อง{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'คำกริยาใดใช้คู่กับประธาน "I" ในประโยค "I ___ a student."?',
-              en: 'I ___ a student.',
-              phonetic: 'อ่านว่า: ไอ แอม อะ สตู-เดนท์',
-              th: 'ฉันเป็นนักเรียน',
-              hint: 'ใช้คู่กับ I เสมอ',
-              options: ['am', 'is', 'are', 'were'],
-              answer: 'am',
-              explain: 'ประธาน I ใช้คู่กับ am เสมอ (I am a student.){p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'order',
-              instruction: 'เรียงคำให้เป็นประโยค "เธออ่านหนังสือ"',
-              en: 'She reads a book.',
-              phonetic: 'อ่านว่า: ชี รีดส์ อะ บุ๊ก',
-              th: 'เธออ่านหนังสือ',
-              tiles: ['a', 'She', 'book.', 'reads'],
-              answer: ['She', 'reads', 'a', 'book.'],
-              explain: 'She reads a book. แปลว่า เธออ่านหนังสือ{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'ประโยค "They are happy." แปลว่าอะไร?',
-              en: 'They are happy.',
-              phonetic: 'อ่านว่า: เดย์ อาร์ แฮป-พี',
-              th: 'พวกเขามีความสุข',
-              options: ['พวกเขามีความสุข', 'พวกเขากำลังนอน', 'พวกเขาหิวข้าว', 'พวกเขาเดินกลับบ้าน'],
-              answer: 'พวกเขามีความสุข',
-              explain: 'They are happy. แปลว่า พวกเขามีความสุข{p}',
-            },
-          ],
-        },
-        {
-          id: 'p3-z3-5',
-          gradeGroup: 'p3-4',
-          gradeLabel: 'ป.3 – ป.4',
-          zoneNumber: 3,
-          zoneName: 'ประโยคพื้นฐาน',
-          emoji: '❓',
-          title: 'ประโยคปฏิเสธและคำถาม What / Where / Do',
-          summary: 'หัดปฏิเสธสิ่งที่ไม่ชอบด้วย don’t/doesn’t และตั้งคำถามพื้นฐาน',
-          miniLesson: {
-            headline: 'มาหัดปฏิเสธและตั้งคำถามภาษาอังกฤษกัน{p}',
-            explanation:
-              'เมื่อต้องการบอกว่า "ไม่ทำ" หรือ "ไม่ชอบ" ให้วาง don’t (ใช้กับ I, You, We, They) หรือ doesn’t (ใช้กับ He, She, It) ไว้หน้าคำกริยาแท้ ส่วนการตั้งคำถามใช้ What (อะไร) ถามสิ่งของ และ Where (ที่ไหน) ถามสถานที่{p}',
-            targetEn: "I don't like rain. / Where is the bus?",
-            targetPhonetic: 'อ่านว่า: ไอ โดนท์ ไลค์ เรน / แวร์ อิส เดอะ บัส',
-            targetTh: 'ฉันไม่ชอบฝน / รถบัสอยู่ที่ไหน',
-            rules: [
-              "I / You / We / They ใช้ don't + กริยาช่อง 1 (ไม่เติม s)",
-              "He / She / It ใช้ doesn't + กริยาช่อง 1 (ตัด s ออกเสมอ)",
-              'What (วอท) ใช้ถาม "อะไร" เช่น What is your name?',
-              'Where (แวร์) ใช้ถาม "ที่ไหน" เช่น Where is the library?',
-            ],
-            examples: [
-              {
-                en: "I don't eat spicy food.",
-                phonetic: 'ไอ โดนท์ อีท สไป-ซี ฟู้ด',
-                th: 'ฉันไม่กินอาหารรสเผ็ด',
-                note: "ใช้ don't หน้ากริยา eat เพื่อบอกปฏิเสธ",
-              },
-              {
-                en: 'What is this?',
-                phonetic: 'วอท อิส ดิส',
-                th: 'นี่คืออะไร',
-                note: 'ใช้ What ขึ้นต้นเมื่อต้องการถามชื่อสิ่งของ',
-              },
-              {
-                en: 'Where is the bus?',
-                phonetic: 'แวร์ อิส เดอะ บัส',
-                th: 'รถบัสอยู่ที่ไหน',
-                note: 'ใช้ Where ขึ้นต้นเมื่อต้องการถามหาตำแหน่งสถานที่หรือรถ',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'เลือกคำเติมให้ถูกต้อง: "I ___ like cold water." (ฉันไม่ชอบน้ำเย็น)',
-              en: 'I ___ like cold water.',
-              phonetic: 'อ่านว่า: ไอ โดนท์ ไลค์ โคลด์ วอ-เตอร์',
-              th: 'ฉันไม่ชอบน้ำเย็น',
-              hint: 'ประธาน I ใช้รูปปฏิเสธตัวไหน?',
-              options: ["don't", "doesn't", "isn't", "aren't"],
-              answer: "don't",
-              explain: "ประธาน I ใช้ don't ในประโยคปฏิเสธ{p}",
-            },
-            {
-              type: 'mcq',
-              instruction: 'ถ้าต้องการถามว่า "ห้องสมุดอยู่ที่ไหน" ใช้คำขึ้นต้นคำถามใด?',
-              en: '___ is the library?',
-              phonetic: 'อ่านว่า: แวร์ อิส เดอะ ไล-บรารี',
-              th: 'ห้องสมุดอยู่ที่ไหน',
-              hint: 'คำที่แปลว่า ที่ไหน',
-              options: ['Where', 'What', 'Who', 'When'],
-              answer: 'Where',
-              explain: 'Where แปลว่า ที่ไหน ใช้ถามตำแหน่งสถานที่{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'เลือกคำเติมให้ถูกต้อง: "She ___ play games at night."',
-              en: 'She ___ play games at night.',
-              phonetic: 'อ่านว่า: ชี ดัส-เซินท์ เพลย์ เกมส์ แอท ไนท์',
-              th: 'เธอไม่เล่นเกมตอนกลางคืน',
-              options: ["doesn't", "don't", "am not", "aren't"],
-              answer: "doesn't",
-              explain: "ประธาน She เอกพจน์ใช้ doesn't ตามด้วยกริยา play{p}",
-            },
-            {
-              type: 'order',
-              instruction: 'เรียงคำถามให้ถูกต้อง: "คุณชื่ออะไร"',
-              en: 'What is your name?',
-              phonetic: 'อ่านว่า: วอท อิส ยัวร์ เนม',
-              th: 'คุณชื่ออะไร',
-              tiles: ['your', 'What', 'name?', 'is'],
-              answer: ['What', 'is', 'your', 'name?'],
-              explain: 'What is your name? แปลว่า คุณชื่ออะไร{p}',
-            },
-          ],
-        },
-        {
-          id: 'p3-z4-6',
-          gradeGroup: 'p3-4',
-          gradeLabel: 'ป.3 – ป.4',
-          zoneNumber: 4,
-          zoneName: 'ไวยากรณ์และกาล',
-          emoji: '⏰',
-          title: 'กาลปัจจุบัน (ทำประจำ vs กำลังทำอยู่ตอนนี้)',
-          summary: 'แยกความแตกต่างระหว่าง Present Simple และ Present Continuous ให้ชัดเจน',
-          miniLesson: {
-            headline: 'มาแยกเวลา "ทำเป็นประจำ" กับ "กำลังทำอยู่ตอนนี้" กัน{p}',
-            explanation:
-              'ในภาษาอังกฤษ เวลาพูดถึงสิ่งที่ทำทุกวันเป็นกิจวัตร เราใช้ Present Simple (กริยาช่อง 1) แต่ถ้าสิ่งที่พูดกำลังเกิดขึ้นต่อหน้าต่อตาตอนนี้เลย ให้ใช้ Present Continuous คือ is / am / are + กริยาเติม -ing{p}',
-            targetEn: 'I read every day. / I am reading now.',
-            targetPhonetic: 'อ่านว่า: ไอ รีด เอฟ-รี เดย์ / ไอ แอม รีด-อิง นาว',
-            targetTh: 'ฉันอ่านหนังสือทุกวัน / ฉันกำลังอ่านหนังสือตอนนี้',
-            rules: [
-              'เห็นคำว่า every day, always, usually → ใช้กริยาปกติ (Present Simple)',
-              'เห็นคำว่า now, Look!, Listen! → ใช้ is/am/are + กริยาเติม -ing',
-              'ประธานคนเดียว (He/She/It) ใน Present Simple กริยาต้องเติม -s/-es',
-              'กริยาเติม -ing แปลว่า "กำลัง..." เสมอ',
-            ],
-            examples: [
-              {
-                en: 'I drink milk every morning.',
-                phonetic: 'ไอ ดริงค์ มิลค์ เอฟ-รี มอร์-นิง',
-                th: 'ฉันดื่มนมทุกเช้า',
-                note: 'every morning บอกกิจวัตร จึงใช้ drink รูปปกติ',
-              },
-              {
-                en: 'She is reading a story now.',
-                phonetic: 'ชี อิส รีด-อิง อะ สตอ-รี นาว',
-                th: 'เธอกำลังอ่านนิทานอยู่ตอนนี้',
-                note: 'มีคำว่า now จึงใช้ is reading (กำลังอ่าน)',
-              },
-              {
-                en: 'They are eating cake.',
-                phonetic: 'เดย์ อาร์ อีท-ทิง เค้ก',
-                th: 'พวกเขากำลังกินเค้ก',
-                note: 'They ใช้คู่กับ are + eating',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'ดูคำบอกเวลา "now" แล้วเลือกคำกริยาให้ถูกต้อง: "He ___ water now."',
-              en: 'He ___ water now.',
-              phonetic: 'อ่านว่า: ฮี อิส ดริงค์-กิง วอ-เตอร์ นาว',
-              th: 'เขากำลังดื่มน้ำอยู่ตอนนี้',
-              hint: 'กำลังทำอยู่ตอนนี้ใช้ is + กริยาเติม -ing',
-              options: ['is drinking', 'drink', 'drank', 'will drink'],
-              answer: 'is drinking',
-              explain: 'มีคำว่า now แปลว่า ตอนนี้ จึงใช้ is drinking (กำลังดื่ม){p}',
-            },
-            {
-              type: 'order',
-              instruction: 'เรียงประโยค "เธอกำลังอ่านหนังสือ" ให้ถูกต้อง{p}',
-              en: 'She is reading a book.',
-              phonetic: 'อ่านว่า: ชี อิส รีด-อิง อะ บุ๊ก',
-              th: 'เธอกำลังอ่านหนังสือ',
-              hint: 'She + is + reading + a book.',
-              tiles: ['reading', 'She', 'a book.', 'is'],
-              answer: ['She', 'is', 'reading', 'a book.'],
-              explain: 'She is reading a book. แปลว่า เธอกำลังอ่านหนังสือ{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'ประโยคใดบอกกิจวัตรที่ทำทุกวัน?',
-              en: 'We ___ to school every day.',
-              phonetic: 'อ่านว่า: วี โก ทู สคูล เอฟ-รี เดย์',
-              th: 'พวกเราไปโรงเรียนทุกวัน',
-              options: ['go', 'are going', 'went', 'going'],
-              answer: 'go',
-              explain: 'every day บอกกิจวัตรประจำวัน ใช้ go รูปปกติ{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'คำว่า "is eating" แปลว่าอะไร?',
-              en: 'The cat is eating.',
-              phonetic: 'อ่านว่า: เดอะ แคท อิส อีท-ทิง',
-              th: 'แมวกำลังกินอาหาร',
-              options: ['กำลังกิน', 'กินไปแล้วเมื่อวาน', 'จะกินพรุ่งนี้', 'ไม่ชอบกิน'],
-              answer: 'กำลังกิน',
-              explain: 'is eating แปลว่า กำลังกิน{p}',
-            },
-          ],
-        },
-        {
-          id: 'p5-z4-7',
-          gradeGroup: 'p5-6',
-          gradeLabel: 'ป.5 – ป.6',
-          zoneNumber: 4,
-          zoneName: 'ไวยากรณ์และกาล',
-          emoji: '🕰️',
-          title: 'อดีตกาล (Past Simple) และอนาคตกาล (Future)',
-          summary: 'เล่าเรื่องราวที่เกิดขึ้นแล้วในอดีตและวางแผนอนาคตอย่างมั่นใจ',
-          miniLesson: {
-            headline: 'มาเล่าเรื่องอดีตและวางแผนอนาคตกัน{p}',
-            explanation:
-              'เวลาเล่าสิ่งที่ผ่านไปแล้ว เช่น เมื่อวานนี้ (yesterday) เราจะเปลี่ยนคำกริยาเป็นรูปอดีต (Past Simple) บางคำเติม -ed เช่น played แต่บางคำเปลี่ยนรูปไปเลย เช่น go → went, eat → ate ส่วนถ้าพูดถึงอนาคต เช่น พรุ่งนี้ (tomorrow) ให้ใช้ will + กริยาช่อง 1{p}',
-            targetEn: 'Yesterday I went to the zoo. Tomorrow I will read.',
-            targetPhonetic: 'อ่านว่า: เยส-เทอร์-เดย์ ไอ เว็นท์ ทู เดอะ ซู',
-            targetTh: 'เมื่อวานฉันไปสวนสัตว์ พรุ่งนี้ฉันจะอ่านหนังสือ',
-            rules: [
-              'คำบอกอดีต: yesterday (เมื่อวาน), last night (เมื่อคืน), last week (สัปดาห์ที่แล้ว)',
-              'กริยาเปลี่ยนรูปที่พบบ่อย: go → went (ไป), eat → ate (กิน), see → saw (เห็น)',
-              'คำบอกอนาคต: tomorrow (พรุ่งนี้), next week (สัปดาห์หน้า)',
-              'โครงสร้างอนาคต: ประธาน + will + กริยาช่อง 1 (ไม่เติม s หรือ ed)',
-            ],
-            examples: [
-              {
-                en: 'We went to the park yesterday.',
-                phonetic: 'วี เว็นท์ ทู เดอะ พาร์ค เยส-เทอร์-เดย์',
-                th: 'พวกเราไปสวนสาธารณะเมื่อวานนี้',
-                note: 'went เป็นรูปอดีตของ go',
-              },
-              {
-                en: 'He ate a big cake.',
-                phonetic: 'ฮี เอท อะ บิก เค้ก',
-                th: 'เขากินเค้กชิ้นใหญ่ไปแล้ว',
-                note: 'ate เป็นรูปอดีตของ eat',
-              },
-              {
-                en: 'I will visit my grandma tomorrow.',
-                phonetic: 'ไอ วิล วิ-สิท มาย แกรนด์-มา ทู-มอร์-โรว์',
-                th: 'ฉันจะไปเยี่ยมคุณย่าพรุ่งนี้',
-                note: 'will visit แปลว่า จะไปเยี่ยม (อนาคต)',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'เปลี่ยนคำกริยา "go" ให้เป็นรูปอดีตในประโยค "Yesterday, I ___ to the zoo."',
-              en: 'Yesterday, I ___ to the zoo.',
-              phonetic: 'อ่านว่า: เยส-เทอร์-เดย์ ไอ เว็นท์ ทู เดอะ ซู',
-              th: 'เมื่อวานฉันไปสวนสัตว์',
-              hint: 'go เป็นกริยาเปลี่ยนรูปไม่เติม -ed',
-              options: ['went', 'goed', 'going', 'goes'],
-              answer: 'went',
-              explain: 'went คือรูปอดีตของ go แปลว่า ไปแล้ว{p}',
-            },
-            {
-              type: 'order',
-              instruction: 'เรียงประโยคอนาคต "ฉันจะอ่านหนังสือพรุ่งนี้" ให้ถูกต้อง{p}',
-              en: 'I will read a book tomorrow.',
-              phonetic: 'อ่านว่า: ไอ วิล รีด อะ บุ๊ก ทู-มอร์-โรว์',
-              th: 'ฉันจะอ่านหนังสือพรุ่งนี้',
-              hint: 'I + will + read + a book + tomorrow.',
-              tiles: ['will', 'I', 'tomorrow.', 'read a book'],
-              answer: ['I', 'will', 'read a book', 'tomorrow.'],
-              explain: 'I will read a book tomorrow. บอกสิ่งที่จะทำในวันพรุ่งนี้{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'รูปอดีตของคำกริยา "eat" (กิน) คือคำใด?',
-              en: 'She ___ breakfast an hour ago.',
-              phonetic: 'อ่านว่า: ชี เอท เบรค-ฟาสท์...',
-              th: 'เธอกินอาหารเช้าไปเมื่อหนึ่งชั่วโมงก่อน',
-              options: ['ate', 'eated', 'eating', 'eats'],
-              answer: 'ate',
-              explain: 'ate เป็นรูปอดีตของ eat{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'คำใดชี้ถึงเวลาในอนาคต?',
-              en: 'Tomorrow',
-              phonetic: 'อ่านว่า: ทู-มอร์-โรว์',
-              th: 'พรุ่งนี้',
-              options: ['Tomorrow', 'Yesterday', 'Last night', 'Two years ago'],
-              answer: 'Tomorrow',
-              explain: 'Tomorrow แปลว่า พรุ่งนี้{p}',
-            },
-          ],
-        },
-        {
-          id: 'p5-z5-8',
-          gradeGroup: 'p5-6',
-          gradeLabel: 'ป.5 – ป.6',
-          zoneNumber: 5,
-          zoneName: 'บทสนทนาจริง',
-          emoji: '💬',
-          title: 'บทสนทนาในชีวิตประจำวันและการขอความช่วยเหลือ',
-          summary: 'โต้ตอบสถานการณ์จริง ทั้งการทักทาย สั่งอาหาร ถามทาง และขอความช่วยเหลืออย่างสุภาพ',
-          miniLesson: {
-            headline: 'มาฝึกพูดโต้ตอบในสถานการณ์จริงอย่างสุภาพกัน{p}',
-            explanation:
-              'หัวใจของการสนทนาภาษาอังกฤษคือความสุภาพและตรงประเด็น เวลาขอความช่วยเหลือหรือสั่งของให้ใช้ Can I have ... please? หรือ Can you help me, please? และเมื่อได้รับความช่วยเหลืออย่าลืมกล่าว Thank you so much! เสมอ{p}',
-            targetEn: 'Can you help me, please? — Yes, of course!',
-            targetPhonetic: 'อ่านว่า: แคน ยู เฮลพ์ มี พลีส — เยส ออฟ คอร์ส',
-            targetTh: 'ช่วยฉันหน่อยได้ไหมครับ/คะ — ได้เลยแน่นอน!',
-            rules: [
-              'เติมคำว่า please ท้ายประโยคคำขอร้องทุกครั้งเพื่อความสุภาพ',
-              'ถามราคาใช้ How much is this? (สิ่งนี้ราคาเท่าไหร่)',
-              'ขอโทษเมื่อทำผิดหรือรบกวนใช้ Excuse me / I am sorry.',
-              'ตอบรับคำขอบคุณด้วย You are welcome. (ด้วยความยินดี)',
-            ],
-            examples: [
-              {
-                en: 'Good morning! How are you?',
-                phonetic: 'กู๊ด มอร์-นิง ฮาว อาร์ ยู',
-                th: 'สวัสดีตอนเช้า คุณสบายดีไหม',
-                note: 'ใช้ทักทายตอนเช้าและถามสารทุกข์สุกดิบ',
-              },
-              {
-                en: 'How much is this book?',
-                phonetic: 'ฮาว มัช อิส ดิส บุ๊ก',
-                th: 'หนังสือเล่มนี้ราคาเท่าไหร่',
-                note: 'ใช้ถามราคาสินค้าที่ร้านค้า',
-              },
-              {
-                en: 'Can you help me, please?',
-                phonetic: 'แคน ยู เฮลพ์ มี พลีส',
-                th: 'ช่วยฉันหน่อยได้ไหม',
-                note: 'ใช้ขอความช่วยเหลือจากคุณครู เพื่อน หรือผู้ใหญ่',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'เมื่อต้องการถามราคาของในร้านค้า ควรพูดประโยคใด{p}?',
-              en: 'How much is this?',
-              phonetic: 'อ่านว่า: ฮาว มัช อิส ดิส',
-              th: 'สิ่งนี้ราคาเท่าไหร่',
-              hint: 'How much แปลว่า เท่าไหร่',
-              options: ['How much is this?', 'What time is it?', 'Where is my cat?', 'Good night!'],
-              answer: 'How much is this?',
-              explain: 'How much is this? ใช้ถามราคาสิ่งของ{p}',
-            },
-            {
-              type: 'order',
-              instruction: 'เรียงประโยคขอความช่วยเหลืออย่างสุภาพ: "ช่วยฉันหน่อยได้ไหม"',
-              en: 'Can you help me, please?',
-              phonetic: 'อ่านว่า: แคน ยู เฮลพ์ มี พลีส',
-              th: 'ช่วยฉันหน่อยได้ไหม',
-              tiles: ['help me,', 'Can you', 'please?'],
-              answer: ['Can you', 'help me,', 'please?'],
-              explain: 'Can you help me, please? สุภาพและเข้าใจง่าย{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'เมื่อมีเพื่อนกล่าวว่า "Thank you!" เราควรตอบกลับว่าอย่างไร?',
-              en: 'You are welcome.',
-              phonetic: 'อ่านว่า: ยู อาร์ เวล-คัม',
-              th: 'ด้วยความยินดีครับ/ค่ะ',
-              options: ['You are welcome.', 'I am hungry.', 'Turn left.', 'Goodbye!'],
-              answer: 'You are welcome.',
-              explain: 'You are welcome. ใช้ตอบรับคำขอบคุณอย่างสุภาพ{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'หากเผลอเดินชนเพื่อนควรพูดขอโทษว่าอย่างไร?',
-              en: "I'm sorry.",
-              phonetic: 'อ่านว่า: ไอม์ ซอ-รี',
-              th: 'ขอโทษครับ/ค่ะ',
-              options: ["I'm sorry.", 'Nice to meet you.', 'How old are you?', 'Yes, please.'],
-              answer: "I'm sorry.",
-              explain: "I'm sorry. แปลว่า ขอโทษ{p}",
-            },
-          ],
-        },
-        {
-          id: 'p5-z6-9',
-          gradeGroup: 'p5-6',
-          gradeLabel: 'ป.5 – ป.6',
-          zoneNumber: 6,
-          zoneName: 'อ่านเขียนและสำนวน',
-          emoji: '📖',
-          title: 'การอ่านจับใจความ คำเชื่อม และสำนวนระดับสูง',
-          summary: 'เชื่อมประโยคเหตุผลด้วย because/so/but และเข้าใจสำนวนภาษาอังกฤษที่ใช้จริง',
-          miniLesson: {
-            headline: 'ก้าวสู่ระดับสูง: เชื่อมประโยคและเข้าใจสำนวนกัน{p}',
-            explanation:
-              'ในระดับ ป.5–ป.6 นักเรียนจะได้อ่านเรื่องสั้นและเขียนอธิบายเหตุผลมากขึ้น คำเชื่อมสำคัญคือ because (เพราะว่า) ใช้บอกสาเหตุ, so (ดังนั้น) ใช้บอกผลลัพธ์ และ but (แต่) ใช้บอกความขัดแย้ง รวมถึงสำนวนสนุกๆ อย่าง a piece of cake ที่แปลว่า ง่ายมาก{p}',
-            targetEn: 'I stayed home because it was raining.',
-            targetPhonetic: 'อ่านว่า: ไอ สเตย์ด โฮม บี-คอส อิท วอซ เรน-อิง',
-            targetTh: 'ฉันอยู่บ้านเพราะฝนกำลังตก',
-            rules: [
-              'because (บี-คอส) = เพราะว่า (ตามด้วยสาเหตุ)',
-              'so (โซ) = ดังนั้น / จึง (ตามด้วยผลที่เกิดขึ้น)',
-              'but (บัท) = แต่ (เชื่อมใจความที่ตรงข้ามหรือต่างกัน)',
-              'สำนวน A piece of cake = ง่ายมาก / ง่ายเหมือนปอกกล้วยเข้าปาก',
-            ],
-            examples: [
-              {
-                en: 'I brought an umbrella because it was raining.',
-                phonetic: 'ไอ บรอท แอน อัม-เบรล-ลา บี-คอส อิท วอซ เรน-อิง',
-                th: 'ฉันพกร่มมาด้วยเพราะฝนกำลังตก',
-                note: 'because เชื่อมสาเหตุที่ต้องพกร่ม',
-              },
-              {
-                en: 'I like reading, but I do not like writing.',
-                phonetic: 'ไอ ไลค์ รีด-อิง บัท ไอ ดู น็อท ไลค์ ไรท์-ทิง',
-                th: 'ฉันชอบอ่าน แต่ฉันไม่ชอบเขียน',
-                note: 'but เชื่อมความชอบสองอย่างที่ต่างกัน',
-              },
-              {
-                en: 'This English test is a piece of cake!',
-                phonetic: 'ดิส อิง-ลิช เทสท์ อิส อะ พีซ ออฟ เค้ก',
-                th: 'ข้อสอบภาษาอังกฤษชุดนี้ง่ายมากเลย!',
-                note: 'สำนวน a piece of cake ไม่ได้แปลว่าเค้ก แต่แปลว่า ง่ายมาก',
-              },
-            ],
-          },
-          practice: [
-            {
-              type: 'mcq',
-              instruction: 'เลือกคำเชื่อมแสดง "เหตุผล" ให้ถูกต้อง: "She took an umbrella ___ it was raining."',
-              en: 'She took an umbrella ___ it was raining.',
-              phonetic: 'อ่านว่า: ชี ทุค แอน อัม-เบรล-ลา บี-คอส...',
-              th: 'เธอหยิบร่มไปเพราะฝนกำลังตก',
-              hint: 'คำเชื่อมที่แปลว่า เพราะว่า',
-              options: ['because', 'but', 'or', 'until'],
-              answer: 'because',
-              explain: 'because แปลว่า เพราะว่า ใช้บอกเหตุผล{p}',
-            },
-            {
-              type: 'mcq',
-              instruction: 'สำนวน "a piece of cake" ในประโยค "The homework is a piece of cake." แปลว่าอะไร?',
-              en: 'The homework is a piece of cake.',
-              phonetic: 'อ่านว่า: เดอะ โฮม-เวิร์ค อิส อะ พีซ ออฟ เค้ก',
-              th: 'การบ้านชุดนี้ง่ายมาก',
-              hint: 'เป็นสำนวนเปรียบเทียบความง่าย',
-              options: ['ง่ายมาก', 'ยากที่สุด', 'น่าเบื่อมาก', 'หายไปหมดแล้ว'],
-              answer: 'ง่ายมาก',
-              explain: 'a piece of cake เป็นสำนวนที่แปลว่า ง่ายมาก{p}',
-            },
-          ],
-          quiz: [
-            {
-              type: 'mcq',
-              instruction: 'เลือกคำเชื่อมแสดงความขัดแย้ง: "The cat is small, ___ it runs very fast."',
-              en: 'The cat is small, ___ it runs very fast.',
-              phonetic: 'อ่านว่า: เดอะ แคท อิส สมอลล์ บัท อิท รันส์ เว-รี ฟาสท์',
-              th: 'แมวตัวเล็ก แต่มันวิ่งเร็วมาก',
-              options: ['but', 'because', 'so', 'if'],
-              answer: 'but',
-              explain: 'but แปลว่า แต่ ใช้เชื่อมใจความที่ขัดแย้งกัน{p}',
-            },
-            {
-              type: 'order',
-              instruction: 'เรียงประโยคให้สมบูรณ์: "ฉันอ่านหนังสือเพราะมันสนุก"',
-              en: 'I read books because it is fun.',
-              phonetic: 'อ่านว่า: ไอ รีด บุ๊กส์ บี-คอส อิท อิส ฟัน',
-              th: 'ฉันอ่านหนังสือเพราะมันสนุก',
-              tiles: ['because', 'I read books', 'it is fun.'],
-              answer: ['I read books', 'because', 'it is fun.'],
-              explain: 'I read books because it is fun. แปลว่า ฉันอ่านหนังสือเพราะมันสนุก{p}',
-            },
-          ],
-        },
-      ];
-
-      // Application State
-      let state = {
-        particle: 'ครับ', // 'ครับ' or 'ค่ะ'
-        autoSpeak: true,
-        unlockedAll: false,
-        gradeFilter: 'all',
-        zoneFilter: 0,
-        progress: {}, // { [lessonId]: { stars: number, completed: boolean } }
-      };
-
-      let session = {
-        lesson: null,
-        phase: 1,
-        p2Idx: 0,
-        p2Ans: null,
-        p2Checked: false,
-        p3Idx: 0,
-        p3Ans: null,
-        p3Checked: false,
-        p3Score: 0,
-      };
-
-      // Safe State Load/Save
-      function loadSavedState() {
-        try {
-          const raw = localStorage.getItem(STORAGE_KEY);
-          if (!raw) return;
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed === 'object') {
-            state.particle = parsed.particle === 'ค่ะ' ? 'ค่ะ' : 'ครับ';
-            state.autoSpeak = typeof parsed.autoSpeak === 'boolean' ? parsed.autoSpeak : true;
-            state.unlockedAll = Boolean(parsed.unlockedAll);
-            state.gradeFilter = parsed.gradeFilter || 'all';
-            state.zoneFilter = Number(parsed.zoneFilter) || 0;
-            state.progress = parsed.progress && typeof parsed.progress === 'object' ? parsed.progress : {};
-          }
-        } catch (err) {
-          console.warn('Unable to read localStorage:', err);
-        }
+    const DEFAULT_STATE = {
+      gradeId: "K1",
+      lessonIndex: 0,
+      mode: "explain", // explain | practice | quiz
+      particle: "ครับ",
+      stars: 0,
+      completedLessons: {},
+      quizAnswers: {},
+      geminiApiKey: "",
+      lastTeacherQA: {
+        question: "ทำไม She คำกริยาต้องเติม s?",
+        answerTh: "เมื่อประธานเป็นเอกพจน์บุรุษที่ 3 (He, She, It หรือชื่อคนคนเดียว) ในประโยคปัจจุบัน (Present Simple) ที่เล่าเรื่องเป็นประจำ เราจะเติม -s หรือ -es ที่คำกริยา เช่น She plays (ชี เพลส - เธอเล่น), He eats (ฮี อีทส - เขาхกิน) ครับ",
+        answerEn: "In Present Simple tense, when the subject is third-person singular (He, She, It, or one person), we add -s or -es to the verb. Example: She reads every day."
       }
+    };
 
-      function persistState() {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch (err) {
-          console.warn('Unable to write localStorage:', err);
-        }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          completedLessons: parsed.completedLessons || {},
+          quizAnswers: parsed.quizAnswers || {},
+          lastTeacherQA: parsed.lastTeacherQA || DEFAULT_STATE.lastTeacherQA
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
       }
+    }
 
-      function withParticle(text) {
-        return String(text || '').replace(/\{p\}/g, state.particle);
-      }
+    let state = loadState();
 
-      // Gentle Web Audio API Cheerful & Encouraging Chimes
-      const sfx = {
-        ctx: null,
-        playTone(freqs, durations, type) {
-          try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return;
-            if (!this.ctx) this.ctx = new AudioCtx();
-            if (this.ctx.state === 'suspended') this.ctx.resume();
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
 
-            let now = this.ctx.currentTime;
-            freqs.forEach((f, i) => {
-              const osc = this.ctx.createOscillator();
-              const gain = this.ctx.createGain();
-              osc.type = type || 'sine';
-              osc.frequency.setValueAtTime(f, now);
-              gain.gain.setValueAtTime(0.001, now);
-              gain.gain.exponentialRampToValueAtTime(0.14, now + 0.02);
-              gain.gain.exponentialRampToValueAtTime(0.001, now + durations[i]);
-              osc.connect(gain);
-              gain.connect(this.ctx.destination);
-              osc.start(now);
-              osc.stop(now + durations[i]);
-              now += durations[i] * 0.85;
-            });
-          } catch (e) {
-            // Audio not supported or blocked; fail silently
-          }
-        },
-        celebrate() {
-          this.playTone([523.25, 659.25, 783.99, 1046.5], [0.12, 0.12, 0.12, 0.28], 'triangle');
-        },
-        encourage() {
-          this.playTone([392.0, 349.23], [0.16, 0.24], 'sine');
-        },
+    function p() {
+      return state.particle === "ค่ะ" ? "ค่ะ" : "ครับ";
+    }
+
+    function svgArt(icon, bg = "#dbeafe", accent = "#2563eb") {
+      const map = {
+        abc: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="6" y="8" width="84" height="68" rx="14" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><text x="48" y="42" text-anchor="middle" font-size="22" font-weight="800" fill="#0f172a">A B C</text><text x="48" y="64" text-anchor="middle" font-size="12" font-weight="700" fill="${accent}">Phonics</text></svg>`,
+        verb: `<svg width="96" height="84" viewBox="0 0 96 84"><circle cx="48" cy="42" r="34" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><path d="M32 54 L46 34 L58 44 L70 26" fill="none" stroke="${accent}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="26" r="5" fill="#f59e0b"/></svg>`,
+        noun: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="14" y="14" width="68" height="56" rx="14" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><circle cx="38" cy="42" r="10" fill="#f59e0b"/><rect x="54" y="32" width="18" height="20" rx="4" fill="${accent}"/></svg>`,
+        grammar: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="10" y="12" width="76" height="60" rx="12" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><text x="48" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">S + V + O</text><text x="48" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="${accent}">Rule &amp; Tense</text></svg>`,
+        chat: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="12" y="14" width="44" height="32" rx="10" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><rect x="40" y="38" width="44" height="30" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="34" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Hi!</text><text x="62" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Hello!</text></svg>`,
+        read: `<svg width="96" height="84" viewBox="0 0 96 84"><path d="M16 20 Q48 12 48 24 L48 68 Q48 58 16 64 Z" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><path d="M80 20 Q48 12 48 24 L48 68 Q48 58 80 64 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/></svg>`
       };
+      return map[icon] || map.noun;
+    }
 
-      // Speech Synthesis with Safe Fallback
-      const tts = {
-        voices: [],
-        init() {
-          if (!('speechSynthesis' in window)) {
-            this.setBanner('อุปกรณ์นี้ไม่รองรับเสียงสังเคราะห์ • อ่านคำอ่านภาษาไทยและคำแปลบนจอได้ครบทุกบท', 'warn');
-            return;
-          }
-          const scan = () => {
-            try {
-              this.voices = window.speechSynthesis.getVoices() || [];
-              const hasEn = this.voices.some((v) => /^en/i.test(v.lang));
-              const hasTh = this.voices.some((v) => /^th/i.test(v.lang));
-              if (hasEn && hasTh) {
-                this.setBanner('พร้อมอ่านเสียงอังกฤษและภาษาไทย • กดฟังซ้ำได้ทุกคำและทุกประโยค', 'ok');
-              } else if (hasEn) {
-                this.setBanner('พร้อมอ่านเสียงภาษาอังกฤษ • สำหรับภาษาไทยอ่านคำแปลบนจอได้ครบทุกข้อ', 'info');
-              } else {
-                this.setBanner('เครื่องนี้ยังไม่มีแพ็กเสียง TTS ในระบบ • อ่านคำอ่านไทยและคำแปลบนจอได้ครบทุกบทโดยไม่ติดขัด', 'warn');
-              }
-            } catch (e) {
-              this.setBanner('แสดงคำอ่านภาษาไทยและคำแปลบนจอครบทุกบทเรียน', 'info');
+    // Comprehensive separated curriculum from K.1 to P.6
+    const CURRICULUM = [
+      {
+        id: "K1",
+        group: "kindergarten",
+        name: "อ.1",
+        fullName: "อนุบาล 1 (Kindergarten 1)",
+        approachTh: "เน้นหลักสูตรปฐมวัยผสานแนวทาง Montessori: สัมผัสเสียง A–Z ทีละตัว เห็นภาพจริงรอบตัว ไม่เร่งท่องจำ เรียนผ่านการเล่นและทำซ้ำอย่างสนุกสนาน",
+        approachEn: "Montessori & early preschool approach: explore one sound or object at a time with clear visuals, gentle repetition, and play.",
+        lessons: [
+          {
+            id: "k1-1",
+            title: "1. เสียงตัวอักษรเริ่มต้น A – F",
+            subtitle: "Phonics & First Sounds",
+            icon: "abc",
+            explainTh: "ในชั้น อ.1 เราเริ่มจากการฟังเสียงต้นของตัวอักษร A ถึง F และจับคู่กับภาพที่คุ้นเคย เด็กๆ ไม่ต้องกังวลเรื่องการเขียนคมชัด แค่คุ้นหูและคุ้นตาเสียงของแต่ละตัวก่อนครับ",
+            explainEn: "In Kindergarten 1, children start by hearing initial sounds A to F and matching them with familiar pictures through relaxed play.",
+            examples: [
+              { en: "A - Ant", th: "มด", phonetic: "เอ - แอนท์", art: "noun", noteTh: "เสียงต้น /แอะ/ เหมือนคำว่า Ant (มด)", noteEn: "Initial short /æ/ sound as in Ant." },
+              { en: "B - Ball", th: "ลูกบอล", phonetic: "บี - บอล", art: "noun", noteTh: "เสียงต้น /บ/ เหมือนคำว่า Ball (ลูกบอล)", noteEn: "Initial /b/ sound as in Ball." },
+              { en: "C - Cat", th: "แมว", phonetic: "ซี - แคท", art: "noun", noteTh: "เสียงต้น /ค/ เหมือนคำว่า Cat (แมว)", noteEn: "Initial /k/ sound as in Cat." },
+              { en: "D - Dog", th: "สุนัข", phonetic: "ดี - ด็อก", art: "noun", noteTh: "เสียงต้น /ด/ เหมือนคำว่า Dog (สุนัข)", noteEn: "Initial /d/ sound as in Dog." },
+              { en: "E - Egg", th: "ไข่", phonetic: "อี - เอ็ก", art: "noun", noteTh: "เสียงต้น /เอะ/ เหมือนคำว่า Egg (ไข่)", noteEn: "Initial /e/ sound as in Egg." },
+              { en: "F - Fish", th: "ปลา", phonetic: "เอฟ - ฟิช", art: "noun", noteTh: "เสียงต้น /ฟ/ เหมือนคำว่า Fish (ปลา)", noteEn: "Initial /f/ sound as in Fish." }
+            ],
+            practicePromptTh: "ลองกดฟังเสียงแต่ละคำ แล้วชี้ภาพตามคุณครูพร้อมออกเสียงดังๆ ครับ",
+            practicePromptEn: "Tap listen for each card, look at the picture, and say the word out loud.",
+            quiz: {
+              qTh: "ภาพและเสียง 'B - Ball' แปลว่าอะไรครับ?",
+              qEn: "What does 'Ball' mean in Thai?",
+              options: ["ลูกบอล", "แมว", "ปลา"],
+              answer: 0,
+              whyTh: "Ball แปลว่า ลูกบอล เริ่มด้วยเสียง /บ/ ครับ",
+              whyEn: "Ball means ลูกบอล and starts with the /b/ sound."
             }
-          };
-          scan();
-          if (typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
-            window.speechSynthesis.onvoiceschanged = scan;
+          },
+          {
+            id: "k1-2",
+            title: "2. คำกริยาท่าทางรอบตัว ชุดใหญ่",
+            subtitle: "Action Verbs for Little Learners",
+            icon: "verb",
+            explainTh: "คำกริยา (Verb) คือ 'คำบอกการกระทำ' เช่น กิน ดื่ม นอน วิ่ง กระโดด ตบมือ นั่ง ยืน เด็กๆ จะจำคำกริยาได้ดีมากเมื่อทำท่าทางประกอบไปด้วยครับ",
+            explainEn: "Verbs are action words like eat, drink, sleep, run, jump, and clap. Doing the action helps young learners remember naturally.",
+            examples: [
+              { en: "eat", th: "กิน", phonetic: "อีท", art: "verb", noteTh: "ใช้เมื่อกำลังกินข้าวหรือผลไม้", noteEn: "Used when having food or fruit." },
+              { en: "drink", th: "ดื่ม", phonetic: "ดริงค์", art: "verb", noteTh: "ใช้เมื่อดื่มน้ำหรือนม", noteEn: "Used when drinking water or milk." },
+              { en: "sleep", th: "นอน", phonetic: "สลีพ", art: "verb", noteTh: "ใช้เมื่อหลับตาพักผ่อน", noteEn: "Used when resting or sleeping." },
+              { en: "run", th: "วิ่ง", phonetic: "รัน", art: "verb", noteTh: "ใช้เมื่อวิ่งเร็วๆ", noteEn: "Used when moving fast on foot." },
+              { en: "jump", th: "กระโดด", phonetic: "จัมพ์", art: "verb", noteTh: "ใช้เมื่อกระโดดขึ้นลง", noteEn: "Used when hopping or jumping up." },
+              { en: "clap", th: "ตบมือ", phonetic: "แคลพ", art: "verb", noteTh: "ใช้เมื่อปรบมือให้กำลังใจ", noteEn: "Used when clapping hands." },
+              { en: "sit", th: "นั่ง", phonetic: "ซิท", art: "verb", noteTh: "ใช้เมื่อนั่งลงบนเก้าอี้หรือพื้น", noteEn: "Used when sitting down." },
+              { en: "stand", th: "ยืน", phonetic: "สแตนด์", art: "verb", noteTh: "ใช้เมื่อยืนตัวตรง", noteEn: "Used when standing up." }
+            ],
+            practicePromptTh: "ลุกขึ้นทำท่าตามคำกริยาแต่ละคำได้เลยครับ เช่น พอเห็นคำว่า jump ให้ลองกระโดด 1 ที!",
+            practicePromptEn: "Act out each verb! Try a little jump when you see 'jump'.",
+            quiz: {
+              qTh: "คำกริยา 'drink' แปลว่าการกระทำใดครับ?",
+              qEn: "Which action does the verb 'drink' mean?",
+              options: ["ดื่ม", "นอน", "ตบมือ"],
+              answer: 0,
+              whyTh: "drink แปลว่า ดื่ม (เช่น ดื่มน้ำ drink water) ครับ",
+              whyEn: "Drink means ดื่ม, such as drinking water."
+            }
           }
-        },
-        setBanner(msg, mode) {
-          const el = document.getElementById('ttsStatusMsg');
-          const box = document.getElementById('ttsBanner');
-          if (!el || !box) return;
-          el.textContent = msg;
-          box.className =
-            mode === 'ok'
-              ? 'bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2'
-              : mode === 'warn'
-              ? 'bg-amber-50 border border-amber-200 text-amber-950 rounded-2xl px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2'
-              : 'bg-sky-50 border border-sky-200 text-sky-900 rounded-2xl px-4 py-3 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2';
-        },
-        speak(text, lang, onNote) {
-          if (!text) return;
-          if (!('speechSynthesis' in window)) {
-            if (onNote) onNote('เครื่องนี้ไม่มีเสียงอ่าน — อ่านคำอ่านภาษาไทยบนจอได้เลย' + state.particle);
-            return;
+        ]
+      },
+      {
+        id: "K2",
+        group: "kindergarten",
+        name: "อ.2",
+        fullName: "อนุบาล 2 (Kindergarten 2)",
+        approachTh: "ต่อยอดเสียงสระสั้น การผสมคำ 3 ตัวอักษร (CVC) ตัวเลข และคำกริยาชีวิตประจำวัน เน้นวางเรียงตัวอักษรทีละตำแหน่งแบบ Montessori",
+        approachEn: "Builds short vowels, simple CVC blending, numbers, and daily verbs using hands-on step-by-step sound blending.",
+        lessons: [
+          {
+            id: "k2-1",
+            title: "1. ผสมคำสระเสียงสั้น CVC (cat, pen, pig, sun)",
+            subtitle: "Short Vowel Blending",
+            icon: "abc",
+            explainTh: "การผสมคำ CVC คือเอา พยัญชนะต้น + สระเสียงสั้น + พยัญชนะท้าย มาประสมเสียงเข้าด้วยกัน เช่น c-a-t อ่านว่า แคท (แมว) เด็กๆ จะเริ่มอ่านคำสั้นๆ ได้ด้วยตัวเองครับ",
+            explainEn: "CVC blending joins consonant + short vowel + consonant into one word, such as c-a-t = cat.",
+            examples: [
+              { en: "cat", th: "แมว", phonetic: "แคท", art: "noun", noteTh: "ค-แอะ-ท = แคท", noteEn: "c /k/ + a /æ/ + t /t/ = cat." },
+              { en: "pen", th: "ปากกา", phonetic: "เพ็น", art: "noun", noteTh: "พ-เอะ-น = เพ็น", noteEn: "p /p/ + e /e/ + n /n/ = pen." },
+              { en: "pig", th: "หมู", phonetic: "พิก", art: "noun", noteTh: "พ-อิ-ก = พิก", noteEn: "p /p/ + i /ɪ/ + g /g/ = pig." },
+              { en: "sun", th: "พระอาทิตย์", phonetic: "ซัน", art: "noun", noteTh: "ซ-อะ-น = ซัน", noteEn: "s /s/ + u /ʌ/ + n /n/ = sun." },
+              { en: "cup", th: "แก้วน้ำ", phonetic: "คัพ", art: "noun", noteTh: "ค-อะ-พ = คัพ", noteEn: "c /k/ + u /ʌ/ + p /p/ = cup." },
+              { en: "map", th: "แผนที่", phonetic: "แมพ", art: "noun", noteTh: "ม-แอะ-พ = แมพ", noteEn: "m /m/ + a /æ/ + p /p/ = map." }
+            ],
+            practicePromptTh: "ฝึกออกเสียงทีละพยางค์แล้วรวบเป็นคำเดียว เช่น แคท, เพ็น, พิก ครับ",
+            practicePromptEn: "Sound out the letters and blend them smoothly into one word.",
+            quiz: {
+              qTh: "คำว่า 'sun' แปลว่าอะไรครับ?",
+              qEn: "What does 'sun' mean?",
+              options: ["พระอาทิตย์", "ปากกา", "หมู"],
+              answer: 0,
+              whyTh: "sun แปลว่า พระอาทิตย์ครับ",
+              whyEn: "Sun means พระอาทิตย์."
+            }
+          },
+          {
+            id: "k2-2",
+            title: "2. คำกริยาที่เด็กใช้บ่อยในห้องเรียนและที่บ้าน",
+            subtitle: "Everyday Action Verbs",
+            icon: "verb",
+            explainTh: "ใน อ.2 เราเพิ่มคำกริยาที่ใช้สื่อสารในชีวิตจริงมากขึ้น เช่น เปิด ปิด วาด ระบายสี ฟัง พูด มอง ให้ เด็กๆ จะเข้าใจคำสั่งง่ายๆ เป็นภาษาอังกฤษได้ครับ",
+            explainEn: "In K.2, learners add classroom and home verbs like open, close, draw, color, listen, speak, look, and give.",
+            examples: [
+              { en: "open", th: "เปิด", phonetic: "โอเพ่น", art: "verb", noteTh: "เช่น เปิดหนังสือ open the book", noteEn: "Example: open the book." },
+              { en: "close", th: "ปิด", phonetic: "โคลส", art: "verb", noteTh: "เช่น ปิดประตู close the door", noteEn: "Example: close the door." },
+              { en: "draw", th: "วาดรูป", phonetic: "ดรอว์", art: "verb", noteTh: "ใช้เมื่อวาดภาพดินสอหรือสี", noteEn: "Used when drawing a picture." },
+              { en: "color", th: "ระบายสี", phonetic: "คัลเลอร์", art: "verb", noteTh: "ใช้เมื่อระบายสีลงในภาพ", noteEn: "Used when coloring pictures." },
+              { en: "listen", th: "ฟัง", phonetic: "ลิซเซิน", art: "verb", noteTh: "ใช้เมื่อตั้งใจฟังเสียง", noteEn: "Used when listening carefully." },
+              { en: "speak", th: "พูด", phonetic: "สพีค", art: "verb", noteTh: "ใช้เมื่อพูดโต้ตอบ", noteEn: "Used when speaking aloud." },
+              { en: "look", th: "มอง / ดู", phonetic: "ลุค", art: "verb", noteTh: "ใช้เมื่อหันไปมองสิ่งต่างๆ", noteEn: "Used when looking at something." },
+              { en: "give", th: "ให้", phonetic: "กิฟ", art: "verb", noteTh: "ใช้เมื่อยื่นของให้ผู้อื่น", noteEn: "Used when giving an item." }
+            ],
+            practicePromptTh: "ลองชี้คำกริยาแล้วบอกความหมายภาษาไทยก่อนกดดูคำเฉลยครับ",
+            practicePromptEn: "Point to a verb, say its Thai meaning first, then check.",
+            quiz: {
+              qTh: "'draw' แปลว่าอะไรครับ?",
+              qEn: "What does 'draw' mean?",
+              options: ["วาดรูป", "ปิด", "ฟัง"],
+              answer: 0,
+              whyTh: "draw แปลว่า วาดรูปครับ",
+              whyEn: "Draw means วาดรูป."
+            }
           }
-          try {
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(text);
-            u.lang = lang || 'en-US';
-            u.rate = u.lang.startsWith('en') ? 0.9 : 0.98;
-            const prefix = u.lang.split('-')[0].toLowerCase();
-            const match = this.voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(prefix));
-            if (match) u.voice = match;
-            u.onerror = () => {
-              if (onNote) onNote('ระบบเสียงของเครื่องไม่พร้อม — ดูคำอ่านภาษาไทยบนจอได้เลย' + state.particle);
+        ]
+      },
+      {
+        id: "K3",
+        group: "kindergarten",
+        name: "อ.3",
+        fullName: "อนุบาล 3 (Kindergarten 3)",
+        approachTh: "เตรียมความพร้อมเข้า ป.1: เริ่มจำคำตรงข้าม แต่งประโยคสั้นๆ 3–4 คำ และจับใจความคำถามง่ายๆ โดยยังคงภาพและกิจกรรมที่สนุก",
+        approachEn: "Prepares for Grade 1 with opposites, short 3–4 word sentences, and simple questions supported by visual clues.",
+        lessons: [
+          {
+            id: "k3-1",
+            title: "1. ประโยคสั้นๆ บอกความชอบและสิ่งของ",
+            subtitle: "Short Sentences: I like... / It is a...",
+            icon: "chat",
+            explainTh: "เมื่อเรามีคำศัพท์แล้ว เราเอามาเรียงเป็นประโยคสั้นๆ ได้ เช่น 'I like apples.' (ฉันชอบแอปเปิล) หรือ 'It is a big dog.' (มันคือสุนัขตัวใหญ่) ครับ",
+            explainEn: "Combine words into short sentences like 'I like apples.' or 'It is a big dog.' to express ideas clearly.",
+            examples: [
+              { en: "I like apples.", th: "ฉันชอบแอปเปิล", phonetic: "ไอ ไลค์ แอพเพิลส", art: "chat", noteTh: "เปลี่ยนคำท้ายได้ เช่น I like milk.", noteEn: "Swap the object, e.g., I like milk." },
+              { en: "It is a big dog.", th: "มันคือสุนัขตัวใหญ่", phonetic: "อิท อิส อะ บิก ด็อก", art: "noun", noteTh: "วางคำบอกขนาด big ไว้หน้าคำนาม dog", noteEn: "Place adjective 'big' before noun 'dog'." },
+              { en: "She is happy.", th: "เธอมีความสุข", phonetic: "ชี อิส แฮพพี", art: "chat", noteTh: "ใช้บอกอารมณ์ของคน", noteEn: "Used to describe feelings." },
+              { en: "Please sit down.", th: "กรุณานั่งลงครับ/ค่ะ", phonetic: "พลีส ซิท ดาวน์", art: "verb", noteTh: "ประโยคขอร้องหรือคำสั่งสุภาพ", noteEn: "Polite request to take a seat." },
+              { en: "Open your book.", th: "เปิดหนังสือของคุณ", phonetic: "โอเพ่น ยัวร์ บุค", art: "read", noteTh: "ใช้ในห้องเรียนบ่อยมาก", noteEn: "Common classroom instruction." },
+              { en: "Thank you so much.", th: "ขอบคุณมากๆ เลย", phonetic: "แธงค์ ยู โซ มัช", art: "chat", noteTh: "ใช้ขอบคุณเมื่อได้รับความช่วยเหลือ", noteEn: "Used to express gratitude." }
+            ],
+            practicePromptTh: "ลองเปลี่ยนคำท้ายประโยค 'I like ...' เป็นสิ่งที่เด็กชอบเองได้เลยครับ",
+            practicePromptEn: "Try replacing the ending of 'I like ...' with your own favorite thing.",
+            quiz: {
+              qTh: "'I like apples.' แปลว่าอะไรครับ?",
+              qEn: "What does 'I like apples.' mean?",
+              options: ["ฉันชอบแอปเปิล", "ฉันกำลังวิ่ง", "นี่คือปากกา"],
+              answer: 0,
+              whyTh: "I = ฉัน, like = ชอบ, apples = แอปเปิล รวมเป็น ฉันชอบแอปเปิลครับ",
+              whyEn: "I = ฉัน, like = ชอบ, apples = แอปเปิล."
+            }
+          }
+        ]
+      },
+      {
+        id: "P1",
+        group: "primary",
+        name: "ป.1",
+        fullName: "ประถมศึกษาปีที่ 1 (Grade 1)",
+        approachTh: "หลักสูตร ป.1 เน้นคำศัพท์รอบตัว คำกริยาพื้นฐานชุดใหญ่ การใช้ a / an และประโยคแนะนำตัว/สิ่งของใกล้ตัวแบบเป็นระบบ",
+        approachEn: "Grade 1 core curriculum covering everyday nouns, a rich set of basic verbs, a/an articles, and simple statements.",
+        lessons: [
+          {
+            id: "p1-1",
+            title: "1. คำกริยาพื้นฐาน (ชุดใหญ่สำหรับ ป.1)",
+            subtitle: "Essential Action Verbs List",
+            icon: "verb",
+            explainTh: "เด็ก ป.1 ควรรู้จักคำกริยาให้มากพอ เพื่อเอาไปแต่งประโยคเล่าเรื่องได้ ครูรวบรวมคำกริยาที่ใช้บ่อยทั้งในโรงเรียนและที่บ้านมาให้ครบในบทเดียวครับ",
+            explainEn: "Grade 1 learners benefit from a wide bank of everyday action verbs to build simple sentences confidently.",
+            examples: [
+              { en: "walk", th: "เดิน", phonetic: "วอล์ค", art: "verb", noteTh: "เดินไปข้างหน้า", noteEn: "To move on foot." },
+              { en: "run", th: "วิ่ง", phonetic: "รัน", art: "verb", noteTh: "วิ่งเร็วกว่าเดิน", noteEn: "To move faster than walking." },
+              { en: "read", th: "อ่าน", phonetic: "รีด", art: "verb", noteTh: "อ่านหนังสือหรือข้อความ", noteEn: "To look at and understand written words." },
+              { en: "write", th: "เขียน", phonetic: "ไรท์", art: "verb", noteTh: "เขียนตัวอักษรหรือคำ", noteEn: "To form letters or words." },
+              { en: "sing", th: "ร้องเพลง", phonetic: "ซิง", art: "verb", noteTh: "เปล่งเสียงร้องเพลง", noteEn: "To make musical sounds with voice." },
+              { en: "dance", th: "เต้นรำ", phonetic: "แดนซ์", art: "verb", noteTh: "ขยับร่างกายตามจังหวะเพลง", noteEn: "To move to music." },
+              { en: "wash", th: "ล้าง / ซัก", phonetic: "วอช", art: "verb", noteTh: "เช่น ล้างมือ wash hands", noteEn: "Example: wash your hands." },
+              { en: "cook", th: "ทำอาหาร", phonetic: "คุค", art: "verb", noteTh: "ปรุงหรือทำอาหาร", noteEn: "To prepare food by heat." },
+              { en: "help", th: "ช่วยเหลือ", phonetic: "เฮลพ์", art: "verb", noteTh: "ช่วยงานคุณพ่อคุณแม่หรือเพื่อน", noteEn: "To assist someone." },
+              { en: "play", th: "เล่น", phonetic: "เพลย์", art: "verb", noteTh: "เล่นกีฬาหรือของเล่น", noteEn: "To take part in a game or fun activity." }
+            ],
+            practicePromptTh: "ทบทวนคำกริยาทั้ง 10 คำ แล้วลองพูดว่า 'I can ...' (ฉันสามารถ...) ต่อท้ายคำกริยาครับ",
+            practicePromptEn: "Review all 10 verbs and try saying 'I can ...' with one of them.",
+            quiz: {
+              qTh: "คำว่า 'write' แปลว่าอะไรครับ?",
+              qEn: "What does 'write' mean?",
+              options: ["เขียน", "ร้องเพลง", "เต้นรำ"],
+              answer: 0,
+              whyTh: "write แปลว่า เขียน ส่วน sing คือ ร้องเพลง และ dance คือ เต้นรำครับ",
+              whyEn: "Write means เขียน; sing means ร้องเพลง; dance means เต้นรำ."
+            }
+          },
+          {
+            id: "p1-2",
+            title: "2. การใช้ a และ an นำหน้าคำนามเอกพจน์",
+            subtitle: "Articles: a vs. an",
+            icon: "grammar",
+            explainTh: "a และ an แปลว่า 'หนึ่ง' ใช้หน้าคำนามนับได้เอกพจน์ (มีแค่อย่างเดียว) โดยดูที่ 'เสียงเริ่มต้น' ไม่ใช่แค่ตัวอักษร: ใช้ an หน้าเสียงสระ (a, e, i, o, u) และใช้ a หน้าเสียงพยัญชนะครับ",
+            explainEn: "Both 'a' and 'an' mean one singular countable noun. Use 'an' before a vowel sound and 'a' before a consonant sound.",
+            examples: [
+              { en: "an apple", th: "แอปเปิล 1 ผล", phonetic: "แอน แอพเพิล", art: "noun", noteTh: "ขึ้นต้นเสียงสระ /แอะ/ จึงใช้ an", noteEn: "Starts with vowel sound /æ/, so use 'an'." },
+              { en: "an orange", th: "ส้ม 1 ผล", phonetic: "แอน ออเรนจ์", art: "noun", noteTh: "ขึ้นต้นเสียงสระ /ออ/ จึงใช้ an", noteEn: "Starts with vowel sound /ɒ/, so use 'an'." },
+              { en: "an umbrella", th: "ร่ม 1 คัน", phonetic: "แอน อัมเบรลลา", art: "noun", noteTh: "ขึ้นต้นเสียงสระ /อะ/ จึงใช้ an", noteEn: "Starts with vowel sound /ʌ/, so use 'an'." },
+              { en: "a book", th: "หนังสือ 1 เล่ม", phonetic: "อะ บุค", art: "noun", noteTh: "ขึ้นต้นเสียงพยัญชนะ /บ/ จึงใช้ a", noteEn: "Starts with consonant sound /b/, so use 'a'." },
+              { en: "a cat", th: "แมว 1 ตัว", phonetic: "อะ แคท", art: "noun", noteTh: "ขึ้นต้นเสียงพยัญชนะ /ค/ จึงใช้ a", noteEn: "Starts with consonant sound /k/, so use 'a'." },
+              { en: "a bag", th: "กระเป๋า 1 ใบ", phonetic: "อะ แบ็ก", art: "noun", noteTh: "ขึ้นต้นเสียงพยัญชนะ /บ/ จึงใช้ a", noteEn: "Starts with consonant sound /b/, so use 'a'." }
+            ],
+            practicePromptTh: "สังเกตเสียงแรกของคำนามก่อนเลือก a หรือ an เสมอครับ",
+            practicePromptEn: "Check the starting sound of the noun before picking 'a' or 'an'.",
+            quiz: {
+              qTh: "คำว่า '___ orange' ควรเติมคำใดครับ?",
+              qEn: "Which article fits '___ orange'?",
+              options: ["an", "a", "many"],
+              answer: 0,
+              whyTh: "orange ออกเสียงสระนำหน้า จึงใช้ an orange ครับ",
+              whyEn: "Orange begins with a vowel sound, so 'an orange' is correct."
+            }
+          }
+        ]
+      },
+      {
+        id: "P2",
+        group: "primary",
+        name: "ป.2",
+        fullName: "ประถมศึกษาปีที่ 2 (Grade 2)",
+        approachTh: "หลักสูตร ป.2 เน้น Verb to be (is, am, are), คำสรรพนาม, คำบุพบทบอกตำแหน่ง และคำถามง่ายๆ What / Where",
+        approachEn: "Grade 2 focuses on Verb to be (is, am, are), pronouns, prepositions of place, and What/Where questions.",
+        lessons: [
+          {
+            id: "p2-1",
+            title: "1. การใช้ am / is / are กับประธาน",
+            subtitle: "Verb to be in Present",
+            icon: "grammar",
+            explainTh: "Verb to be แปลว่า เป็น อยู่ คือ แบ่งตามประธาน: I ใช้กับ am / He, She, It และประธานเอกพจน์ใช้กับ is / You, We, They และประธานพหูพจน์ใช้กับ are ครับ",
+            explainEn: "Verb to be has three forms: I + am, He/She/It/singular + is, and You/We/They/plural + are.",
+            examples: [
+              { en: "I am a student.", th: "ฉันเป็นนักเรียน", phonetic: "ไอ แอม อะ สทิวเดนท์", art: "chat", noteTh: "I คู่กับ am เสมอ", noteEn: "I always pairs with 'am'." },
+              { en: "She is my sister.", th: "เธอเป็นพี่สาว/น้องสาวของฉัน", phonetic: "ชี อิส มาย ซิสเทอร์", art: "chat", noteTh: "She เป็นเอกพจน์ 1 คน ใช้ is", noteEn: "She is singular, so use 'is'." },
+              { en: "He is tall.", th: "เขาตัวสูง", phonetic: "ฮี อิส ทอลล์", art: "chat", noteTh: "He ใช้ is", noteEn: "He uses 'is'." },
+              { en: "It is a hot day.", th: "วันนี้อากาศร้อน", phonetic: "อิท อิส อะ ฮอท เดย์", art: "noun", noteTh: "It ใช้ is", noteEn: "It uses 'is'." },
+              { en: "They are friends.", th: "พวกเขาเป็นเพื่อนกัน", phonetic: "เธย์ อาร์ เฟรนด์ส", art: "chat", noteTh: "They มีหลายคน ใช้ are", noteEn: "They is plural, so use 'are'." },
+              { en: "We are ready.", th: "พวกเราพร้อมแล้ว", phonetic: "วี อาร์ เรดดี", art: "chat", noteTh: "We ใช้ are", noteEn: "We uses 'are'." }
+            ],
+            practicePromptTh: "ลองจำคู่ประธานให้แม่น: I–am, He/She/It–is, You/We/They–are ครับ",
+            practicePromptEn: "Remember the pairs: I–am, He/She/It–is, You/We/They–are.",
+            quiz: {
+              qTh: "'They ___ happy.' ควรเติมคำใดครับ?",
+              qEn: "Complete 'They ___ happy.'",
+              options: ["are", "am", "is"],
+              answer: 0,
+              whyTh: "ประธาน They มีหลายคนจึงใช้ are ครับ",
+              whyEn: "They is plural, so 'are' is used."
+            }
+          }
+        ]
+      },
+      {
+        id: "P3",
+        group: "primary",
+        name: "ป.3",
+        fullName: "ประถมศึกษาปีที่ 3 (Grade 3)",
+        approachTh: "หลักสูตร ป.3 เน้น Present Simple Tense (กิจวัตรประจำวัน และกฎการเติม -s/-es), เวลา และคำกริยาบอกกิจวัตร",
+        approachEn: "Grade 3 covers Present Simple for daily routines, third-person -s/-es rules, time, and routine verbs.",
+        lessons: [
+          {
+            id: "p3-1",
+            title: "1. Present Simple และทำไม She / He ต้องเติม -s",
+            subtitle: "Daily Routines & Third-Person -s",
+            icon: "grammar",
+            explainTh: "เมื่อเราเล่าเรื่องที่ทำเป็นประจำ (Present Simple) ถ้าประธานเป็นคนเดียวหรือ He, She, It เราต้องเติม -s หรือ -es ที่คำกริยา เช่น She plays (ชี เพลส) ส่วน I, You, We, They ไม่ต้องเติม -s ครับ",
+            explainEn: "In Present Simple for habits/routines, add -s or -es to the verb when the subject is He, She, It, or one person.",
+            examples: [
+              { en: "She plays football every day.", th: "เธอเล่นฟุตบอลทุกวัน", phonetic: "ชี เพลส ฟุตบอล เอฟเวอรี เดย์", art: "verb", noteTh: "She เป็นคนเดียว กริยา play จึงเติม s เป็น plays", noteEn: "She is singular, so 'play' becomes 'plays'." },
+              { en: "He drinks milk every morning.", th: "เขาดื่มนมทุกเช้า", phonetic: "ฮี ดริงค์ส มิลค์ เอฟเวอรี มอร์นิง", art: "verb", noteTh: "He กริยา drink เติม s เป็น drinks", noteEn: "He + drink -> drinks." },
+              { en: "I walk to school.", th: "ฉันเดินไปโรงเรียน", phonetic: "ไอ วอล์ค ทู สคูล", art: "verb", noteTh: "ประธานเป็น I กริยา walk ไม่เติม s", noteEn: "Subject is I, so 'walk' stays uninflected." },
+              { en: "They read books at night.", th: "พวกเขาอ่านหนังสือตอนกลางคืน", phonetic: "เธย์ รีด บุคส แอท ไนท์", art: "read", noteTh: "ประธานเป็น They กริยา read ไม่เติม s", noteEn: "Subject is They, so 'read' takes no -s." },
+              { en: "Mom washes the dishes.", th: "แม่ล้างจาน", phonetic: "มัม วอชเชส เดอะ ดิชเชส", art: "verb", noteTh: "คำลงท้าย sh เติม -es เป็น washes", noteEn: "Verbs ending in -sh take -es: washes." },
+              { en: "The cat sleeps on the bed.", th: "แมวนอนอยู่บนเตียง", phonetic: "เดอะ แคท สลีพส ออน เดอะ เบด", art: "verb", noteTh: "แมว 1 ตัว เติม s เป็น sleeps", noteEn: "One cat -> sleeps." }
+            ],
+            practicePromptTh: "สังเกตดูว่าประโยคไหนมีประธานคนเดียว/He/She/It ให้เติม s/es ที่คำกริยาเสมอครับ",
+            practicePromptEn: "Whenever the subject is singular or He/She/It, add -s/-es to the verb.",
+            quiz: {
+              qTh: "ประโยคใดถูกต้องตามหลัก Present Simple ครับ?",
+              qEn: "Which sentence follows Present Simple correctly?",
+              options: ["She likes ice cream.", "She like ice cream.", "I likes ice cream."],
+              answer: 0,
+              whyTh: "She เป็นประธานเอกพจน์ จึงต้องเติม s ที่ like เป็น likes ครับ",
+              whyEn: "She requires -s on the verb: 'She likes ice cream.'"
+            }
+          }
+        ]
+      },
+      {
+        id: "P4",
+        group: "primary",
+        name: "ป.4",
+        fullName: "ประถมศึกษาปีที่ 4 (Grade 4)",
+        approachTh: "หลักสูตร ป.4 เน้น Present Continuous (กำลังทำอยู่ตอนนี้ V.ing), คำนามนับได้-นับไม่ได้ และคำคุณศัพท์เปรียบเทียบ",
+        approachEn: "Grade 4 focuses on Present Continuous (be + V-ing), countable/uncountable nouns, and comparisons.",
+        lessons: [
+          {
+            id: "p4-1",
+            title: "1. Present Continuous (กำลังทำอยู่ตอนนี้)",
+            subtitle: "am / is / are + Verb-ing",
+            icon: "verb",
+            explainTh: "ใช้เล่าเหตุการณ์ที่กำลังเกิดขึ้นในขณะที่พูด โครงสร้างคือ ประธาน + am/is/are + กริยาเติม -ing เช่น I am reading now (ตอนนี้ฉันกำลังอ่านหนังสืออยู่) ครับ",
+            explainEn: "Use Present Continuous (am/is/are + verb-ing) for actions happening right now at the moment of speaking.",
+            examples: [
+              { en: "I am reading a book now.", th: "ตอนนี้ฉันกำลังอ่านหนังสืออยู่", phonetic: "ไอ แอม รีดดิง อะ บุค นาว", art: "read", noteTh: "am + read + ing = am reading", noteEn: "am + reading shows an ongoing action." },
+              { en: "She is cooking dinner.", th: "เธอกำลังทำอาหารเย็นอยู่", phonetic: "ชี อิส คุคคิง ดินเนอร์", art: "verb", noteTh: "is + cook + ing = is cooking", noteEn: "She + is + cooking." },
+              { en: "They are playing outside.", th: "พวกเขากำลังเล่นอยู่ข้างนอก", phonetic: "เธย์ อาร์ เพลย์อิง เอาท์ไซด์", art: "verb", noteTh: "are + play + ing = are playing", noteEn: "They + are + playing." },
+              { en: "He is writing a letter.", th: "เขากำลังเขียนจดหมาย", phonetic: "ฮี อิส ไรท์ทิง อะ เลทเทอร์", art: "verb", noteTh: "ตัด e ท้าย write แล้วเติม -ing เป็น writing", noteEn: "Drop silent -e in 'write' before adding -ing." }
+            ],
+            practicePromptTh: "ลองแต่งประโยคบอกสิ่งที่กำลังทำอยู่ตอนนี้โดยใช้ is / am / are + V.ing ครับ",
+            practicePromptEn: "Make a sentence about what you are doing right now using am/is/are + V-ing.",
+            quiz: {
+              qTh: "'Look! The bird ___ flying.' ควรเติมคำใดครับ?",
+              qEn: "Complete 'Look! The bird ___ flying.'",
+              options: ["is", "are", "am"],
+              answer: 0,
+              whyTh: "นก 1 ตัว (The bird) ใช้คู่กับ is ในโครงสร้าง is flying ครับ",
+              whyEn: "Singular 'The bird' pairs with 'is' + flying."
+            }
+          }
+        ]
+      },
+      {
+        id: "P5",
+        group: "primary",
+        name: "ป.5",
+        fullName: "ประถมศึกษาปีที่ 5 (Grade 5)",
+        approachTh: "หลักสูตร ป.5 เน้น Past Simple Tense (เล่าเรื่องในอดีต กริยาปกติเติม -ed และกริยาเปลี่ยนรูปที่ใช้บ่อย) และคำเชื่อม",
+        approachEn: "Grade 5 covers Past Simple tense (regular -ed verbs and common irregular verbs) plus connecting words.",
+        lessons: [
+          {
+            id: "p5-1",
+            title: "1. Past Simple เล่าเรื่องในอดีต (กริยาปกติ & เปลี่ยนรูป)",
+            subtitle: "Past Events & Irregular Verbs",
+            icon: "grammar",
+            explainTh: "Past Simple ใช้เล่าเรื่องที่เกิดและจบไปแล้วในอดีต มีทั้งคำกริยาที่เติม -ed (เช่น played, walked, helped) และคำกริยาที่เปลี่ยนรูปไปเลย (เช่น go -> went, eat -> ate, see -> saw) ครับ",
+            explainEn: "Past Simple describes completed past actions using regular -ed verbs or irregular past forms like went, ate, and saw.",
+            examples: [
+              { en: "I went to the park yesterday.", th: "เมื่อวานฉันไปสวนสาธารณะ", phonetic: "ไอ เวนท์ ทู เดอะ พาร์ค เยสเทอร์เดย์", art: "chat", noteTh: "go ช่อง 2 คือ went", noteEn: "Past tense of 'go' is 'went'." },
+              { en: "She ate noodles for lunch.", th: "เธอทานก๋วยเตี๋ยวเป็นมื้อกลางวัน", phonetic: "ชี เอท นูดเดิลส ฟอร์ ลันช์", art: "verb", noteTh: "eat ช่อง 2 คือ ate", noteEn: "Past tense of 'eat' is 'ate'." },
+              { en: "We played games last Sunday.", th: "พวกเราเล่นเกมวันอาทิตย์ที่แล้ว", phonetic: "วี เพลย์ด เกมส ลาสท์ ซันเดย์", art: "verb", noteTh: "play เติม -ed เป็น played", noteEn: "Regular verb 'play' adds -ed -> played." },
+              { en: "He saw a big bird.", th: "เขาเห็นนกตัวใหญ่", phonetic: "ฮี ซอว์ อะ บิก เบิร์ด", art: "noun", noteTh: "see ช่อง 2 คือ saw", noteEn: "Past tense of 'see' is 'saw'." }
+            ],
+            practicePromptTh: "สังเกตคำบอกเวลาในอดีต เช่น yesterday (เมื่อวาน) หรือ last week (สัปดาห์ที่แล้ว) ครับ",
+            practicePromptEn: "Look for past time clues like 'yesterday' or 'last week'.",
+            quiz: {
+              qTh: "รูปอดีตของคำว่า 'go' คือคำใดครับ?",
+              qEn: "What is the past tense of 'go'?",
+              options: ["went", "goed", "going"],
+              answer: 0,
+              whyTh: "go เป็นกริยาเปลี่ยนรูป รูปอดีตคือ went ครับ",
+              whyEn: "'Go' is irregular and changes to 'went' in the past."
+            }
+          }
+        ]
+      },
+      {
+        id: "P6",
+        group: "primary",
+        name: "ป.6",
+        fullName: "ประถมศึกษาปีที่ 6 (Grade 6)",
+        approachTh: "หลักสูตร ป.6 เตรียมพร้อมขึ้น ม.1: Future Tense (will / be going to), การอ่านจับใจความเรื่องสั้น และสำนวน/วลีกริยา",
+        approachEn: "Grade 6 prepares for secondary school with Future tense (will / be going to), reading comprehension, and phrasal verbs.",
+        lessons: [
+          {
+            id: "p6-1",
+            title: "1. Future Tense และการอ่านจับใจความเบื้องต้น",
+            subtitle: "Will / Be Going To & Reading",
+            icon: "read",
+            explainTh: "ใช้ will หรือ be going to เมื่อพูดถึงอนาคตหรือสิ่งที่ตั้งใจจะทำ ส่วนการอ่านเรื่องสั้นให้จับ 'ใคร ทำอะไร ที่ไหน เมื่อไหร่ และเพราะอะไร' เพื่อตอบคำถามได้แม่นยำครับ",
+            explainEn: "Use 'will' or 'be going to' for the future, and read short passages by spotting who, what, where, when, and why.",
+            examples: [
+              { en: "I will study hard for the exam.", th: "ฉันจะตั้งใจเรียนเพื่อการสอบ", phonetic: "ไอ วิล สทัดดี ฮาร์ด ฟอร์ ดิ เอ็กแซม", art: "read", noteTh: "ตามหลัง will ใช้คำกริยารูปเดิมไม่ผัน", noteEn: "Follow 'will' with the base verb form." },
+              { en: "They are going to visit Chiang Mai.", th: "พวกเขากำลังจะไปเที่ยวเชียงใหม่", phonetic: "เธย์ อาร์ โกอิง ทู วิสิท เชียงใหม่", art: "chat", noteTh: "ใช้บอกแผนการที่วางไว้ล่วงหน้า", noteEn: "Used for planned future intentions." },
+              { en: "Please look up the word.", th: "กรุณาค้นหาคำศัพท์นั้น", phonetic: "พลีส ลุค อัพ เดอะ เวิร์ด", art: "read", noteTh: "look up ในบริบทนี้แปลว่า ค้นหาความหมาย", noteEn: "Phrasal verb 'look up' here means search for information." },
+              { en: "She smiled because she passed.", th: "เธอยิ้มเพราะเธอสอบผ่าน", phonetic: "ชี สไมล์ด บิคอส ชี พาสท์", art: "read", noteTh: "because ใช้บอกเหตุผล", noteEn: "'Because' introduces the reason." }
+            ],
+            practicePromptTh: "เวลาอ่านเรื่องสั้น ให้ลองถามตัวเองว่า 'ใจความสำคัญของย่อหน้านี้คืออะไร' ครับ",
+            practicePromptEn: "When reading a short text, ask yourself what the main idea of the paragraph is.",
+            quiz: {
+              qTh: "หลังคำว่า 'will' ต้องตามด้วยคำกริยารูปแบบใดครับ?",
+              qEn: "What verb form comes right after 'will'?",
+              options: ["กริยารูปเดิม (base verb)", "กริยาเติม -ed เสมอ", "กริยาเติม -ing เสมอ"],
+              answer: 0,
+              whyTh: "หลัง will ใช้คำกริยารูปเดิมไม่ผัน เช่น will go, will study ครับ",
+              whyEn: "'Will' is followed by the base verb, e.g., will go, will study."
+            }
+          }
+        ]
+      }
+    ];
+
+    function getCurrentGrade() {
+      return CURRICULUM.find(g => g.id === state.gradeId) || CURRICULUM[0];
+    }
+
+    function getCurrentLesson() {
+      const g = getCurrentGrade();
+      if (!g.lessons || g.lessons.length === 0) return null;
+      if (state.lessonIndex < 0 || state.lessonIndex >= g.lessons.length) {
+        state.lessonIndex = 0;
+      }
+      return g.lessons[state.lessonIndex];
+    }
+
+    function playTone(type = "ok") {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const notes = type === "ok" ? [523.25, 659.25, 783.99] : [392.0, 349.23];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = type === "ok" ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.12, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.24);
+        });
+      } catch (e) {}
+    }
+
+    function speakText(text, lang = "en-US") {
+      try {
+        if (!("speechSynthesis" in window)) return;
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = lang;
+        utter.rate = lang.startsWith("th") ? 0.98 : 0.9;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    function setParticle(val) {
+      state.particle = val === "ค่ะ" ? "ค่ะ" : "ครับ";
+      saveState();
+      document.getElementById("particleKrub").classList.toggle("active", state.particle === "ครับ");
+      document.getElementById("particleKha").classList.toggle("active", state.particle === "ค่ะ");
+      render();
+    }
+
+    function selectGrade(gradeId) {
+      state.gradeId = gradeId;
+      state.lessonIndex = 0;
+      state.mode = "explain";
+      saveState();
+      render();
+    }
+
+    function selectLesson(idx) {
+      state.lessonIndex = idx;
+      state.mode = "explain";
+      saveState();
+      render();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      saveState();
+      render();
+    }
+
+    function goToPractice() {
+      state.mode = "practice";
+      saveState();
+      render();
+      window.scrollTo({ top: 140, behavior: "smooth" });
+    }
+
+    function answerQuiz(lessonId, choiceIdx, correctIdx) {
+      state.quizAnswers[lessonId] = choiceIdx;
+      const isOk = choiceIdx === correctIdx;
+      playTone(isOk ? "ok" : "no");
+
+      if (isOk && !state.completedLessons[lessonId]) {
+        state.completedLessons[lessonId] = true;
+        state.stars += 1;
+      }
+      saveState();
+      render();
+
+      const msg = isOk
+        ? `เก่งมากเลย${p()} ตอบถูกต้องแล้ว! Great job!`
+        : `ไม่เป็นไรนะเด็กๆ ลองอ่านคำอธิบายคุณครูอีกครั้ง แล้วลองใหม่ได้${p()}! Keep trying!`;
+      speakText(isOk ? `Great job! ${msg}` : `Keep trying! ${msg}`, "th-TH");
+    }
+
+    // Teacher Q&A with built-in rules + optional Gemini API
+    function answerTeacherQuestionLocal(qText) {
+      const q = (qText || "").trim();
+      const ql = q.toLowerCase();
+      const particle = p();
+
+      if (ql.includes("she") || ql.includes("he") || ql.includes("เติม s") || ql.includes("เติมs") || ql.includes("present simple")) {
+        return {
+          question: q,
+          answerTh: `เมื่อประธานเป็นคนเดียวหรือ He, She, It ในประโยคเล่าเรื่องที่เป็นความจริงหรือทำเป็นประจำ (Present Simple) คำกริยามักจะเติม -s หรือ -es เช่น She plays (ชี เพลส), He goes (ฮี โกส) ส่วนประธานพหูพจน์หรือ I, You, We, They จะไม่เติม -s ${particle}`,
+          answerEn: `In Present Simple for habits or facts, add -s or -es to the verb when the subject is He, She, It, or one person (e.g., She plays, He goes). I, you, we, and they keep the base verb.`
+        };
+      }
+
+      if (ql.includes("a กับ an") || ql.includes("a และ an") || ql.includes("an") || ql.includes("article")) {
+        return {
+          question: q,
+          answerTh: `เราใช้ 'an' หน้าคำนามเอกพจน์ที่ออกเสียงสระ (เช่น an apple, an orange, an umbrella) และใช้ 'a' หน้าคำนามเอกพจน์ที่ออกเสียงพยัญชนะ (เช่น a book, a cat, a dog) โดยฟังเสียงแรกของคำเป็นหลัก${particle}`,
+          answerEn: `Use 'an' before a singular noun starting with a vowel sound (an apple, an orange) and 'a' before a consonant sound (a book, a cat).`
+        };
+      }
+
+      if (ql.includes("is am are") || ql.includes("verb to be") || ql.includes("to be")) {
+        return {
+          question: q,
+          answerTh: `Verb to be แปลว่า เป็น อยู่ คือ ใช้ตามประธานดังนี้: I ใช้กับ am / He, She, It ใช้กับ is / You, We, They ใช้กับ are เช่น I am happy, She is a teacher, They are friends${particle}`,
+          answerEn: `Verb to be means to be/exist: I + am, He/She/It + is, and You/We/They + are. Example: I am happy; She is kind.`
+        };
+      }
+
+      if (ql.includes("กริยา") || ql.includes("verb")) {
+        return {
+          question: q,
+          answerTh: `คำกริยา (Verb) คือคำที่บอกการกระทำหรืออาการ เช่น eat (กิน), drink (ดื่ม), run (วิ่ง), read (อ่าน), write (เขียน), play (เล่น) ลองเลือกดูในหมวดคำกริยาของแต่ละชั้นได้เลย${particle}`,
+          answerEn: `A verb is an action or state word, such as eat, drink, run, read, write, or play.`
+        };
+      }
+
+      return {
+        question: q,
+        answerTh: `คุณครูรับคำถาม "${q}" แล้ว${particle} ลองดูตัวอย่างในบทเรียนนี้ประกอบกันได้เลย และถ้าเปิดโหมด Gemini API Key ในปุ่มตั้งค่าด้านบน คุณครู AI จะช่วยอธิบายคำถามเจาะลึกเพิ่มเติมให้ได้อีก${particle}`,
+        answerEn: `Teacher received your question: "${q}". Check the examples in this lesson, or add a Gemini API key in Settings for live AI tutoring.`
+      };
+    }
+
+    async function askTeacher(customQuestion) {
+      const inputEl = document.getElementById("askTeacherInput");
+      const question = (customQuestion || (inputEl ? inputEl.value : "") || "").trim();
+      if (!question) return;
+      if (inputEl && !customQuestion) inputEl.value = "";
+
+      const statusEl = document.getElementById("askTeacherStatus");
+      if (statusEl) statusEl.textContent = `คุณครูกำลังเตรียมคำตอบให้${p()}...`;
+
+      if (state.geminiApiKey) {
+        try {
+          const prompt = `You are a warm, encouraging English teacher for Thai children (Kindergarten to Grade 6). Answer this student question clearly in BOTH Thai and English.\nEnding particle preference: "${p()}".\nStudent question: "${question}"\nReturn ONLY JSON with keys "answerTh" and "answerEn".`;
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(state.geminiApiKey)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }]
+            })
+          });
+          const data = await res.json();
+          const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          const cleanJson = rawText.replace(/```json|```/g, "").trim();
+          const parsed = JSON.parse(cleanJson);
+          if (parsed.answerTh && parsed.answerEn) {
+            state.lastTeacherQA = {
+              question,
+              answerTh: parsed.answerTh,
+              answerEn: parsed.answerEn
             };
-            window.speechSynthesis.speak(u);
-          } catch (e) {
-            if (onNote) onNote('ดูคำอ่านภาษาไทยบนจอแทนเสียงได้เลย' + state.particle);
-          }
-        },
-      };
-
-      function isLessonUnlocked(lessonId) {
-        if (state.unlockedAll) return true;
-        const idx = LESSONS.findIndex((l) => l.id === lessonId);
-        if (idx <= 0) return true;
-        const prev = LESSONS[idx - 1];
-        return Boolean(state.progress[prev.id] && state.progress[prev.id].completed);
-      }
-
-      function updateHeaderUI() {
-        const krabBtn = document.getElementById('particleKrabBtn');
-        const khaBtn = document.getElementById('particleKhaBtn');
-        if (krabBtn && khaBtn) {
-          if (state.particle === 'ครับ') {
-            krabBtn.className = 'btn-classroom px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-indigo-600 text-white shadow-xs';
-            khaBtn.className = 'btn-classroom px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-800 hover:bg-indigo-100';
-          } else {
-            khaBtn.className = 'btn-classroom px-3 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-rose-500 text-white shadow-xs';
-            krabBtn.className = 'btn-classroom px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold text-indigo-800 hover:bg-indigo-100';
-          }
-        }
-
-        const totalStars = Object.values(state.progress).reduce((acc, p) => acc + (Number(p && p.stars) || 0), 0);
-        const maxStars = LESSONS.length * 3;
-        const starsEl = document.getElementById('starsCounter');
-        if (starsEl) starsEl.textContent = `${totalStars} / ${maxStars}`;
-
-        const autoCheck = document.getElementById('autoSpeakCheck');
-        if (autoCheck) autoCheck.checked = Boolean(state.autoSpeak);
-      }
-
-      function renderDirectoryView() {
-        document.getElementById('directoryView').classList.remove('hidden');
-        document.getElementById('classroomView').classList.add('hidden');
-        updateHeaderUI();
-
-        // Grade filter buttons
-        const gradeBar = document.getElementById('gradeFilterBar');
-        gradeBar.innerHTML = '';
-        GRADES.forEach((g) => {
-          const active = state.gradeFilter === g.id;
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = `btn-classroom px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold ${
-            active ? 'bg-sky-600 text-white shadow-xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-          }`;
-          b.textContent = g.label;
-          b.addEventListener('click', () => {
-            state.gradeFilter = g.id;
-            persistState();
-            renderDirectoryView();
-          });
-          gradeBar.appendChild(b);
-        });
-
-        // Zone filter buttons
-        const zoneBar = document.getElementById('zoneFilterBar');
-        zoneBar.innerHTML = '';
-        ZONES.forEach((z) => {
-          const active = Number(state.zoneFilter) === z.id;
-          const b = document.createElement('button');
-          b.type = 'button';
-          b.className = `btn-classroom px-3 py-1.5 rounded-xl text-xs font-bold ${
-            active ? 'bg-emerald-600 text-white shadow-xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
-          }`;
-          b.textContent = z.label;
-          b.addEventListener('click', () => {
-            state.zoneFilter = z.id;
-            persistState();
-            renderDirectoryView();
-          });
-          zoneBar.appendChild(b);
-        });
-
-        // Filter lessons
-        const visibleLessons = LESSONS.filter((l) => {
-          const okGrade = state.gradeFilter === 'all' || l.gradeGroup === state.gradeFilter;
-          const okZone = Number(state.zoneFilter) === 0 || l.zoneNumber === Number(state.zoneFilter);
-          return okGrade && okZone;
-        });
-
-        document.getElementById('lessonCountBadge').textContent = `แสดง ${visibleLessons.length} จาก ${LESSONS.length} บทเรียน`;
-
-        const grid = document.getElementById('lessonsGrid');
-        grid.innerHTML = '';
-
-        if (visibleLessons.length === 0) {
-          grid.innerHTML = `
-            <div class="col-span-full bg-white rounded-3xl p-8 text-center border border-slate-200 space-y-2">
-              <div class="text-3xl">🎒</div>
-              <div class="font-extrabold text-slate-800">ยังไม่มีบทเรียนในตัวกรองที่เลือก${state.particle}</div>
-              <p class="text-xs sm:text-sm text-slate-500">กดเลือก "ทุกชั้นเรียน" หรือ "ทุกโซน" เพื่อดูบทเรียนทั้งหมดได้เลย${state.particle}</p>
-            </div>
-          `;
-          return;
-        }
-
-        visibleLessons.forEach((lesson) => {
-          const unlocked = isLessonUnlocked(lesson.id);
-          const prog = state.progress[lesson.id] || { stars: 0, completed: false };
-          const starsStr = prog.stars > 0 ? '⭐'.repeat(prog.stars) + '☆'.repeat(3 - prog.stars) : '☆☆☆';
-          const artHtml = svgArt.getIllustration(`${lesson.miniLesson.targetEn} ${lesson.title}`, 'h-24');
-
-          const card = document.createElement('button');
-          card.type = 'button';
-          card.disabled = !unlocked;
-          card.className = `btn-classroom text-left rounded-3xl p-4 sm:p-5 border-2 flex flex-col justify-between gap-3.5 ${
-            unlocked
-              ? 'bg-white hover:border-sky-400 hover:shadow-md border-slate-200/90 cursor-pointer'
-              : 'bg-slate-100 border-slate-200 opacity-75 cursor-not-allowed'
-          }`;
-
-          card.innerHTML = `
-            <div class="space-y-3">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-sky-50 text-sky-800 border border-sky-200">
-                  ${lesson.gradeLabel} • โซน ${lesson.zoneNumber}
-                </span>
-                <span class="text-xs font-bold ${unlocked ? (prog.completed ? 'text-emerald-600' : 'text-sky-700') : 'text-slate-400'}">
-                  ${unlocked ? (prog.completed ? '✓ ผ่านแล้ว' : 'พร้อมเรียน') : '🔒 ล็อกอยู่'}
-                </span>
-              </div>
-
-              <div class="visual-stage border border-slate-200/70 rounded-2xl p-2.5 flex items-center justify-center ${unlocked ? '' : 'grayscale opacity-60'}">
-                ${artHtml}
-              </div>
-
-              <div class="space-y-1">
-                <div class="text-xs font-bold text-indigo-700">${lesson.emoji} ${lesson.zoneName}</div>
-                <h3 class="text-base font-extrabold text-slate-900 leading-snug">${lesson.title}</h3>
-                <p class="text-xs text-slate-600 leading-relaxed">${lesson.summary}</p>
-              </div>
-            </div>
-
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-              <span class="text-amber-500">${starsStr}</span>
-              <span class="font-extrabold ${unlocked ? 'text-sky-700' : 'text-slate-400'}">
-                ${unlocked ? 'เข้าห้องเรียน →' : 'ผ่านบทก่อนหน้าก่อน'}
-              </span>
-            </div>
-          `;
-
-          if (unlocked) {
-            card.addEventListener('click', () => startLesson(lesson.id));
-          }
-
-          grid.appendChild(card);
-        });
-      }
-
-      function startLesson(lessonId) {
-        const lesson = LESSONS.find((l) => l.id === lessonId);
-        if (!lesson) return;
-
-        session = {
-          lesson,
-          phase: 1,
-          p2Idx: 0,
-          p2Ans: null,
-          p2Checked: false,
-          p3Idx: 0,
-          p3Ans: null,
-          p3Checked: false,
-          p3Score: 0,
-        };
-
-        document.getElementById('directoryView').classList.add('hidden');
-        document.getElementById('classroomView').classList.remove('hidden');
-        switchPhase(1);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-
-      function switchPhase(phaseNum) {
-        if (!session.lesson) return;
-        session.phase = phaseNum;
-
-        document.getElementById('activeLessonMeta').textContent = `${session.lesson.gradeLabel} • โซนที่ ${session.lesson.zoneNumber}: ${session.lesson.zoneName}`;
-        document.getElementById('activeLessonTitle').textContent = `${session.lesson.emoji} ${session.lesson.title}`;
-
-        [1, 2, 3].forEach((n) => {
-          const tab = document.getElementById(`tabPhase${n}Btn`);
-          const panel = document.getElementById(`phase${n}Panel`);
-          if (n === phaseNum) {
-            tab.className = 'btn-classroom px-3 py-1.5 rounded-xl text-xs font-extrabold bg-sky-600 text-white shadow-xs';
-            panel.classList.remove('hidden');
-          } else {
-            tab.className = 'btn-classroom px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-white';
-            panel.classList.add('hidden');
-          }
-        });
-
-        if (phaseNum === 1) renderPhase1();
-        if (phaseNum === 2) renderPhase2();
-        if (phaseNum === 3) renderPhase3();
-      }
-
-      function renderPhase1() {
-        const l = session.lesson;
-        const ml = l.miniLesson;
-
-        document.getElementById('p1TeacherGreeting').textContent = `สวัสดี${state.particle}นักเรียน! มาเริ่มเรียนบทนี้กันเลย`;
-        document.getElementById('p1Headline').textContent = withParticle(ml.headline);
-        document.getElementById('p1DetailedExplain').textContent = withParticle(ml.explanation);
-        document.getElementById('p1MainIllustration').innerHTML = svgArt.getIllustration(`${ml.targetEn} ${l.title}`, 'h-32');
-        document.getElementById('p1TargetEn').textContent = ml.targetEn;
-        document.getElementById('p1TargetPhonetic').textContent = ml.targetPhonetic;
-        document.getElementById('p1TargetTh').textContent = `ความหมาย: ${ml.targetTh}`;
-        document.getElementById('p1AudioNote').textContent = '';
-
-        const rulesList = document.getElementById('p1RulesList');
-        rulesList.innerHTML = '';
-        ml.rules.forEach((r) => {
-          const li = document.createElement('li');
-          li.className = 'bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-xs sm:text-sm text-slate-700 flex items-start gap-2';
-          li.innerHTML = `<span class="text-emerald-600 font-extrabold">✔</span><span>${withParticle(r)}</span>`;
-          rulesList.appendChild(li);
-        });
-
-        const exGrid = document.getElementById('p1ExamplesGrid');
-        exGrid.innerHTML = '';
-        ml.examples.forEach((ex, i) => {
-          const box = document.createElement('div');
-          box.className = 'bg-white border-2 border-slate-200/90 rounded-2xl p-4 flex flex-col justify-between gap-3';
-          box.innerHTML = `
-            <div class="space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-100 text-amber-900">ตัวอย่างที่ ${i + 1}</span>
-              </div>
-              <div class="visual-stage border border-slate-200/70 rounded-xl p-2 flex items-center justify-center">
-                ${svgArt.getIllustration(`${ex.en} ${ex.th}`, 'h-20')}
-              </div>
-              <div class="text-lg font-extrabold text-slate-900 font-display">${ex.en}</div>
-              <div class="inline-block text-xs font-bold text-indigo-800 bg-indigo-50 px-2.5 py-0.5 rounded-lg">อ่านว่า: ${ex.phonetic}</div>
-              <div class="text-sm font-bold text-emerald-800">แปลว่า: ${ex.th}</div>
-              <p class="text-xs text-slate-600 bg-slate-50 rounded-xl p-2.5 border border-slate-100 leading-relaxed">${withParticle(ex.note)}</p>
-            </div>
-            <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
-              <button type="button" data-en="${encodeURIComponent(ex.en)}" class="btn-classroom flex-1 px-3 py-2 rounded-xl text-xs font-bold bg-sky-600 hover:bg-sky-700 text-white">
-                🔈 ฟังอังกฤษ
-              </button>
-              <button type="button" data-th="${encodeURIComponent(ex.th)}" class="btn-classroom px-3 py-2 rounded-xl text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200">
-                🇹🇭 ฟังไทย
-              </button>
-            </div>
-          `;
-
-          box.querySelector('[data-en]').addEventListener('click', (e) => {
-            const txt = decodeURIComponent(e.currentTarget.getAttribute('data-en') || '');
-            tts.speak(txt, 'en-US', (msg) => {
-              document.getElementById('p1AudioNote').textContent = msg;
-            });
-          });
-          box.querySelector('[data-th]').addEventListener('click', (e) => {
-            const txt = decodeURIComponent(e.currentTarget.getAttribute('data-th') || '');
-            tts.speak(txt, 'th-TH', (msg) => {
-              document.getElementById('p1AudioNote').textContent = msg;
-            });
-          });
-
-          exGrid.appendChild(box);
-        });
-
-        if (state.autoSpeak) {
-          tts.speak(ml.targetEn, 'en-US');
-        }
-      }
-
-      function renderInteractiveWidget(containerId, item, currentVal, isLocked, onChange) {
-        const container = document.getElementById(containerId);
-        container.innerHTML = '';
-
-        if (item.type === 'mcq') {
-          const grid = document.createElement('div');
-          grid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
-
-          item.options.forEach((opt) => {
-            const selected = currentVal === opt;
-            const isCorrect = opt === item.answer;
-            let cls = 'bg-white hover:bg-sky-50 border-slate-200 text-slate-800';
-            if (isLocked) {
-              if (isCorrect) cls = 'bg-emerald-50 border-emerald-500 text-emerald-950 ring-2 ring-emerald-200';
-              else if (selected) cls = 'bg-rose-50 border-rose-400 text-rose-950';
-              else cls = 'bg-slate-50 border-slate-200 text-slate-400';
-            } else if (selected) {
-              cls = 'bg-sky-50 border-sky-500 text-sky-950 ring-2 ring-sky-200';
-            }
-
-            const btn = document.createElement('button');
-            btn.type = 'button';
-            btn.disabled = isLocked;
-            btn.className = `btn-classroom p-4 rounded-2xl border-2 text-left font-extrabold text-sm sm:text-base flex items-center justify-between ${cls}`;
-            btn.innerHTML = `<span>${opt}</span><span>${isLocked ? (isCorrect ? '✅' : selected ? '❌' : '') : selected ? '🔘' : '⚪'}</span>`;
-            btn.addEventListener('click', () => {
-              onChange(opt);
-              renderInteractiveWidget(containerId, item, opt, false, onChange);
-            });
-            grid.appendChild(btn);
-          });
-
-          container.appendChild(grid);
-        } else if (item.type === 'order') {
-          const picked = Array.isArray(currentVal) ? currentVal : [];
-          const tiles = item.tiles || [];
-
-          const wrap = document.createElement('div');
-          wrap.className = 'space-y-3';
-
-          const slot = document.createElement('div');
-          slot.className = 'min-h-[60px] p-3.5 rounded-2xl border-2 border-dashed border-sky-300 bg-sky-50/40 flex flex-wrap items-center gap-2';
-
-          if (picked.length === 0) {
-            slot.innerHTML = `<span class="text-xs sm:text-sm text-slate-400">แตะปุ่มคำด้านล่างเพื่อเรียงลงในช่องนี้${state.particle}</span>`;
-          } else {
-            picked.forEach((tileIdx, pos) => {
-              const chip = document.createElement('button');
-              chip.type = 'button';
-              chip.disabled = isLocked;
-              chip.className = 'btn-classroom px-3.5 py-2 rounded-xl bg-sky-600 text-white font-extrabold text-sm flex items-center gap-1.5';
-              chip.innerHTML = `<span>${tiles[tileIdx]}</span>${isLocked ? '' : '<span class="text-xs opacity-75">✕</span>'}`;
-              chip.addEventListener('click', () => {
-                const next = [...picked];
-                next.splice(pos, 1);
-                onChange(next);
-                renderInteractiveWidget(containerId, item, next, false, onChange);
-              });
-              slot.appendChild(chip);
-            });
-          }
-
-          const bank = document.createElement('div');
-          bank.className = 'flex flex-wrap items-center gap-2';
-          tiles.forEach((word, idx) => {
-            const used = picked.includes(idx);
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.disabled = isLocked || used;
-            b.className = `btn-classroom px-4 py-2.5 rounded-xl border-2 font-bold text-sm sm:text-base ${
-              used ? 'bg-slate-100 border-slate-200 text-slate-300 cursor-not-allowed' : 'bg-white hover:bg-amber-50 border-slate-200 text-slate-800'
-            }`;
-            b.textContent = word;
-            b.addEventListener('click', () => {
-              const next = [...picked, idx];
-              onChange(next);
-              renderInteractiveWidget(containerId, item, next, false, onChange);
-            });
-            bank.appendChild(b);
-          });
-
-          wrap.appendChild(slot);
-          wrap.appendChild(bank);
-          container.appendChild(wrap);
-        }
-      }
-
-      function checkCorrectness(item, ans) {
-        if (item.type === 'order') {
-          if (!Array.isArray(ans) || ans.length !== item.answer.length) return false;
-          const words = ans.map((i) => item.tiles[i]);
-          return words.every((w, idx) => w === item.answer[idx]);
-        }
-        return ans === item.answer;
-      }
-
-      function showTeacherFeedback(boxId, isCorrect, item) {
-        const box = document.getElementById(boxId);
-        box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-rose-50', 'border-rose-300', 'text-rose-950', 'bg-amber-50', 'border-amber-300', 'text-amber-950');
-
-        const praiseList = [
-          `เก่งมาก${state.particle}! ตอบได้ถูกต้องเป๊ะเลย`,
-          `ยอดเยี่ยมที่สุด${state.particle}! คุณครูภูมิใจในตัวหนูมาก`,
-          `ถูกต้อง${state.particle}! เก่งขึ้นทุกข้อเลยนะ`,
-        ];
-        const comfortList = [
-          `ไม่เป็นไรนะ${state.particle} เกือบถูกแล้ว ลองดูคำอธิบายของคุณครูด้านล่างนะ`,
-          `พยายามได้ดีมาก${state.particle}! มาดูเฉลยพร้อมกันอีกนิดนะ`,
-        ];
-
-        if (isCorrect) {
-          sfx.celebrate();
-          const praise = praiseList[Math.floor(Math.random() * praiseList.length)];
-          box.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
-          box.innerHTML = `
-            <div class="text-base sm:text-lg font-extrabold flex items-center gap-2">
-              <span>🌟</span>
-              <span>${praise}</span>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed">${withParticle(item.explain)}</p>
-          `;
-          if (state.autoSpeak) {
-            tts.speak(`เก่งมาก${state.particle}`, 'th-TH');
-          }
-        } else {
-          sfx.encourage();
-          const comfort = comfortList[Math.floor(Math.random() * comfortList.length)];
-          const rightAns = Array.isArray(item.answer) ? item.answer.join(' ') : item.answer;
-          box.classList.add('bg-rose-50', 'border-rose-300', 'text-rose-950');
-          box.innerHTML = `
-            <div class="text-base font-extrabold flex flex-wrap items-center gap-2">
-              <span>💛 ${comfort}</span>
-              <span class="text-xs bg-white px-2.5 py-0.5 rounded-lg border border-rose-200">คำตอบที่ถูก: ${rightAns}</span>
-            </div>
-            <p class="text-xs sm:text-sm leading-relaxed">${withParticle(item.explain)}</p>
-          `;
-          if (state.autoSpeak) {
-            tts.speak(`ไม่เป็นไรนะ${state.particle} ลองดูเฉลยนะ`, 'th-TH');
-          }
-        }
-      }
-
-      // Phase 2: Guided Practice
-      function renderPhase2() {
-        const list = session.lesson.practice;
-        const item = list[session.p2Idx];
-        if (!item) return;
-
-        document.getElementById('p2CounterBadge').textContent = `ข้อ ${session.p2Idx + 1} / ${list.length}`;
-        document.getElementById('p2Illustration').innerHTML = svgArt.getIllustration(`${item.en} ${item.th}`, 'h-24');
-        document.getElementById('p2PromptInstruction').textContent = withParticle(item.instruction);
-        document.getElementById('p2PromptEn').textContent = item.en;
-        document.getElementById('p2PromptPhonetic').textContent = item.phonetic;
-        document.getElementById('p2PromptTh').textContent = `ความหมาย: ${item.th}`;
-
-        const hintEl = document.getElementById('p2HintText');
-        hintEl.classList.add('hidden');
-        hintEl.textContent = `💡 คำใบ้คุณครู: ${withParticle(item.hint || 'ลองสังเกตภาพและคำอ่านด้านบนนะ')}`;
-
-        document.getElementById('p2FeedbackBox').classList.add('hidden');
-        document.getElementById('p2CheckBtn').classList.toggle('hidden', session.p2Checked);
-        const nextBtn = document.getElementById('p2NextBtn');
-        nextBtn.classList.toggle('hidden', !session.p2Checked);
-        nextBtn.textContent = session.p2Idx === list.length - 1 ? 'ไปทำแบบทดสอบเก็บดาว →' : 'ฝึกข้อถัดไป →';
-
-        renderInteractiveWidget('p2AnswerArea', item, session.p2Ans, session.p2Checked, (val) => {
-          session.p2Ans = val;
-        });
-
-        if (session.p2Checked) {
-          showTeacherFeedback('p2FeedbackBox', checkCorrectness(item, session.p2Ans), item);
-        } else if (state.autoSpeak) {
-          tts.speak(item.en, 'en-US');
-        }
-      }
-
-      // Phase 3: Quiz
-      function renderPhase3() {
-        document.getElementById('p3QuizCard').classList.remove('hidden');
-        document.getElementById('p3SummaryCard').classList.add('hidden');
-
-        const list = session.lesson.quiz;
-        const item = list[session.p3Idx];
-        if (!item) return;
-
-        document.getElementById('p3CounterBadge').textContent = `ข้อสอบ ${session.p3Idx + 1} / ${list.length}`;
-        document.getElementById('p3Illustration').innerHTML = svgArt.getIllustration(`${item.en} ${item.th}`, 'h-24');
-        document.getElementById('p3PromptInstruction').textContent = withParticle(item.instruction);
-        document.getElementById('p3PromptEn').textContent = item.en;
-        document.getElementById('p3PromptPhonetic').textContent = item.phonetic;
-        document.getElementById('p3PromptTh').textContent = `ความหมาย: ${item.th}`;
-
-        document.getElementById('p3FeedbackBox').classList.add('hidden');
-        document.getElementById('p3CheckBtn').classList.toggle('hidden', session.p3Checked);
-        const nextBtn = document.getElementById('p3NextBtn');
-        nextBtn.classList.toggle('hidden', !session.p3Checked);
-        nextBtn.textContent = session.p3Idx === list.length - 1 ? 'ดูสรุปดาวที่ได้ ★' : 'ข้อถัดไป →';
-
-        renderInteractiveWidget('p3AnswerArea', item, session.p3Ans, session.p3Checked, (val) => {
-          session.p3Ans = val;
-        });
-
-        if (session.p3Checked) {
-          showTeacherFeedback('p3FeedbackBox', checkCorrectness(item, session.p3Ans), item);
-        } else if (state.autoSpeak) {
-          tts.speak(item.en, 'en-US');
-        }
-      }
-
-      function showQuizSummary() {
-        const total = session.lesson.quiz.length;
-        const score = session.p3Score;
-        const ratio = total > 0 ? score / total : 0;
-        const stars = ratio >= 1 ? 3 : ratio >= 0.5 ? 2 : 1;
-
-        const prev = state.progress[session.lesson.id] || { stars: 0, completed: false };
-        state.progress[session.lesson.id] = {
-          stars: Math.max(prev.stars || 0, stars),
-          completed: true,
-        };
-        persistState();
-        updateHeaderUI();
-
-        sfx.celebrate();
-        document.getElementById('p3QuizCard').classList.add('hidden');
-        document.getElementById('p3SummaryCard').classList.remove('hidden');
-
-        document.getElementById('p3StarsBig').textContent = '⭐'.repeat(stars) + '☆'.repeat(3 - stars);
-        document.getElementById('p3SummaryHeading').textContent =
-          stars === 3 ? `เก่งที่สุดเลย${state.particle}! ได้ครบ 3 ดาวเต็ม` : `ผ่านบทเรียนแล้ว เก่งมาก${state.particle}!`;
-        document.getElementById('p3SummarySubtext').textContent = `ทำแบบทดสอบถูก ${score} จาก ${total} ข้อ ในบท "${session.lesson.title}"`;
-
-        const idx = LESSONS.findIndex((l) => l.id === session.lesson.id);
-        const nextLesson = LESSONS[idx + 1];
-        const nextBtn = document.getElementById('p3NextLessonBtn');
-        if (nextLesson) {
-          nextBtn.classList.remove('hidden');
-          nextBtn.textContent = `เรียนบทถัดไป: ${nextLesson.gradeLabel} →`;
-          nextBtn.onclick = () => startLesson(nextLesson.id);
-        } else {
-          nextBtn.classList.add('hidden');
-        }
-      }
-
-      function bindAllEvents() {
-        document.getElementById('homeLogoBtn').addEventListener('click', renderDirectoryView);
-        document.getElementById('backToDirectoryBtn').addEventListener('click', renderDirectoryView);
-        document.getElementById('p3BackHomeBtn').addEventListener('click', renderDirectoryView);
-
-        document.getElementById('particleKrabBtn').addEventListener('click', () => {
-          state.particle = 'ครับ';
-          persistState();
-          updateHeaderUI();
-          if (!document.getElementById('classroomView').classList.contains('hidden')) {
-            switchPhase(session.phase);
-          } else {
-            renderDirectoryView();
-          }
-        });
-
-        document.getElementById('particleKhaBtn').addEventListener('click', () => {
-          state.particle = 'ค่ะ';
-          persistState();
-          updateHeaderUI();
-          if (!document.getElementById('classroomView').classList.contains('hidden')) {
-            switchPhase(session.phase);
-          } else {
-            renderDirectoryView();
-          }
-        });
-
-        document.getElementById('autoSpeakCheck').addEventListener('change', (e) => {
-          state.autoSpeak = Boolean(e.target.checked);
-          persistState();
-        });
-
-        document.getElementById('tabPhase1Btn').addEventListener('click', () => switchPhase(1));
-        document.getElementById('tabPhase2Btn').addEventListener('click', () => switchPhase(2));
-        document.getElementById('tabPhase3Btn').addEventListener('click', () => switchPhase(3));
-        document.getElementById('goToPhase2Btn').addEventListener('click', () => switchPhase(2));
-
-        // Phase 1 Audio buttons
-        document.getElementById('p1ListenEnBtn').addEventListener('click', () => {
-          if (!session.lesson) return;
-          tts.speak(session.lesson.miniLesson.targetEn, 'en-US', (m) => {
-            document.getElementById('p1AudioNote').textContent = m;
-          });
-        });
-        document.getElementById('p1ListenThBtn').addEventListener('click', () => {
-          if (!session.lesson) return;
-          tts.speak(withParticle(session.lesson.miniLesson.explanation), 'th-TH', (m) => {
-            document.getElementById('p1AudioNote').textContent = m;
-          });
-        });
-
-        // Phase 2 buttons
-        document.getElementById('p2SpeakEnBtn').addEventListener('click', () => {
-          const item = session.lesson && session.lesson.practice[session.p2Idx];
-          if (item) tts.speak(item.en, 'en-US');
-        });
-        document.getElementById('p2HintToggleBtn').addEventListener('click', () => {
-          document.getElementById('p2HintText').classList.toggle('hidden');
-        });
-        document.getElementById('p2ResetBtn').addEventListener('click', () => {
-          if (session.p2Checked) return;
-          session.p2Ans = null;
-          renderPhase2();
-        });
-        document.getElementById('p2CheckBtn').addEventListener('click', () => {
-          const item = session.lesson && session.lesson.practice[session.p2Idx];
-          if (!item) return;
-          const hasVal = item.type === 'order' ? Array.isArray(session.p2Ans) && session.p2Ans.length > 0 : Boolean(session.p2Ans);
-          if (!hasVal) {
-            const box = document.getElementById('p2FeedbackBox');
-            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-300');
-            box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
-            box.textContent = `กรุณาเลือกคำตอบก่อนกดส่งให้คุณครูตรวจนะ${state.particle}`;
+            saveState();
+            render();
+            speakText(parsed.answerTh, "th-TH");
             return;
           }
-          session.p2Checked = true;
-          renderPhase2();
-        });
-        document.getElementById('p2NextBtn').addEventListener('click', () => {
-          const list = session.lesson.practice;
-          if (session.p2Idx + 1 < list.length) {
-            session.p2Idx += 1;
-            session.p2Ans = null;
-            session.p2Checked = false;
-            renderPhase2();
-          } else {
-            switchPhase(3);
-          }
-        });
-
-        // Phase 3 buttons
-        document.getElementById('p3SpeakEnBtn').addEventListener('click', () => {
-          const item = session.lesson && session.lesson.quiz[session.p3Idx];
-          if (item) tts.speak(item.en, 'en-US');
-        });
-        document.getElementById('p3ResetBtn').addEventListener('click', () => {
-          if (session.p3Checked) return;
-          session.p3Ans = null;
-          renderPhase3();
-        });
-        document.getElementById('p3CheckBtn').addEventListener('click', () => {
-          const item = session.lesson && session.lesson.quiz[session.p3Idx];
-          if (!item) return;
-          const hasVal = item.type === 'order' ? Array.isArray(session.p3Ans) && session.p3Ans.length > 0 : Boolean(session.p3Ans);
-          if (!hasVal) {
-            const box = document.getElementById('p3FeedbackBox');
-            box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'bg-rose-50', 'border-rose-300');
-            box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
-            box.textContent = `กรุณาเลือกคำตอบก่อนกดตรวจนะ${state.particle}`;
-            return;
-          }
-          session.p3Checked = true;
-          if (checkCorrectness(item, session.p3Ans)) {
-            session.p3Score += 1;
-          }
-          renderPhase3();
-        });
-        document.getElementById('p3NextBtn').addEventListener('click', () => {
-          const list = session.lesson.quiz;
-          if (session.p3Idx + 1 < list.length) {
-            session.p3Idx += 1;
-            session.p3Ans = null;
-            session.p3Checked = false;
-            renderPhase3();
-          } else {
-            showQuizSummary();
-          }
-        });
-        document.getElementById('p3RetryBtn').addEventListener('click', () => {
-          if (session.lesson) startLesson(session.lesson.id);
-        });
-
-        // Parent Modal
-        const modal = document.getElementById('parentModal');
-        const unlockCheck = document.getElementById('unlockAllCheckbox');
-        const notice = document.getElementById('parentNotice');
-
-        document.getElementById('parentSettingsBtn').addEventListener('click', () => {
-          unlockCheck.checked = Boolean(state.unlockedAll);
-          notice.classList.add('hidden');
-          modal.classList.remove('hidden');
-        });
-        const closeModal = () => {
-          modal.classList.add('hidden');
-          if (!document.getElementById('directoryView').classList.contains('hidden')) {
-            renderDirectoryView();
-          }
-        };
-        document.getElementById('closeParentModalBtn').addEventListener('click', closeModal);
-        document.getElementById('saveParentModalBtn').addEventListener('click', closeModal);
-        unlockCheck.addEventListener('change', (e) => {
-          state.unlockedAll = Boolean(e.target.checked);
-          persistState();
-          notice.textContent = state.unlockedAll ? 'ปลดล็อกทุกบทเรียนเรียบร้อยแล้ว' : 'กลับสู่โหมดปลดล็อกตามลำดับชั้นเรียนแล้ว';
-          notice.classList.remove('hidden');
-        });
-        document.getElementById('clearAllProgressBtn').addEventListener('click', () => {
-          state.progress = {};
-          persistState();
-          updateHeaderUI();
-          notice.textContent = 'ล้างดาวและความคืบหน้าทั้งหมดเรียบร้อยแล้ว';
-          notice.classList.remove('hidden');
-        });
-
-        document.getElementById('recoverAppBtn').addEventListener('click', () => {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (e) {}
-          location.reload();
-        });
-      }
-
-      // Bootstrap Application Safely with try/catch
-      function initApp() {
-        try {
-          loadSavedState();
-          tts.init();
-          bindAllEvents();
-          renderDirectoryView();
         } catch (err) {
-          console.error('Initialization error:', err);
-          const errBox = document.getElementById('fatalErrorBox');
-          const errText = document.getElementById('fatalErrorText');
-          if (errBox && errText) {
-            errText.textContent = 'รายละเอียด: ' + (err && err.message ? err.message : String(err));
-            errBox.classList.remove('hidden');
-          }
+          // Fallback cleanly to local answer if offline or key fails
         }
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-      } else {
-        initApp();
+      const localAns = answerTeacherQuestionLocal(question);
+      state.lastTeacherQA = localAns;
+      saveState();
+      render();
+      speakText(localAns.answerTh, "th-TH");
+    }
+
+    let activeRecognition = null;
+    function startVoiceQuestion() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      const statusEl = document.getElementById("askTeacherStatus");
+      if (!SpeechRec) {
+        if (statusEl) statusEl.textContent = `อุปกรณ์นี้ไม่รองรับไมค์ในเบราว์เซอร์ พิมพ์คำถามลงในช่องได้เลย${p()}`;
+        return;
       }
-    })();
+      try {
+        if (activeRecognition) activeRecognition.stop();
+        const rec = new SpeechRec();
+        activeRecognition = rec;
+        rec.lang = "th-TH";
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
+        if (statusEl) statusEl.textContent = `🎤 กำลังฟังเสียงถามคุณครูอยู่${p()}... พูดคำถามได้เลย`;
+
+        rec.onresult = (event) => {
+          const transcript = event.results?.[0]?.[0]?.transcript || "";
+          const inputEl = document.getElementById("askTeacherInput");
+          if (inputEl) inputEl.value = transcript;
+          if (transcript) askTeacher(transcript);
+        };
+        rec.onerror = () => {
+          if (statusEl) statusEl.textContent = `ยังจับเสียงไมค์ไม่ได้ ลองกดใหม่อีกครั้งหรือพิมพ์คำถามได้เลย${p()}`;
+        };
+        rec.start();
+      } catch (e) {
+        if (statusEl) statusEl.textContent = `ไม่สามารถเปิดไมค์ได้ในตอนนี้ สามารถพิมพ์ถามคุณครูได้ตามปกติ${p()}`;
+      }
+    }
+
+    function openSettingsModal() {
+      document.getElementById("apiKeyInput").value = state.geminiApiKey || "";
+      document.getElementById("settingsModal").classList.add("open");
+    }
+
+    function closeSettingsModal() {
+      document.getElementById("settingsModal").classList.remove("open");
+    }
+
+    function saveSettings() {
+      state.geminiApiKey = (document.getElementById("apiKeyInput").value || "").trim();
+      saveState();
+      closeSettingsModal();
+      render();
+    }
+
+    function resetProgress() {
+      state.stars = 0;
+      state.completedLessons = {};
+      state.quizAnswers = {};
+      saveState();
+      closeSettingsModal();
+      render();
+    }
+
+    function render() {
+      const grade = getCurrentGrade();
+      const lesson = getCurrentLesson();
+
+      document.getElementById("particleKrub").classList.toggle("active", state.particle === "ครับ");
+      document.getElementById("particleKha").classList.toggle("active", state.particle === "ค่ะ");
+      document.getElementById("starCounter").textContent = `⭐ ${state.stars} ดาว`;
+      document.getElementById("currentGradeBadge").textContent = `ห้องเรียนปัจจุบัน: ${grade.fullName}`;
+
+      // Grade buttons
+      const gradeButtonsEl = document.getElementById("gradeButtons");
+      gradeButtonsEl.innerHTML = CURRICULUM.map(g => `
+        <button class="grade-btn ${g.id === grade.id ? "active" : ""}" onclick="selectGrade('${g.id}')">
+          ${g.name}
+        </button>
+      `).join("");
+
+      // Grade pedagogy guide
+      document.getElementById("gradeGuideBox").innerHTML = `
+        <h4>🧭 แนวทางการเรียนรู้: ${grade.fullName}</h4>
+        <div>${grade.approachTh}</div>
+        <div class="guide-en">${grade.approachEn}</div>
+      `;
+
+      // Lessons list for selected grade only
+      const lessonListEl = document.getElementById("lessonList");
+      lessonListEl.innerHTML = grade.lessons.map((l, idx) => {
+        const done = !!state.completedLessons[l.id];
+        return `
+          <button class="lesson-item ${idx === state.lessonIndex ? "active" : ""}" onclick="selectLesson(${idx})">
+            <div class="lesson-item-top">
+              <span>${l.title}</span>
+              <span>${done ? "✅" : "📘"}</span>
+            </div>
+            <div class="lesson-item-sub">${l.subtitle} (${l.examples.length} ตัวอย่าง)</div>
+          </button>
+        `;
+      }).join("");
+
+      const mainEl = document.getElementById("classroomMain");
+      if (!lesson) {
+        mainEl.innerHTML = "<p>ไม่พบบทเรียนในชั้นนี้</p>";
+        return;
+      }
+
+      const tabsHtml = `
+        <div class="mode-tabs">
+          <button class="mode-tab ${state.mode === "explain" ? "active" : ""}" onclick="setMode('explain')">
+            👩‍🏫 1. คุณครูสอนอธิบาย &amp; ตัวอย่าง
+          </button>
+          <button class="mode-tab ${state.mode === "practice" ? "active" : ""}" onclick="setMode('practice')">
+            ✍️ 2. ฝึกทำตามคุณครู
+          </button>
+          <button class="mode-tab ${state.mode === "quiz" ? "active" : ""}" onclick="setMode('quiz')">
+            📝 3. แบบทดสอบประจำชั้น
+          </button>
+        </div>
+      `;
+
+      const examplesCardsHtml = lesson.examples.map(ex => `
+        <div class="vocab-card">
+          <div>
+            <div class="art-frame">${svgArt(ex.art || lesson.icon)}</div>
+            <div class="vocab-word">${ex.en}</div>
+            <div class="vocab-phonetic">คำอ่าน: ${ex.phonetic}</div>
+            <div class="vocab-th">ความหมาย: ${ex.th}</div>
+          </div>
+          <div>
+            <div class="vocab-note">
+              <div><strong>TH:</strong> ${ex.noteTh}</div>
+              <div style="margin-top:3px;"><strong>EN:</strong> ${ex.noteEn}</div>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" onclick="speakText('${ex.en.replace(/'/g, "\\'")}', 'en-US')">🔊 ฟัง EN</button>
+              <button class="btn btn-outline btn-sm" onclick="speakText('${ex.th.replace(/'/g, "\\'")}', 'th-TH')">🔊 ฟัง TH</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      let bodyHtml = "";
+
+      if (state.mode === "explain") {
+        bodyHtml = `
+          <div class="lesson-hero">
+            <div class="art-frame">${svgArt(lesson.icon)}</div>
+            <div>
+              <h2 style="margin:0 0 4px;">${lesson.title} (${grade.name})</h2>
+              <div style="color:var(--muted); font-size:0.9rem; margin-bottom:8px;">${lesson.subtitle}</div>
+              <button class="btn btn-primary btn-sm" onclick="speakText('${lesson.explainTh.replace(/'/g, "\\'")}', 'th-TH')">
+                🔊 คุณครูอ่านคำอธิบายภาษาไทย
+              </button>
+              <div class="tts-note">* หากอุปกรณ์ไม่มีเสียงพูด สามารถอ่านตัวอักษรภาษาไทยและคำอ่านบนหน้าจอได้ครบถ้วน${p()}</div>
+            </div>
+          </div>
+
+          <div class="bilingual-box">
+            <div class="lang-card">
+              <span class="lang-tag">คำอธิบายคุณครู (ภาษาไทย)</span>
+              <div>${lesson.explainTh}</div>
+            </div>
+            <div class="lang-card en-card">
+              <span class="lang-tag">Teacher Explanation (English)</span>
+              <div>${lesson.explainEn}</div>
+            </div>
+          </div>
+
+          <h3 style="margin: 14px 0 10px;">🌟 ตัวอย่างในบทเรียน (${lesson.examples.length} รายการ)</h3>
+          <div class="vocab-grid">${examplesCardsHtml}</div>
+        `;
+      } else if (state.mode === "practice") {
+        bodyHtml = `
+          <h2 style="margin:0 0 8px;">✍️ ฝึกทำตามคุณครู — ${lesson.title}</h2>
+          <div class="bilingual-box">
+            <div class="lang-card">
+              <span class="lang-tag">กติกาการฝึก (ไทย)</span>
+              <div>${lesson.practicePromptTh}</div>
+            </div>
+            <div class="lang-card en-card">
+              <span class="lang-tag">Practice Guide (English)</span>
+              <div>${lesson.practicePromptEn}</div>
+            </div>
+          </div>
+          <div class="vocab-grid">${examplesCardsHtml}</div>
+        `;
+      } else {
+        const q = lesson.quiz;
+        const chosen = state.quizAnswers[lesson.id];
+        const hasAnswered = chosen !== undefined;
+        const isCorrect = chosen === q.answer;
+
+        bodyHtml = `
+          <h2 style="margin:0 0 8px;">📝 แบบทดสอบประจำชั้น — ${lesson.title}</h2>
+          <div class="bilingual-box">
+            <div class="lang-card">
+              <span class="lang-tag">คำถาม (ภาษาไทย)</span>
+              <div style="font-weight:700;">${q.qTh}</div>
+            </div>
+            <div class="lang-card en-card">
+              <span class="lang-tag">Question (English)</span>
+              <div style="font-weight:700;">${q.qEn}</div>
+            </div>
+          </div>
+
+          <div>
+            ${q.options.map((opt, idx) => {
+              let cls = "quiz-option";
+              if (hasAnswered) {
+                if (idx === q.answer) cls += " correct";
+                else if (idx === chosen) cls += " wrong";
+              }
+              return `<button class="${cls}" onclick="answerQuiz('${lesson.id}', ${idx}, ${q.answer})">${opt}</button>`;
+            }).join("")}
+          </div>
+
+          ${hasAnswered ? `
+            <div class="feedback-banner ${isCorrect ? "ok" : "no"}">
+              <div>${isCorrect ? `🎉 เยี่ยมมากเลย${p()}! ตอบถูกแล้ว (+1 ดาว)` : `💡 ลองดูคำอธิบายคุณครูอีกทีนะ${p()}`}</div>
+              <div style="margin-top:6px; font-weight:600;">TH: ${q.whyTh}</div>
+              <div style="margin-top:3px; font-weight:500;">EN: ${q.whyEn}</div>
+            </div>
+          ` : ""}
+        `;
+      }
+
+      // Bottom left: Ask Teacher box (with voice mic + text + quick questions)
+      // Bottom right: "เข้าใจแล้ว! ไปฝึกตามคุณครู" button
+      const qa = state.lastTeacherQA || DEFAULT_STATE.lastTeacherQA;
+      const bottomBarHtml = `
+        <div class="classroom-bottom-bar">
+          <div class="ask-teacher-panel">
+            <div class="ask-teacher-header">
+              <h3 class="ask-teacher-title">🙋‍♀️ ถามคุณครู (พิมพ์หรือกดไมค์พูดถามได้${p()})</h3>
+              <span id="askTeacherStatus" style="font-size:0.82rem; color:#0369a1; font-weight:700;">พร้อมตอบคำถาม${p()}</span>
+            </div>
+
+            <div class="quick-q-list">
+              <button class="quick-q-chip" onclick="askTeacher('ทำไม She คำกริยาต้องเติม s?')">ทำไม She คำกริยาต้องเติม s?</button>
+              <button class="quick-q-chip" onclick="askTeacher('a กับ an ต่างกันยังไง?')">a กับ an ต่างกันยังไง?</button>
+              <button class="quick-q-chip" onclick="askTeacher('is am are ใช้ยังไง?')">is am are ใช้ยังไง?</button>
+            </div>
+
+            <div class="ask-input-row">
+              <input id="askTeacherInput" type="text" class="ask-input" placeholder="พิมพ์คำถามสงสัย เช่น ทำไม She คำกริยาต้องเติม s..." onkeydown="if(event.key==='Enter') askTeacher()" />
+              <button class="btn btn-amber btn-sm" onclick="startVoiceQuestion()">🎤 กดไมค์ถาม</button>
+              <button class="btn btn-primary btn-sm" onclick="askTeacher()">ส่งคำถาม</button>
+            </div>
+
+            <div class="teacher-answer-box">
+              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:4px;"><strong>คำถามล่าสุด:</strong> ${qa.question}</div>
+              <div style="font-size:0.95rem; font-weight:700; color:#0f172a;">🇹🇭 คุณครูตอบ: ${qa.answerTh}</div>
+              <div style="font-size:0.88rem; color:#166534; margin-top:4;">🇬🇧 Teacher says: ${qa.answerEn}</div>
+              <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(qa.answerTh)}, 'th-TH')">🔊 ฟังคำตอบไทย</button>
+                <button class="btn btn-outline btn-sm" onclick="speakText(${JSON.stringify(qa.answerEn)}, 'en-US')">🔊 Listen EN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="next-action-box">
+            <div>
+              <div style="font-weight:800; color:#1e3a8a; font-size:1rem;">พร้อมฝึกต่อหรือยัง${p()}?</div>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:#334155;">
+                เมื่อเข้าใจคำอธิบายแล้ว กดปุ่มด้านล่างเพื่อไปฝึกทำตามคุณครูหรือทำแบบทดสอบได้เลย${p()}
+              </p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-success" style="justify-content:center; padding:13px 16px; font-size:1rem;" onclick="goToPractice()">
+                ✅ เข้าใจแล้ว! ไปฝึกตามคุณครู
+              </button>
+              <button class="btn btn-soft btn-sm" style="justify-content:center;" onclick="setMode('quiz')">
+                📝 ไปทำแบบทดสอบประจำชั้น
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      mainEl.innerHTML = tabsHtml + bodyHtml + bottomBarHtml;
+    }
+
+    render();
   </script>
 </body>
 </html>
