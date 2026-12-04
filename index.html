@@ -19,6 +19,8 @@
       --accent: #f59e0b;
       --success: #16a34a;
       --danger: #dc2626;
+      --special: #7c3aed;
+      --special-bg: #f5f3ff;
       --border: #dbeafe;
       --shadow: 0 10px 25px rgba(37, 99, 235, 0.08);
       --radius: 18px;
@@ -138,6 +140,8 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-success { background: var(--success); color: #fff; }
     .btn-amber { background: var(--accent); color: #1e293b; }
+    .btn-special { background: var(--special); color: #fff; }
+    .btn-special:hover { background: #6d28d9; }
     .btn-soft { background: #eff6ff; color: #1e40af; border: 1px solid #bfdbfe; }
     .btn-outline { background: #fff; color: var(--ink); border: 1px solid #cbd5e1; }
     .btn-sm { padding: 7px 12px; font-size: 0.86rem; border-radius: 10px; }
@@ -165,6 +169,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      align-items: center;
     }
     .grade-btn {
       border: 2px solid #e2e8f0;
@@ -182,6 +187,21 @@
       color: #fff;
       border-color: #1d4ed8;
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+    .grade-btn.special-btn {
+      border-color: #ddd6fe;
+      background: #f5f3ff;
+      color: #5b21b6;
+    }
+    .grade-btn.special-btn:hover {
+      border-color: #a78bfa;
+      background: #ede9fe;
+    }
+    .grade-btn.special-btn.active {
+      background: #7c3aed;
+      color: #fff;
+      border-color: #7c3aed;
+      box-shadow: 0 6px 16px rgba(124, 58, 237, 0.28);
     }
 
     .main-grid {
@@ -209,10 +229,17 @@
       margin-bottom: 14px;
       font-size: 0.9rem;
     }
+    .guide-box.special-guide {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border-color: #ddd6fe;
+    }
     .guide-box h4 {
       margin: 0 0 6px;
       color: #92400e;
       font-size: 0.98rem;
+    }
+    .guide-box.special-guide h4 {
+      color: #5b21b6;
     }
     .guide-en {
       margin-top: 6px;
@@ -221,6 +248,10 @@
       color: #78350f;
       font-size: 0.85rem;
       font-style: italic;
+    }
+    .guide-box.special-guide .guide-en {
+      border-top-color: #a78bfa;
+      color: #4c1d95;
     }
     .lesson-list {
       display: flex;
@@ -243,12 +274,18 @@
       background: #eff6ff;
       box-shadow: inset 3px 0 0 var(--primary);
     }
+    .lesson-item.special-item.active {
+      border-color: var(--special);
+      background: #f5f3ff;
+      box-shadow: inset 3px 0 0 var(--special);
+    }
     .lesson-item-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       font-weight: 800;
       font-size: 0.95rem;
+      gap: 6px;
     }
     .lesson-item-sub {
       font-size: 0.82rem;
@@ -289,6 +326,10 @@
       padding: 16px;
       margin-bottom: 16px;
       align-items: center;
+    }
+    .lesson-hero.special-hero {
+      background: #faf5ff;
+      border-color: #e9d5ff;
     }
     @media (max-width: 600px) {
       .lesson-hero { grid-template-columns: 1fr; text-align: center; }
@@ -337,9 +378,33 @@
       color: #166534;
     }
 
+    .passage-box {
+      background: #fffbeb;
+      border: 1.5px solid #fcd34d;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .passage-title {
+      font-weight: 800;
+      color: #92400e;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+    .passage-en {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .passage-th {
+      font-size: 0.92rem;
+      color: #78350f;
+    }
+
     .vocab-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 14px;
       margin-bottom: 18px;
     }
@@ -354,7 +419,7 @@
       gap: 10px;
     }
     .vocab-word {
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       font-weight: 800;
       color: #1e3a8a;
       margin: 4px 0 0;
@@ -377,7 +442,14 @@
       border-radius: 10px;
     }
 
-    /* Bottom classroom action area: Ask Teacher left, Next button right */
+    .mini-quiz-box {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fafaff;
+    }
+
     .classroom-bottom-bar {
       margin-top: 20px;
       padding-top: 18px;
@@ -462,7 +534,7 @@
     .quiz-option {
       width: 100%;
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 12px;
       border: 1.5px solid #cbd5e1;
       background: #fff;
@@ -523,6 +595,10 @@
       </div>
 
       <div class="top-controls">
+        <button class="btn btn-special btn-sm" onclick="openSpecialExamPage()">
+          🌟 หน้าพิเศษ: แนวข้อสอบ ป.1 (2569)
+        </button>
+
         <div class="pill-group" role="group" aria-label="เสียงลงท้ายคุณครู">
           <button id="particleKrub" class="pill-btn active" onclick="setParticle('ครับ')">คุณครู "ครับ"</button>
           <button id="particleKha" class="pill-btn" onclick="setParticle('ค่ะ')">คุณครู "ค่ะ"</button>
@@ -536,7 +612,7 @@
 
     <section class="grade-bar" aria-label="เลือกห้องเรียนตามชั้นปี">
       <div class="grade-section-label">
-        <span>เลือกห้องเรียนตามชั้นปี (แยกหลักสูตรชัดเจน ไม่รวมกัน)</span>
+        <span>เลือกห้องเรียนตามชั้นปี หรือเปิดหน้าพิเศษแนวข้อสอบ ป.1</span>
         <span id="currentGradeBadge" style="color:#1d4ed8;">กำลังเรียน: อ.1</span>
       </div>
       <div class="grade-buttons" id="gradeButtons"></div>
@@ -545,7 +621,7 @@
     <div class="main-grid">
       <aside class="sidebar-card">
         <div id="gradeGuideBox" class="guide-box"></div>
-        <h3 style="margin: 0 0 10px; font-size: 1rem;">📚 บทเรียนในชั้นนี้</h3>
+        <h3 style="margin: 0 0 10px; font-size: 1rem;" id="sidebarListTitle">📚 บทเรียนในชั้นนี้</h3>
         <div id="lessonList" class="lesson-list"></div>
       </aside>
 
@@ -577,8 +653,10 @@
     const STORAGE_KEY = "kru_english_v1_state";
 
     const DEFAULT_STATE = {
-      gradeId: "K1",
+      view: "classroom", // "classroom" | "special_p1_2569"
+      gradeId: "P1",
       lessonIndex: 0,
+      specialTopicIndex: 0,
       mode: "explain", // explain | practice | quiz
       particle: "ครับ",
       stars: 0,
@@ -587,7 +665,7 @@
       geminiApiKey: "",
       lastTeacherQA: {
         question: "ทำไม She คำกริยาต้องเติม s?",
-        answerTh: "เมื่อประธานเป็นเอกพจน์บุรุษที่ 3 (He, She, It หรือชื่อคนคนเดียว) ในประโยคปัจจุบัน (Present Simple) ที่เล่าเรื่องเป็นประจำ เราจะเติม -s หรือ -es ที่คำกริยา เช่น She plays (ชี เพลส - เธอเล่น), He eats (ฮี อีทส - เขาхกิน) ครับ",
+        answerTh: "เมื่อประธานเป็นเอกพจน์บุรุษที่ 3 (He, She, It หรือชื่อคนคนเดียว) ในประโยคปัจจุบัน (Present Simple) ที่เล่าเรื่องเป็นประจำ เราจะเติม -s หรือ -es ที่คำกริยา เช่น She plays (ชี เพลส - เธอเล่น), He eats (ฮี อีทส - เขากิน) ครับ",
         answerEn: "In Present Simple tense, when the subject is third-person singular (He, She, It, or one person), we add -s or -es to the verb. Example: She reads every day."
       }
     };
@@ -628,12 +706,236 @@
         noun: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="14" y="14" width="68" height="56" rx="14" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><circle cx="38" cy="42" r="10" fill="#f59e0b"/><rect x="54" y="32" width="18" height="20" rx="4" fill="${accent}"/></svg>`,
         grammar: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="10" y="12" width="76" height="60" rx="12" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><text x="48" y="38" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">S + V + O</text><text x="48" y="57" text-anchor="middle" font-size="11" font-weight="700" fill="${accent}">Rule &amp; Tense</text></svg>`,
         chat: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="12" y="14" width="44" height="32" rx="10" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><rect x="40" y="38" width="44" height="30" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2.5"/><text x="34" y="34" text-anchor="middle" font-size="12" font-weight="800" fill="#0f172a">Hi!</text><text x="62" y="57" text-anchor="middle" font-size="11" font-weight="800" fill="#92400e">Hello!</text></svg>`,
-        read: `<svg width="96" height="84" viewBox="0 0 96 84"><path d="M16 20 Q48 12 48 24 L48 68 Q48 58 16 64 Z" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><path d="M80 20 Q48 12 48 24 L48 68 Q48 58 80 64 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/></svg>`
+        read: `<svg width="96" height="84" viewBox="0 0 96 84"><path d="M16 20 Q48 12 48 24 L48 68 Q48 58 16 64 Z" fill="${bg}" stroke="${accent}" stroke-width="2.5"/><path d="M80 20 Q48 12 48 24 L48 68 Q48 58 80 64 Z" fill="#fef9c3" stroke="#ca8a04" stroke-width="2.5"/></svg>`,
+        exam: `<svg width="96" height="84" viewBox="0 0 96 84"><rect x="14" y="10" width="68" height="64" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/><text x="48" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#5b21b6">ป.1 2569</text><text x="48" y="58" text-anchor="middle" font-size="11" font-weight="800" fill="#7c3aed">EXAM GUIDE</text></svg>`
       };
       return map[icon] || map.noun;
     }
 
-    // Comprehensive separated curriculum from K.1 to P.6
+    // Special Page Content: แนวข้อสอบ ป.1 ปีการศึกษา 2569 (ฉบับที่ 1 และ ฉบับที่ 2)
+    const SPECIAL_P1_TOPICS = [
+      {
+        id: "sp1-1",
+        paper: "ฉบับที่ 1",
+        title: "ฉบับที่ 1 • Rise 1 (Unit 6)",
+        subtitle: "ทบทวนคำศัพท์และประโยคสำคัญจาก Rise 1 Unit 6",
+        icon: "exam",
+        explainTh: "ในแนวข้อสอบฉบับที่ 1 หัวข้อ Rise 1 (Unit 6) จะเน้นคำศัพท์และโครงสร้างประโยคที่เรียนในหน่วยที่ 6 ของหนังสือ Rise 1 เช่น การบอกกิจกรรม สิ่งรอบตัว การถามตอบสั้น ๆ และการจับคู่ภาพกับคำศัพท์/ประโยคให้ตรงบริบทครับ",
+        explainEn: "For Paper 1, Rise 1 (Unit 6) reviews core vocabulary, short classroom exchanges, and matching pictures with actions or objects from Unit 6.",
+        practicePromptTh: "กดฟังเสียงคำศัพท์/ประโยคทีละการ์ด แล้วลองชี้บอกความหมายภาษาไทยก่อนอ่านเฉลยในกล่องโน้ตครับ",
+        practicePromptEn: "Listen to each card, say the Thai meaning out loud first, then check the note.",
+        examples: [
+          { en: "I am jumping.", th: "ฉันกำลังกระโดด", phonetic: "ไอ แอม จัมพ์พิง", art: "verb", noteTh: "เชื่อมกับหัวข้อกิจกรรม/อาการใน Unit 6", noteEn: "Connects action vocabulary with ongoing movement." },
+          { en: "She is running.", th: "เธอกำลังวิ่ง", phonetic: "ชี อิส รันนิง", art: "verb", noteTh: "สังเกตประธานหญิง She + is + running", noteEn: "She + is + running for a girl running." },
+          { en: "He is riding a bike.", th: "เขากำลังขี่จักรยาน", phonetic: "ฮี อิส ไรดิง อะ ไบค์", art: "verb", noteTh: "คำว่า bike แปลว่า จักรยาน", noteEn: "Bike means จักรยาน; cut silent -e -> riding." },
+          { en: "They are playing.", th: "พวกเขากำลังเล่น", phonetic: "เธย์ อาร์ เพลย์อิง", art: "verb", noteTh: "ประธานหลายคนใช้ are + playing", noteEn: "Plural subject 'They' takes 'are playing'." },
+          { en: "What are you doing?", th: "คุณกำลังทำอะไรอยู่", phonetic: "วอท อาร์ ยู ดูอิง", art: "chat", noteTh: "คำถามยอดฮิตถามสิ่งที่กำลังทำอยู่", noteEn: "Common question asking what someone is doing." },
+          { en: "I am reading a book.", th: "ฉันกำลังอ่านหนังสือ", phonetic: "ไอ แอม รีดดิง อะ บุค", art: "read", noteTh: "คำตอบสั้น ๆ ที่ใช้คู่กับ What are you doing?", noteEn: "Direct answer pattern for 'What are you doing?'." },
+          { en: "Can you swim?", th: "คุณว่ายน้ำได้ไหม", phonetic: "แคน ยู สวิม", art: "chat", noteTh: "swim แปลว่า ว่ายน้ำ", noteEn: "Swim means ว่ายน้ำ." },
+          { en: "Yes, I can.", th: "ใช่ ฉันทำได้", phonetic: "เยส ไอ แคน", art: "chat", noteTh: "คำตอบรับเมื่อทำได้", noteEn: "Positive short answer with 'can'." }
+        ],
+        quiz: {
+          qTh: "เมื่อเพื่อนถามว่า 'What are you doing?' แล้วเรากำลังอ่านหนังสือ ควรตอบอย่างไรครับ?",
+          qEn: "If someone asks 'What are you doing?' and you are reading a book, which answer fits?",
+          options: ["I am reading a book.", "It is a kitchen.", "Happy New Year!"],
+          answer: 0,
+          whyTh: "ถามว่ากำลังทำอะไร (What are you doing?) ให้ตอบสิ่งที่กำลังทำ เช่น I am reading a book. ครับ",
+          whyEn: "'What are you doing?' asks about an ongoing action, so 'I am reading a book.' is right."
+        }
+      },
+      {
+        id: "sp1-2",
+        paper: "ฉบับที่ 1",
+        title: "ฉบับที่ 1 • V. ing (กริยาเติม -ing)",
+        subtitle: "คำกริยาเติม -ing บอกอาการ/สิ่งที่กำลังทำ (ตัวอย่างเยอะ)",
+        icon: "verb",
+        explainTh: "ในฉบับที่ 1 หัวข้อ V. ing เด็ก ป.1 มักเจอข้อสอบแบบดูรูปคนทำท่าทางแล้วเลือกคำกริยาเติม -ing หรือเติม -ing ให้ถูกต้อง ครูรวมตัวอย่างให้เยอะ ๆ ทั้งแบบเติม -ing ปกติ แบบเบิ้ลพยัญชนะท้าย (run, swim, sit, clap) และแบบตัด -e (write, dance) ครับ",
+        explainEn: "In Paper 1, V. ing questions often ask learners to match actions in pictures with -ing verbs, including doubling (running, swimming, sitting) and dropping -e (writing, dancing).",
+        practicePromptTh: "สังเกตตัวสะกดของคำกริยาต้นทางเทียบกับรูป V. ing เช่น run -> running, sit -> sitting, write -> writing ครับ",
+        practicePromptEn: "Compare base verbs with their -ing forms such as running, sitting, and writing.",
+        examples: [
+          { en: "running", th: "กำลังวิ่ง (จาก run)", phonetic: "รันนิง", art: "verb", noteTh: "สระเดี่ยว u + พยัญชนะ n เบิ้ล n แล้วเติม -ing", noteEn: "Short vowel u + single n doubles n -> running." },
+          { en: "swimming", th: "กำลังว่ายน้ำ (จาก swim)", phonetic: "สวิมมิง", art: "verb", noteTh: "สระเดี่ยว i + พยัญชนะ m เบิ้ล m แล้วเติม -ing", noteEn: "Short vowel i + single m doubles m -> swimming." },
+          { en: "sitting", th: "กำลังนั่ง (จาก sit)", phonetic: "ซิททิง", art: "verb", noteTh: "สระเดี่ยว i + พยัญชนะ t เบิ้ล t แล้วเติม -ing", noteEn: "Short vowel i + single t doubles t -> sitting." },
+          { en: "clapping", th: "กำลังตบมือ (จาก clap)", phonetic: "แคลพพิง", art: "verb", noteTh: "สระเดี่ยว a + พยัญชนะ p เบิ้ล p แล้วเติม -ing", noteEn: "Short vowel a + single p doubles p -> clapping." },
+          { en: "jumping", th: "กำลังกระโดด (จาก jump)", phonetic: "จัมพ์พิง", art: "verb", noteTh: "jump + ing = jumping", noteEn: "Base verb jump + ing -> jumping." },
+          { en: "walking", th: "กำลังเดิน (จาก walk)", phonetic: "วอล์คคิง", art: "verb", noteTh: "walk + ing = walking", noteEn: "Base verb walk + ing -> walking." },
+          { en: "eating", th: "กำลังกิน (จาก eat)", phonetic: "อีททิง", art: "verb", noteTh: "eat + ing = eating", noteEn: "Base verb eat + ing -> eating." },
+          { en: "drinking", th: "กำลังดื่ม (จาก drink)", phonetic: "ดริงค์คิง", art: "verb", noteTh: "drink + ing = drinking", noteEn: "Base verb drink + ing -> drinking." },
+          { en: "sleeping", th: "กำลังนอน (จาก sleep)", phonetic: "สลีพพิง", art: "verb", noteTh: "sleep + ing = sleeping", noteEn: "Base verb sleep + ing -> sleeping." },
+          { en: "reading", th: "กำลังอ่าน (จาก read)", phonetic: "รีดดิง", art: "verb", noteTh: "read + ing = reading", noteEn: "Base verb read + ing -> reading." },
+          { en: "writing", th: "กำลังเขียน (จาก write)", phonetic: "ไรท์ทิง", art: "verb", noteTh: "ลงท้าย e ตัด e ออกแล้วเติม -ing", noteEn: "Drop silent -e in write and add -ing -> writing." },
+          { en: "dancing", th: "กำลังเต้น (จาก dance)", phonetic: "แดนซิง", art: "verb", noteTh: "ลงท้าย e ตัด e ออกแล้วเติม -ing", noteEn: "Drop silent -e in dance and add -ing -> dancing." }
+        ],
+        quiz: {
+          qTh: "คำกริยา 'run' เมื่อเติม -ing เขียนได้ถูกต้องตามข้อใดครับ?",
+          qEn: "Which is the correct -ing form of 'run'?",
+          options: ["running", "runing", "runned"],
+          answer: 0,
+          whyTh: "run มีสระเดี่ยว u และตัวสะกดเดี่ยว n จึงเบิ้ล n เป็น running ครับ",
+          whyEn: "'Run' has short vowel u and single n, doubling n to 'running'."
+        }
+      },
+      {
+        id: "sp1-3",
+        paper: "ฉบับที่ 1",
+        title: "ฉบับที่ 1 • Numbers 1–20",
+        subtitle: "ตัวเลข 1 ถึง 20 ครบทุกตัว ทั้งคำอ่านและความหมาย",
+        icon: "abc",
+        explainTh: "หัวข้อ Numbers 1–20 ในฉบับที่ 1 มักออกทั้งการนับจำนวนสิ่งของในภาพ การจับคู่ตัวเลขกับคำศัพท์ และการจำเลขกลุ่ม 11–19 (-teen) กับ 20 (twenty) ให้แม่นไม่สับสนครับ",
+        explainEn: "Numbers 1–20 in Paper 1 tests counting objects, matching numerals to words, and telling 13–19 (-teen) apart from twenty.",
+        practicePromptTh: "ลองกดฟังเสียงเลข 1–20 ทีละตัว โดยเฉพาะเลข 11, 12, 13, 15, 20 ที่เด็กมักสะดุดครับ",
+        practicePromptEn: "Listen to numbers 1–20, paying extra attention to 11, 12, 13, 15, and 20.",
+        examples: [
+          { en: "one (1)", th: "หนึ่ง (1)", phonetic: "วัน", art: "noun", noteTh: "เลข 1", noteEn: "Number 1." },
+          { en: "two (2)", th: "สอง (2)", phonetic: "ทู", art: "noun", noteTh: "เลข 2", noteEn: "Number 2." },
+          { en: "three (3)", th: "สาม (3)", phonetic: "ทรี", art: "noun", noteTh: "เลข 3 (แลบลิ้นเบา ๆ ตรง th)", noteEn: "Number 3 (soft th sound)." },
+          { en: "four (4)", th: "สี่ (4)", phonetic: "ฟอร์", art: "noun", noteTh: "เลข 4", noteEn: "Number 4." },
+          { en: "five (5)", th: "ห้า (5)", phonetic: "ไฟฟ์", art: "noun", noteTh: "เลข 5", noteEn: "Number 5." },
+          { en: "six (6)", th: "หก (6)", phonetic: "ซิกซ์", art: "noun", noteTh: "เลข 6", noteEn: "Number 6." },
+          { en: "seven (7)", th: "เจ็ด (7)", phonetic: "เซเว่น", art: "noun", noteTh: "เลข 7", noteEn: "Number 7." },
+          { en: "eight (8)", th: "แปด (8)", phonetic: "เอท", art: "noun", noteTh: "เลข 8", noteEn: "Number 8." },
+          { en: "nine (9)", th: "เก้า (9)", phonetic: "ไนน์", art: "noun", noteTh: "เลข 9", noteEn: "Number 9." },
+          { en: "ten (10)", th: "สิบ (10)", phonetic: "เท็น", art: "noun", noteTh: "เลข 10", noteEn: "Number 10." },
+          { en: "eleven (11)", th: "สิบเอ็ด (11)", phonetic: "อิเลฟเว่น", art: "noun", noteTh: "เลข 11", noteEn: "Number 11." },
+          { en: "twelve (12)", th: "สิบสอง (12)", phonetic: "ทเวลฟ์", art: "noun", noteTh: "เลข 12", noteEn: "Number 12." },
+          { en: "thirteen (13)", th: "สิบสาม (13)", phonetic: "เธอร์ทีน", art: "noun", noteTh: "เลข 13 (ลงท้าย -teen)", noteEn: "Number 13 (-teen ending)." },
+          { en: "fourteen (14)", th: "สิบสี่ (14)", phonetic: "ฟอร์ทีน", art: "noun", noteTh: "เลข 14", noteEn: "Number 14." },
+          { en: "fifteen (15)", th: "สิบห้า (15)", phonetic: "ฟิฟทีน", art: "noun", noteTh: "เลข 15 (ใช้ fif ไม่ใช่ five)", noteEn: "Number 15 (uses fif- + -teen)." },
+          { en: "sixteen (16)", th: "สิบหก (16)", phonetic: "ซิกซ์ทีน", art: "noun", noteTh: "เลข 16", noteEn: "Number 16." },
+          { en: "seventeen (17)", th: "สิบเจ็ด (17)", phonetic: "เซเว่นทีน", art: "noun", noteTh: "เลข 17", noteEn: "Number 17." },
+          { en: "eighteen (18)", th: "สิบแปด (18)", phonetic: "เอททีน", art: "noun", noteTh: "เลข 18", noteEn: "Number 18." },
+          { en: "nineteen (19)", th: "สิบเก้า (19)", phonetic: "ไนน์ทีน", art: "noun", noteTh: "เลข 19", noteEn: "Number 19." },
+          { en: "twenty (20)", th: "ยี่สิบ (20)", phonetic: "ทเวนที", art: "noun", noteTh: "เลข 20", noteEn: "Number 20." }
+        ],
+        quiz: {
+          qTh: "คำศัพท์ 'fifteen' ตรงกับตัวเลขใดครับ?",
+          qEn: "Which number does 'fifteen' stand for?",
+          options: ["15", "50", "14"],
+          answer: 0,
+          whyTh: "fifteen คือ 15 ครับ",
+          whyEn: "'Fifteen' is the number 15."
+        }
+      },
+      {
+        id: "sp1-4",
+        paper: "ฉบับที่ 1 & 2",
+        title: "ฉบับที่ 1 & 2 • เทศกาล / วันสำคัญ",
+        subtitle: "คำศัพท์และคำอวยพรเทศกาลและวันสำคัญที่ออกสอบบ่อย",
+        icon: "chat",
+        explainTh: "หัวข้อ 'เทศกาล/วันสำคัญ' มีอยู่ในทั้งฉบับที่ 1 และฉบับที่ 2 มักออกเป็นคำศัพท์คู่กับรูปภาพหรือคำอวยพรสั้น ๆ เช่น New Year, Christmas, Songkran, Mother's Day, Father's Day และ Birthday ครับ",
+        explainEn: "Festivals & Special Days appear in both Paper 1 and Paper 2, often pairing pictures or short greetings with holidays like New Year, Christmas, Songkran, Mother's Day, and Father's Day.",
+        practicePromptTh: "จำคู่คำศัพท์กับวันสำคัญให้ได้ เช่น Christmas คู่กับ Santa/tree, Songkran คู่กับ water/splash ครับ",
+        practicePromptEn: "Link each holiday with its key symbol or greeting, like Christmas with tree/Santa and Songkran with water.",
+        examples: [
+          { en: "Happy New Year!", th: "สวัสดีปีใหม่!", phonetic: "แฮพพี นิว เยียร์", art: "chat", noteTh: "ใช้ในเทศกาลปีใหม่ (New Year)", noteEn: "Greeting for New Year." },
+          { en: "Merry Christmas!", th: "สุขสันต์วันคริสต์มาส!", phonetic: "เมอร์รี คริสต์มาส", art: "chat", noteTh: "คู่กับ Christmas tree, Santa Claus, gift", noteEn: "Associated with Christmas tree, Santa, and gifts." },
+          { en: "Christmas tree", th: "ต้นคริสต์มาส", phonetic: "คริสต์มาส ทรี", art: "noun", noteTh: "สัญลักษณ์เด่นของวันคริสต์มาส", noteEn: "Classic symbol of Christmas." },
+          { en: "Songkran Festival", th: "เทศกาลสงกรานต์", phonetic: "สงกรานต์ เฟสทิวัล", art: "chat", noteTh: "เทศกาลปีใหม่ไทย เล่นน้ำ water / splash", noteEn: "Thai New Year festival with water and family blessings." },
+          { en: "Mother's Day", th: "วันแม่", phonetic: "มาเธอร์ส เดย์", art: "chat", noteTh: "วันสำคัญที่มอบดอกมะลิ (jasmine) หรือการ์ดให้แม่", noteEn: "Special day honoring mothers (often with jasmine flowers)." },
+          { en: "Father's Day", th: "วันพ่อ", phonetic: "ฟาเธอร์ส เดย์", art: "chat", noteTh: "วันสำคัญที่แสดงความรักต่อคุณพ่อ", noteEn: "Special day honoring fathers." },
+          { en: "Happy Birthday!", th: "สุขสันต์วันเกิด!", phonetic: "แฮพพี เบิร์ธเดย์", art: "chat", noteTh: "คู่กับ cake (เค้ก), candle (เทียน), gift (ของขวัญ)", noteEn: "Used on birthdays with cake, candles, and gifts." },
+          { en: "gift / present", th: "ของขวัญ", phonetic: "กิฟท์ / พรีเซนท์", art: "noun", noteTh: "พบได้บ่อยในวันเกิด วันคริสต์มาส และปีใหม่", noteEn: "Common item in birthdays, Christmas, and New Year." }
+        ],
+        quiz: {
+          qTh: "คำว่า 'Mother's Day' ตรงกับวันสำคัญใดครับ?",
+          qEn: "What does 'Mother's Day' mean?",
+          options: ["วันแม่", "วันพ่อ", "วันปีใหม่"],
+          answer: 0,
+          whyTh: "Mother แปลว่า แม่ ดังนั้น Mother's Day คือ วันแม่ครับ",
+          whyEn: "Mother means แม่, so Mother's Day is วันแม่."
+        }
+      },
+      {
+        id: "sp2-1",
+        paper: "ฉบับที่ 2",
+        title: "ฉบับที่ 2 • Rise 1 (Unit 7)",
+        subtitle: "ทบทวนคำศัพท์และประโยคสำคัญจาก Rise 1 Unit 7",
+        icon: "exam",
+        explainTh: "ฉบับที่ 2 มีหัวข้อ Rise 1 (Unit 7) ซึ่งมักเชื่อมโยงกับสถานที่/ห้องในบ้าน สิ่งของภายในบ้าน และการถามตอบว่าคนหรือสิ่งของอยู่ที่ไหน (Where is...?) ครับ",
+        explainEn: "Paper 2 includes Rise 1 (Unit 7), commonly covering rooms/places in the house, household items, and asking where someone or something is.",
+        practicePromptTh: "ฝึกถามและตอบด้วย Where is...? (อยู่ที่ไหน?) เช่น Where is Mom? -> She is in the kitchen. ครับ",
+        practicePromptEn: "Practice 'Where is...?' questions and answers like 'She is in the kitchen.'",
+        examples: [
+          { en: "Where is Mom?", th: "แม่อยู่ที่ไหน", phonetic: "แวร์ อิส มัม", art: "chat", noteTh: "Where แปลว่า ที่ไหน ใช้ถามสถานที่", noteEn: "'Where' asks about location." },
+          { en: "She is in the kitchen.", th: "เธออยู่ในห้องครัว", phonetic: "ชี อิส อิน เดอะ คิทเช่น", art: "noun", noteTh: "in แปลว่า ใน / ข้างใน", noteEn: "'In' shows being inside a room." },
+          { en: "Dad is in the living room.", th: "พ่ออยู่ในห้องนั่งเล่น", phonetic: "แดด อิส อิน เดอะ ลิฟวิง รูม", art: "noun", noteTh: "living room แปลว่า ห้องนั่งเล่น", noteEn: "Living room = ห้องนั่งเล่น." },
+          { en: "The bed is in the bedroom.", th: "เตียงอยู่ในห้องนอน", phonetic: "เดอะ เบด อิส อิน เดอะ เบดรูม", art: "noun", noteTh: "bed (เตียง) + room (ห้อง) = bedroom (ห้องนอน)", noteEn: "Bed + room = bedroom." },
+          { en: "There is a table.", th: "มีโต๊ะอยู่ 1 ตัว", phonetic: "แดร์ อิส อะ เทเบิล", art: "noun", noteTh: "ใช้บอกสิ่งของที่มี 1 ชิ้น", noteEn: "Used for one object present." },
+          { en: "Open the door, please.", th: "ช่วยเปิดประตูหน่อยครับ/ค่ะ", phonetic: "โอเพ่น เดอะ ดอร์ พลีส", art: "verb", noteTh: "door แปลว่า ประตู", noteEn: "Door = ประตู." }
+        ],
+        quiz: {
+          qTh: "คำถามที่ขึ้นต้นด้วย 'Where' ถามถึงเรื่องใดครับ?",
+          qEn: "What does a question starting with 'Where' ask about?",
+          options: ["สถานที่ (ที่ไหน)", "จำนวน (กี่อัน)", "เวลา (กี่โมง)"],
+          answer: 0,
+          whyTh: "Where แปลว่า ที่ไหน ใช้ถามสถานที่ครับ",
+          whyEn: "'Where' asks about place/location."
+        }
+      },
+      {
+        id: "sp2-2",
+        paper: "ฉบับที่ 2",
+        title: "ฉบับที่ 2 • Parts of the house",
+        subtitle: "ส่วนต่าง ๆ ของบ้านและคำศัพท์ที่เกี่ยวข้อง (ตัวอย่างเยอะ)",
+        icon: "noun",
+        explainTh: "หัวข้อ Parts of the house ในฉบับที่ 2 เป็นหมวดหลักที่ออกสอบบ่อยมาก เด็ก ๆ ควรจำคำศัพท์ห้องต่าง ๆ และส่วนประกอบของบ้านให้แม่น เพื่อนำไปตอบคำถามทั้งแบบคำศัพท์เดี่ยวและแบบอยู่ในประโยคครับ",
+        explainEn: "Parts of the house is a core topic in Paper 2. Learners should know rooms and parts of a house both as single words and in simple sentences.",
+        practicePromptTh: "ลองทายความหมายของคำที่ลงท้ายด้วย -room ก่อนกดฟังเสียง เช่น bedroom, bathroom, living room ครับ",
+        practicePromptEn: "Try guessing words ending in -room before listening, such as bedroom, bathroom, and living room.",
+        examples: [
+          { en: "house", th: "บ้าน", phonetic: "เฮาส์", art: "noun", noteTh: "บ้านทั้งหลัง", noteEn: "A whole house." },
+          { en: "bedroom", th: "ห้องนอน", phonetic: "เบดรูม", art: "noun", noteTh: "มีเตียงนอน (bed) และหมอน", noteEn: "Room with a bed for sleeping." },
+          { en: "bathroom", th: "ห้องน้ำ", phonetic: "บาธรูม", art: "noun", noteTh: "ใช้อาบน้ำ ล้างหน้า แปรงฟัน", noteEn: "Room for washing, showering, and brushing teeth." },
+          { en: "living room", th: "ห้องนั่งเล่น", phonetic: "ลิฟวิง รูม", art: "noun", noteTh: "ห้องพักผ่อน ดูทีวี นั่งคุยกับครอบครัว", noteEn: "Room for relaxing and sitting together." },
+          { en: "kitchen", th: "ห้องครัว", phonetic: "คิทเช่น", art: "noun", noteTh: "สถานที่ทำอาหาร", noteEn: "Room where food is cooked." },
+          { en: "dining room", th: "ห้องรับประทานอาหาร", phonetic: "ไดนิง รูม", art: "noun", noteTh: "ห้องสำหรับทานอาหารร่วมกัน", noteEn: "Room where meals are eaten." },
+          { en: "garden", th: "สวน / สนามหน้าบ้าน", phonetic: "การ์เด้น", art: "noun", noteTh: "มีต้นไม้ ดอกไม้ สนามหญ้า", noteEn: "Outdoor area with plants, flowers, or grass." },
+          { en: "door", th: "ประตู", phonetic: "ดอร์", art: "noun", noteTh: "ทางเข้าออกของบ้านหรือห้อง", noteEn: "Entrance/exit panel of a room or house." },
+          { en: "window", th: "หน้าต่าง", phonetic: "วินโดว์", art: "noun", noteTh: "บานหน้าต่างรับลมและแสง", noteEn: "Opening in a wall for light and air." },
+          { en: "roof", th: "หลังคา", phonetic: "รูฟ", art: "noun", noteTh: "ส่วนบนสุดที่กันแดดกันฝนให้บ้าน", noteEn: "Top covering of a house." }
+        ],
+        quiz: {
+          qTh: "ห้องใดที่ใช้สำหรับทำอาหารครับ?",
+          qEn: "Which part of the house is used for cooking food?",
+          options: ["kitchen", "bathroom", "bedroom"],
+          answer: 0,
+          whyTh: "kitchen แปลว่า ห้องครัว ส่วน bathroom คือ ห้องน้ำ และ bedroom คือ ห้องนอนครับ",
+          whyEn: "'Kitchen' means ห้องครัว; 'bathroom' is ห้องน้ำ; 'bedroom' is ห้องนอน."
+        }
+      },
+      {
+        id: "sp2-3",
+        paper: "ฉบับที่ 2",
+        title: "ฉบับที่ 2 • อ่านเนื้อเรื่องและตอบคำถาม",
+        subtitle: "ฝึกอ่านประโยคสั้น ๆ สำหรับ ป.1 และจับคำตอบ (มีเรื่องสั้น + คำถาม)",
+        icon: "read",
+        passage: {
+          title: "เรื่องสั้นฝึกอ่านชุดที่ 1: Tim's House",
+          en: "This is Tim. He has a small house. There is a big tree in the garden. Tim is reading in the bedroom. He has three books.",
+          th: "นี่คือทิม เขามีบ้านหลังเล็ก ๆ มีต้นไม้ต้นใหญ่หนึ่งต้นในสวน ทิมกำลังอ่านหนังสืออยู่ในห้องนอน เขามีหนังสือสามเล่ม"
+        },
+        explainTh: "ในฉบับที่ 2 หัวข้อ 'อ่านเนื้อเรื่องและตอบคำถาม' ของ ป.1 จะเป็นประโยคสั้น ๆ 3–5 ประโยค ให้ลองหา 'คำสำคัญ' ในคำถาม เช่น Who (ใคร), Where (ที่ไหน), How many (กี่อัน) แล้วกลับไปหาคำนั้นในเนื้อเรื่องครับ",
+        explainEn: "For Grade 1 reading comprehension in Paper 2, passages are short (3–5 sentences). Spot question words like Who, Where, or How many and match keywords in the text.",
+        practicePromptTh: "อ่านเรื่องสั้นด้านบนทีละประโยค แล้วลองตอบคำถามด้านล่างโดยไม่ต้องแอบดูคำแปลก่อนครับ",
+        practicePromptEn: "Read the short passage sentence by sentence, then answer the questions below.",
+        examples: [
+          { en: "Who is in the story?", th: "ใครอยู่ในเรื่องนี้ -> Tim (ทิม)", phonetic: "ฮู อิส อิน เดอะ สตอรี", art: "read", noteTh: "Who ถามหา 'คน' คำตอบคือ Tim", noteEn: "'Who' asks for a person -> Tim." },
+          { en: "Where is Tim reading?", th: "ทิมอ่านหนังสือที่ไหน -> in the bedroom", phonetic: "แวร์ อิส ทิม รีดดิง", art: "read", noteTh: "Where ถามหา 'สถานที่' ในเรื่องบอก in the bedroom", noteEn: "'Where' asks for location -> in the bedroom." },
+          { en: "How many books does Tim have?", th: "ทิมมีหนังสือกี่เล่ม -> three (3 เล่ม)", phonetic: "ฮาว เมนี บุคส ดัส ทิม แฮฟ", art: "read", noteTh: "How many ถามหา 'จำนวน' ในเรื่องบอก three books", noteEn: "'How many' asks for count -> three books." },
+          { en: "What is in the garden?", th: "อะไรอยู่ในสวน -> a big tree", phonetic: "วอท อิส อิน เดอะ การ์เด้น", art: "read", noteTh: "What ถามหา 'สิ่งของ/สิ่งมีชีวิต' -> a big tree", noteEn: "'What' asks what is there -> a big tree." }
+        ],
+        quiz: {
+          qTh: "จากเรื่องสั้น 'Tim is reading in the bedroom.' ทิมกำลังทำอะไรอยู่ในห้องนอนครับ?",
+          qEn: "According to the passage, what is Tim doing in the bedroom?",
+          options: ["reading (อ่านหนังสือ)", "swimming (ว่ายน้ำ)", "cooking (ทำอาหาร)"],
+          answer: 0,
+          whyTh: "ในเนื้อเรื่องระบุว่า Tim is reading in the bedroom จึงตอบ reading ครับ",
+          whyEn: "The passage states 'Tim is reading in the bedroom,' so 'reading' is correct."
+        }
+      }
+    ];
+
     const CURRICULUM = [
       {
         id: "K1",
@@ -1054,6 +1356,13 @@
       return g.lessons[state.lessonIndex];
     }
 
+    function getCurrentSpecialTopic() {
+      if (state.specialTopicIndex < 0 || state.specialTopicIndex >= SPECIAL_P1_TOPICS.length) {
+        state.specialTopicIndex = 0;
+      }
+      return SPECIAL_P1_TOPICS[state.specialTopicIndex];
+    }
+
     function playTone(type = "ok") {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1095,7 +1404,16 @@
       render();
     }
 
+    function openSpecialExamPage() {
+      state.view = "special_p1_2569";
+      state.mode = "explain";
+      saveState();
+      render();
+      window.scrollTo({ top: 120, behavior: "smooth" });
+    }
+
     function selectGrade(gradeId) {
+      state.view = "classroom";
       state.gradeId = gradeId;
       state.lessonIndex = 0;
       state.mode = "explain";
@@ -1104,7 +1422,16 @@
     }
 
     function selectLesson(idx) {
+      state.view = "classroom";
       state.lessonIndex = idx;
+      state.mode = "explain";
+      saveState();
+      render();
+    }
+
+    function selectSpecialTopic(idx) {
+      state.view = "special_p1_2569";
+      state.specialTopicIndex = idx;
       state.mode = "explain";
       saveState();
       render();
@@ -1141,11 +1468,26 @@
       speakText(isOk ? `Great job! ${msg}` : `Keep trying! ${msg}`, "th-TH");
     }
 
-    // Teacher Q&A with built-in rules + optional Gemini API
     function answerTeacherQuestionLocal(qText) {
       const q = (qText || "").trim();
       const ql = q.toLowerCase();
       const particle = p();
+
+      if (ql.includes("v.ing") || ql.includes("v. ing") || ql.includes("เติม ing") || ql.includes("running") || ql.includes("swimming")) {
+        return {
+          question: q,
+          answerTh: `ในแนวข้อสอบ ป.1 เรื่อง V. ing (กำลังทำ) คำทั่วไปเติม -ing ได้เลย เช่น jump -> jumping, eat -> eating ส่วนคำที่สระเดี่ยว+ตัวสะกดเดี่ยวอย่าง run, swim, sit มักเบิ้ลตัวท้ายเป็น running, swimming, sitting และคำลงท้าย e อย่าง write มักตัด e เป็น writing ${particle}`,
+          answerEn: `For Grade 1 V-ing, many verbs just add -ing (jumping, eating). Short single-vowel + single-consonant verbs like run/swim/sit double the final letter (running, swimming, sitting), and silent -e verbs like write drop -e (writing).`
+        };
+      }
+
+      if (ql.includes("บ้าน") || ql.includes("house") || ql.includes("kitchen") || ql.includes("bedroom")) {
+        return {
+          question: q,
+          answerTh: `คำศัพท์ส่วนของบ้านที่ออกสอบบ่อย เช่น bedroom (ห้องนอน), bathroom (ห้องน้ำ), living room (ห้องนั่งเล่น), kitchen (ห้องครัว), dining room (ห้องรับประทานอาหาร), garden (สวน), door (ประตู), window (หน้าต่าง) ${particle}`,
+          answerEn: `Key house words include bedroom, bathroom, living room, kitchen, dining room, garden, door, and window.`
+        };
+      }
 
       if (ql.includes("she") || ql.includes("he") || ql.includes("เติม s") || ql.includes("เติมs") || ql.includes("present simple")) {
         return {
@@ -1171,18 +1513,10 @@
         };
       }
 
-      if (ql.includes("กริยา") || ql.includes("verb")) {
-        return {
-          question: q,
-          answerTh: `คำกริยา (Verb) คือคำที่บอกการกระทำหรืออาการ เช่น eat (กิน), drink (ดื่ม), run (วิ่ง), read (อ่าน), write (เขียน), play (เล่น) ลองเลือกดูในหมวดคำกริยาของแต่ละชั้นได้เลย${particle}`,
-          answerEn: `A verb is an action or state word, such as eat, drink, run, read, write, or play.`
-        };
-      }
-
       return {
         question: q,
-        answerTh: `คุณครูรับคำถาม "${q}" แล้ว${particle} ลองดูตัวอย่างในบทเรียนนี้ประกอบกันได้เลย และถ้าเปิดโหมด Gemini API Key ในปุ่มตั้งค่าด้านบน คุณครู AI จะช่วยอธิบายคำถามเจาะลึกเพิ่มเติมให้ได้อีก${particle}`,
-        answerEn: `Teacher received your question: "${q}". Check the examples in this lesson, or add a Gemini API key in Settings for live AI tutoring.`
+        answerTh: `คุณครูรับคำถาม "${q}" แล้ว${particle} ลองดูตัวอย่างในหน้านี้ประกอบกันได้เลย และถ้าเปิดโหมด Gemini API Key ในปุ่มตั้งค่าด้านบน คุณครู AI จะช่วยอธิบายคำถามเจาะลึกเพิ่มเติมให้ได้อีก${particle}`,
+        answerEn: `Teacher received your question: "${q}". Check the examples in this section, or add a Gemini API key in Settings for live AI tutoring.`
       };
     }
 
@@ -1220,9 +1554,7 @@
             speakText(parsed.answerTh, "th-TH");
             return;
           }
-        } catch (err) {
-          // Fallback cleanly to local answer if offline or key fails
-        }
+        } catch (err) {}
       }
 
       const localAns = answerTeacherQuestionLocal(question);
@@ -1289,32 +1621,262 @@
       render();
     }
 
+    function renderExamplesGrid(examples, fallbackIcon) {
+      return examples.map(ex => `
+        <div class="vocab-card">
+          <div>
+            <div class="art-frame">${svgArt(ex.art || fallbackIcon)}</div>
+            <div class="vocab-word">${ex.en}</div>
+            <div class="vocab-phonetic">คำอ่าน: ${ex.phonetic}</div>
+            <div class="vocab-th">ความหมาย: ${ex.th}</div>
+          </div>
+          <div>
+            <div class="vocab-note">
+              <div><strong>TH:</strong> ${ex.noteTh}</div>
+              <div style="margin-top:3px;"><strong>EN:</strong> ${ex.noteEn}</div>
+            </div>
+            <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
+              <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(ex.en)}, 'en-US')">🔊 ฟัง EN</button>
+              <button class="btn btn-outline btn-sm" onclick="speakText(${JSON.stringify(ex.th)}, 'th-TH')">🔊 ฟัง TH</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderBottomBar() {
+      const qa = state.lastTeacherQA || DEFAULT_STATE.lastTeacherQA;
+      return `
+        <div class="classroom-bottom-bar">
+          <div class="ask-teacher-panel">
+            <div class="ask-teacher-header">
+              <h3 class="ask-teacher-title">🙋‍♀️ ถามคุณครู (พิมพ์หรือกดไมค์พูดถามได้${p()})</h3>
+              <span id="askTeacherStatus" style="font-size:0.82rem; color:#0369a1; font-weight:700;">พร้อมตอบคำถาม${p()}</span>
+            </div>
+
+            <div class="quick-q-list">
+              <button class="quick-q-chip" onclick="askTeacher('V. ing ของคำว่า run กับ write เขียนยังไง?')">V. ing run / write</button>
+              <button class="quick-q-chip" onclick="askTeacher('คำศัพท์ส่วนของบ้านในฉบับที่ 2 มีอะไรบ้าง?')">ส่วนของบ้าน ฉบับที่ 2</button>
+              <button class="quick-q-chip" onclick="askTeacher('ทำไม She คำกริยาต้องเติม s?')">ทำไม She คำกริยาต้องเติม s?</button>
+              <button class="quick-q-chip" onclick="askTeacher('a กับ an ต่างกันยังไง?')">a กับ an ต่างกันยังไง?</button>
+            </div>
+
+            <div class="ask-input-row">
+              <input id="askTeacherInput" type="text" class="ask-input" placeholder="พิมพ์คำถามสงสัย เช่น V. ing ของ run เขียนยังไง..." onkeydown="if(event.key==='Enter') askTeacher()" />
+              <button class="btn btn-amber btn-sm" onclick="startVoiceQuestion()">🎤 กดไมค์ถาม</button>
+              <button class="btn btn-primary btn-sm" onclick="askTeacher()">ส่งคำถาม</button>
+            </div>
+
+            <div class="teacher-answer-box">
+              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:4px;"><strong>คำถามล่าสุด:</strong> ${qa.question}</div>
+              <div style="font-size:0.95rem; font-weight:700; color:#0f172a;">🇹🇭 คุณครูตอบ: ${qa.answerTh}</div>
+              <div style="font-size:0.88rem; color:#166534; margin-top:4;">🇬🇧 Teacher says: ${qa.answerEn}</div>
+              <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(qa.answerTh)}, 'th-TH')">🔊 ฟังคำตอบไทย</button>
+                <button class="btn btn-outline btn-sm" onclick="speakText(${JSON.stringify(qa.answerEn)}, 'en-US')">🔊 Listen EN</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="next-action-box">
+            <div>
+              <div style="font-weight:800; color:#1e3a8a; font-size:1rem;">พร้อมฝึกต่อหรือยัง${p()}?</div>
+              <p style="margin:6px 0 0; font-size:0.88rem; color:#334155;">
+                เมื่อเข้าใจคำอธิบายแล้ว กดปุ่มด้านล่างเพื่อไปฝึกทำตามคุณครูหรือทำแบบทดสอบได้เลย${p()}
+              </p>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <button class="btn btn-success" style="justify-content:center; padding:13px 16px; font-size:1rem;" onclick="goToPractice()">
+                ✅ เข้าใจแล้ว! ไปฝึกตามคุณครู
+              </button>
+              <button class="btn btn-soft btn-sm" style="justify-content:center;" onclick="setMode('quiz')">
+                📝 ไปทำแบบทดสอบประจำหัวข้อ
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
     function render() {
+      const isSpecial = state.view === "special_p1_2569";
       const grade = getCurrentGrade();
       const lesson = getCurrentLesson();
+      const specialTopic = getCurrentSpecialTopic();
 
       document.getElementById("particleKrub").classList.toggle("active", state.particle === "ครับ");
       document.getElementById("particleKha").classList.toggle("active", state.particle === "ค่ะ");
       document.getElementById("starCounter").textContent = `⭐ ${state.stars} ดาว`;
-      document.getElementById("currentGradeBadge").textContent = `ห้องเรียนปัจจุบัน: ${grade.fullName}`;
+      document.getElementById("currentGradeBadge").textContent = isSpecial
+        ? "หน้าพิเศษ: แนวข้อสอบ ป.1 (ปีการศึกษา 2569)"
+        : `ห้องเรียนปัจจุบัน: ${grade.fullName}`;
 
-      // Grade buttons
+      // Grade buttons + Special Exam button
       const gradeButtonsEl = document.getElementById("gradeButtons");
       gradeButtonsEl.innerHTML = CURRICULUM.map(g => `
-        <button class="grade-btn ${g.id === grade.id ? "active" : ""}" onclick="selectGrade('${g.id}')">
+        <button class="grade-btn ${!isSpecial && g.id === grade.id ? "active" : ""}" onclick="selectGrade('${g.id}')">
           ${g.name}
         </button>
-      `).join("");
+      `).join("") + `
+        <button class="grade-btn special-btn ${isSpecial ? "active" : ""}" onclick="openSpecialExamPage()">
+          🌟 หน้าพิเศษ: แนวข้อสอบ ป.1 (2569)
+        </button>
+      `;
 
-      // Grade pedagogy guide
-      document.getElementById("gradeGuideBox").innerHTML = `
+      const guideBoxEl = document.getElementById("gradeGuideBox");
+      const sidebarListTitleEl = document.getElementById("sidebarListTitle");
+      const lessonListEl = document.getElementById("lessonList");
+      const mainEl = document.getElementById("classroomMain");
+
+      if (isSpecial) {
+        guideBoxEl.className = "guide-box special-guide";
+        guideBoxEl.innerHTML = `
+          <h4>🌟 แนวข้อสอบ ป.1 (ปีการศึกษา 2569)</h4>
+          <div>สรุปครบทั้ง <strong>ฉบับที่ 1</strong> และ <strong>ฉบับที่ 2</strong> พร้อมตัวอย่างจำนวนมาก ฝึกออกเสียง และทำข้อสอบจำลองทีละหัวข้อ${p()}</div>
+          <div class="guide-en">Grade 1 Exam Guide (AY 2026 / BE 2569): covers Paper 1 and Paper 2 with rich examples, audio, and practice quizzes.</div>
+        `;
+        sidebarListTitleEl.textContent = "📋 หัวข้อแนวข้อสอบ ป.1 (ฉบับที่ 1 & 2)";
+        lessonListEl.innerHTML = SPECIAL_P1_TOPICS.map((t, idx) => {
+          const done = !!state.completedLessons[t.id];
+          return `
+            <button class="lesson-item special-item ${idx === state.specialTopicIndex ? "active" : ""}" onclick="selectSpecialTopic(${idx})">
+              <div class="lesson-item-top">
+                <span>${t.title}</span>
+                <span>${done ? "✅" : "🌟"}</span>
+              </div>
+              <div class="lesson-item-sub">${t.subtitle} (${t.examples.length} ตัวอย่าง)</div>
+            </button>
+          `;
+        }).join("");
+
+        const tabsHtml = `
+          <div class="mode-tabs">
+            <button class="mode-tab ${state.mode === "explain" ? "active" : ""}" onclick="setMode('explain')">
+              👩‍🏫 1. อธิบายแนวข้อสอบ &amp; ตัวอย่างเยอะๆ
+            </button>
+            <button class="mode-tab ${state.mode === "practice" ? "active" : ""}" onclick="setMode('practice')">
+              ✍️ 2. ฝึกทบทวนตามแนวสอบ
+            </button>
+            <button class="mode-tab ${state.mode === "quiz" ? "active" : ""}" onclick="setMode('quiz')">
+              📝 3. ลองทำข้อสอบหัวข้อนี้
+            </button>
+          </div>
+        `;
+
+        const passageHtml = specialTopic.passage ? `
+          <div class="passage-box">
+            <div class="passage-title">📖 ${specialTopic.passage.title}</div>
+            <div class="passage-en">"${specialTopic.passage.en}"</div>
+            <div class="passage-th">แปลไทย: ${specialTopic.passage.th}</div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-amber btn-sm" onclick="speakText(${JSON.stringify(specialTopic.passage.en)}, 'en-US')">🔊 ฟังอ่านเรื่องสั้น EN</button>
+              <button class="btn btn-outline btn-sm" onclick="speakText(${JSON.stringify(specialTopic.passage.th)}, 'th-TH')">🔊 ฟังคำแปล TH</button>
+            </div>
+          </div>
+        ` : "";
+
+        const cardsHtml = renderExamplesGrid(specialTopic.examples, specialTopic.icon);
+        let bodyHtml = "";
+
+        if (state.mode === "explain") {
+          bodyHtml = `
+            <div class="lesson-hero special-hero">
+              <div class="art-frame">${svgArt(specialTopic.icon)}</div>
+              <div>
+                <h2 style="margin:0 0 4px;">${specialTopic.title}</h2>
+                <div style="color:var(--muted); font-size:0.9rem; margin-bottom:8px;">${specialTopic.subtitle} • ปีการศึกษา 2569</div>
+                <button class="btn btn-special btn-sm" onclick="speakText(${JSON.stringify(specialTopic.explainTh)}, 'th-TH')">
+                  🔊 คุณครูอ่านคำอธิบายแนวข้อสอบ
+                </button>
+              </div>
+            </div>
+
+            <div class="bilingual-box">
+              <div class="lang-card">
+                <span class="lang-tag">คำอธิบายแนวข้อสอบ (ภาษาไทย)</span>
+                <div>${specialTopic.explainTh}</div>
+              </div>
+              <div class="lang-card en-card">
+                <span class="lang-tag">Exam Guide Note (English)</span>
+                <div>${specialTopic.explainEn}</div>
+              </div>
+            </div>
+
+            ${passageHtml}
+
+            <h3 style="margin: 14px 0 10px;">🌟 ตัวอย่างในหัวข้อนี้ (${specialTopic.examples.length} รายการ)</h3>
+            <div class="vocab-grid">${cardsHtml}</div>
+          `;
+        } else if (state.mode === "practice") {
+          bodyHtml = `
+            <h2 style="margin:0 0 8px;">✍️ ฝึกทบทวนตามแนวสอบ — ${specialTopic.title}</h2>
+            <div class="bilingual-box">
+              <div class="lang-card">
+                <span class="lang-tag">วิธีฝึกฝน (ภาษาไทย)</span>
+                <div>${specialTopic.practicePromptTh}</div>
+              </div>
+              <div class="lang-card en-card">
+                <span class="lang-tag">Practice Steps (English)</span>
+                <div>${specialTopic.practicePromptEn}</div>
+              </div>
+            </div>
+            ${passageHtml}
+            <div class="vocab-grid">${cardsHtml}</div>
+          `;
+        } else {
+          const q = specialTopic.quiz;
+          const chosen = state.quizAnswers[specialTopic.id];
+          const hasAnswered = chosen !== undefined;
+          const isCorrect = chosen === q.answer;
+
+          bodyHtml = `
+            <h2 style="margin:0 0 8px;">📝 ลองทำข้อสอบจำลอง — ${specialTopic.title}</h2>
+            ${passageHtml}
+            <div class="bilingual-box">
+              <div class="lang-card">
+                <span class="lang-tag">คำถาม (ภาษาไทย)</span>
+                <div style="font-weight:700;">${q.qTh}</div>
+              </div>
+              <div class="lang-card en-card">
+                <span class="lang-tag">Question (English)</span>
+                <div style="font-weight:700;">${q.qEn}</div>
+              </div>
+            </div>
+
+            <div>
+              ${q.options.map((opt, idx) => {
+                let cls = "quiz-option";
+                if (hasAnswered) {
+                  if (idx === q.answer) cls += " correct";
+                  else if (idx === chosen) cls += " wrong";
+                }
+                return `<button class="${cls}" onclick="answerQuiz('${specialTopic.id}', ${idx}, ${q.answer})">${opt}</button>`;
+              }).join("")}
+            </div>
+
+            ${hasAnswered ? `
+              <div class="feedback-banner ${isCorrect ? "ok" : "no"}">
+                <div>${isCorrect ? `🎉 เยี่ยมมากเลย${p()}! ตอบถูกแล้ว (+1 ดาว)` : `💡 ลองดูคำอธิบายคุณครูอีกทีนะ${p()}`}</div>
+                <div style="margin-top:6px; font-weight:600;">TH: ${q.whyTh}</div>
+                <div style="margin-top:3px; font-weight:500;">EN: ${q.whyEn}</div>
+              </div>
+            ` : ""}
+          `;
+        }
+
+        mainEl.innerHTML = tabsHtml + bodyHtml + renderBottomBar();
+        return;
+      }
+
+      // Normal classroom view
+      guideBoxEl.className = "guide-box";
+      guideBoxEl.innerHTML = `
         <h4>🧭 แนวทางการเรียนรู้: ${grade.fullName}</h4>
         <div>${grade.approachTh}</div>
         <div class="guide-en">${grade.approachEn}</div>
       `;
+      sidebarListTitleEl.textContent = "📚 บทเรียนในชั้นนี้";
 
-      // Lessons list for selected grade only
-      const lessonListEl = document.getElementById("lessonList");
       lessonListEl.innerHTML = grade.lessons.map((l, idx) => {
         const done = !!state.completedLessons[l.id];
         return `
@@ -1328,7 +1890,6 @@
         `;
       }).join("");
 
-      const mainEl = document.getElementById("classroomMain");
       if (!lesson) {
         mainEl.innerHTML = "<p>ไม่พบบทเรียนในชั้นนี้</p>";
         return;
@@ -1348,27 +1909,7 @@
         </div>
       `;
 
-      const examplesCardsHtml = lesson.examples.map(ex => `
-        <div class="vocab-card">
-          <div>
-            <div class="art-frame">${svgArt(ex.art || lesson.icon)}</div>
-            <div class="vocab-word">${ex.en}</div>
-            <div class="vocab-phonetic">คำอ่าน: ${ex.phonetic}</div>
-            <div class="vocab-th">ความหมาย: ${ex.th}</div>
-          </div>
-          <div>
-            <div class="vocab-note">
-              <div><strong>TH:</strong> ${ex.noteTh}</div>
-              <div style="margin-top:3px;"><strong>EN:</strong> ${ex.noteEn}</div>
-            </div>
-            <div style="display:flex; gap:6px; margin-top:8px; flex-wrap:wrap;">
-              <button class="btn btn-soft btn-sm" onclick="speakText('${ex.en.replace(/'/g, "\\'")}', 'en-US')">🔊 ฟัง EN</button>
-              <button class="btn btn-outline btn-sm" onclick="speakText('${ex.th.replace(/'/g, "\\'")}', 'th-TH')">🔊 ฟัง TH</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
+      const examplesCardsHtml = renderExamplesGrid(lesson.examples, lesson.icon);
       let bodyHtml = "";
 
       if (state.mode === "explain") {
@@ -1378,7 +1919,7 @@
             <div>
               <h2 style="margin:0 0 4px;">${lesson.title} (${grade.name})</h2>
               <div style="color:var(--muted); font-size:0.9rem; margin-bottom:8px;">${lesson.subtitle}</div>
-              <button class="btn btn-primary btn-sm" onclick="speakText('${lesson.explainTh.replace(/'/g, "\\'")}', 'th-TH')">
+              <button class="btn btn-primary btn-sm" onclick="speakText(${JSON.stringify(lesson.explainTh)}, 'th-TH')">
                 🔊 คุณครูอ่านคำอธิบายภาษาไทย
               </button>
               <div class="tts-note">* หากอุปกรณ์ไม่มีเสียงพูด สามารถอ่านตัวอักษรภาษาไทยและคำอ่านบนหน้าจอได้ครบถ้วน${p()}</div>
@@ -1454,60 +1995,7 @@
         `;
       }
 
-      // Bottom left: Ask Teacher box (with voice mic + text + quick questions)
-      // Bottom right: "เข้าใจแล้ว! ไปฝึกตามคุณครู" button
-      const qa = state.lastTeacherQA || DEFAULT_STATE.lastTeacherQA;
-      const bottomBarHtml = `
-        <div class="classroom-bottom-bar">
-          <div class="ask-teacher-panel">
-            <div class="ask-teacher-header">
-              <h3 class="ask-teacher-title">🙋‍♀️ ถามคุณครู (พิมพ์หรือกดไมค์พูดถามได้${p()})</h3>
-              <span id="askTeacherStatus" style="font-size:0.82rem; color:#0369a1; font-weight:700;">พร้อมตอบคำถาม${p()}</span>
-            </div>
-
-            <div class="quick-q-list">
-              <button class="quick-q-chip" onclick="askTeacher('ทำไม She คำกริยาต้องเติม s?')">ทำไม She คำกริยาต้องเติม s?</button>
-              <button class="quick-q-chip" onclick="askTeacher('a กับ an ต่างกันยังไง?')">a กับ an ต่างกันยังไง?</button>
-              <button class="quick-q-chip" onclick="askTeacher('is am are ใช้ยังไง?')">is am are ใช้ยังไง?</button>
-            </div>
-
-            <div class="ask-input-row">
-              <input id="askTeacherInput" type="text" class="ask-input" placeholder="พิมพ์คำถามสงสัย เช่น ทำไม She คำกริยาต้องเติม s..." onkeydown="if(event.key==='Enter') askTeacher()" />
-              <button class="btn btn-amber btn-sm" onclick="startVoiceQuestion()">🎤 กดไมค์ถาม</button>
-              <button class="btn btn-primary btn-sm" onclick="askTeacher()">ส่งคำถาม</button>
-            </div>
-
-            <div class="teacher-answer-box">
-              <div style="font-size:0.84rem; color:var(--muted); margin-bottom:4px;"><strong>คำถามล่าสุด:</strong> ${qa.question}</div>
-              <div style="font-size:0.95rem; font-weight:700; color:#0f172a;">🇹🇭 คุณครูตอบ: ${qa.answerTh}</div>
-              <div style="font-size:0.88rem; color:#166534; margin-top:4;">🇬🇧 Teacher says: ${qa.answerEn}</div>
-              <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
-                <button class="btn btn-soft btn-sm" onclick="speakText(${JSON.stringify(qa.answerTh)}, 'th-TH')">🔊 ฟังคำตอบไทย</button>
-                <button class="btn btn-outline btn-sm" onclick="speakText(${JSON.stringify(qa.answerEn)}, 'en-US')">🔊 Listen EN</button>
-              </div>
-            </div>
-          </div>
-
-          <div class="next-action-box">
-            <div>
-              <div style="font-weight:800; color:#1e3a8a; font-size:1rem;">พร้อมฝึกต่อหรือยัง${p()}?</div>
-              <p style="margin:6px 0 0; font-size:0.88rem; color:#334155;">
-                เมื่อเข้าใจคำอธิบายแล้ว กดปุ่มด้านล่างเพื่อไปฝึกทำตามคุณครูหรือทำแบบทดสอบได้เลย${p()}
-              </p>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:8px;">
-              <button class="btn btn-success" style="justify-content:center; padding:13px 16px; font-size:1rem;" onclick="goToPractice()">
-                ✅ เข้าใจแล้ว! ไปฝึกตามคุณครู
-              </button>
-              <button class="btn btn-soft btn-sm" style="justify-content:center;" onclick="setMode('quiz')">
-                📝 ไปทำแบบทดสอบประจำชั้น
-              </button>
-            </div>
-          </div>
-        </div>
-      `;
-
-      mainEl.innerHTML = tabsHtml + bodyHtml + bottomBarHtml;
+      mainEl.innerHTML = tabsHtml + bodyHtml + renderBottomBar();
     }
 
     render();
